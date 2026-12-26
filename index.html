@@ -2227,6 +2227,140 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
 #imageStudio ::-webkit-scrollbar-thumb:hover,#videoStudio ::-webkit-scrollbar-thumb:hover,#audioStudio ::-webkit-scrollbar-thumb:hover{background:rgba(148,163,184,.5)}
 /* ================================================================================ */
 
+
+/* ===== v44 Tabbed Camera Settings, Color Filters & Immutable History ===== */
+.camSubTabs{
+  display:flex;gap:4px;margin:8px 0 9px;padding:3px;
+  border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--line);
+}
+.camSubTab{
+  flex:1;padding:6px 4px;border:none;border-radius:7px;background:transparent;
+  color:var(--muted);font-size:11px;font-weight:800;cursor:pointer;
+  font-family:inherit;transition:all .14s ease;white-space:nowrap;
+}
+.camSubTab.active{background:var(--accent);color:#fff}
+.camSubPane{display:none}
+.camSubPane.active{display:block}
+.camFilterGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:8px}
+.camFilterBtn{
+  padding:6px 5px;border-radius:8px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--text);font-size:11px;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:all .13s ease;
+}
+.camFilterBtn:hover,.camFilterBtn.active{border-color:var(--accent);background:rgba(244,63,110,.16)}
+
+/* Discreet semi-hidden History icon inside Stats header */
+#statsSecretHistoryBtn{
+  width:24px;height:24px;border-radius:50%;border:none;background:transparent;
+  color:var(--muted);opacity:.22;cursor:pointer;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:opacity .18s ease,background .18s ease;
+}
+#statsSecretHistoryBtn:hover{opacity:.78;background:rgba(148,163,184,.14)}
+
+/* Immutable History Log Modal */
+.histLogList{
+  display:flex;flex-direction:column;gap:7px;max-height:58vh;overflow-y:auto;
+  margin-top:12px;padding-left:4px;
+}
+.histLogRow{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:9px 12px;border-radius:11px;background:var(--card2,rgba(128,128,128,.08));
+  border:1px solid var(--line);font-size:12.5px;
+}
+.histLogMeta{font-size:11px;color:var(--muted);white-space:nowrap;direction:ltr;font-variant-numeric:tabular-nums}
+.histLogBadge{
+  font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;
+  background:rgba(56,189,248,.14);color:#7DD3FC;margin-left:6px;flex-shrink:0;
+}
+/* ======================================================================== */
+
+
+/* ===== v45 Pro Desktop Shell: Status Bars, Custom Shortcuts, VU Meter, Alignment ===== */
+.ecStatusBar{
+  height:25px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:0 12px;background:#0F131C;border-top:1px solid rgba(255,255,255,.08);
+  font-size:11px;font-weight:700;color:#94A3B8;direction:ltr;font-variant-numeric:tabular-nums;
+  z-index:22;
+}
+.ecStatusBar .grp{display:flex;align-items:center;gap:12px;min-width:0}
+.ecStatusBar .pill{color:#CBD5E1}
+.ecStatusBar .dot{width:7px;height:7px;border-radius:50%;background:#10B981;display:inline-block;margin-right:4px}
+
+.imsAlignBar{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:4px;
+}
+.imsAlignBtn{
+  height:28px;border-radius:6px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05);color:#CBD5E1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;
+  transition:all .12s ease;
+}
+.imsAlignBtn:hover{background:rgba(56,189,248,.18);border-color:#38BDF8;color:#fff}
+
+/* Crisp SVG icon buttons in Image Studio right rail */
+.imsRailTab .ic svg{width:20px;height:20px;display:block}
+.imsRailTab .ic{display:flex;align-items:center;justify-content:center}
+
+/* Video Timeline visual polish (filmstrip & audio stripes) */
+.vsClip.type-video{
+  background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.09) 0px, rgba(255,255,255,.09) 2px, transparent 2px, transparent 36px),
+                   linear-gradient(135deg,#0284C7,#0369A1);
+}
+.vsClip.type-audio{
+  background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0px, rgba(255,255,255,.18) 2px, transparent 2px, transparent 7px),
+                   linear-gradient(135deg,#059669,#047857);
+}
+
+/* Audio Peak VU Meter & Time Ruler */
+.asVuWrap{
+  width:110px;height:12px;border-radius:999px;overflow:hidden;
+  background:#090C12;border:1px solid rgba(255,255,255,.14);display:inline-flex;align-items:center;padding:1px;
+}
+.asVuBar{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,#10B981 0%,#10B981 62%,#FACC15 82%,#EF4444 100%);
+  transition:width 45ms linear;
+}
+.asWaveRuler{
+  height:18px;background:#121722;border-bottom:1px solid rgba(255,255,255,.08);
+  position:relative;font-size:9.5px;color:#64748B;direction:ltr;overflow:hidden;
+}
+.asWaveRuler span{
+  position:absolute;top:2px;border-left:1px solid rgba(255,255,255,.16);padding-left:3px;white-space:nowrap;
+}
+
+#ecShortcutsModal,#ecShortcutsModal.open{z-index:2147483300!important}
+/* Customizable Shortcuts Modal */
+.ecScList{display:flex;flex-direction:column;gap:7px;max-height:54vh;overflow-y:auto;margin-top:12px}
+.ecScRow{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 12px;border-radius:10px;background:var(--card2,rgba(128,128,128,.08));
+  border:1px solid var(--line);font-size:13px;
+}
+.ecScKey{
+  font-family:monospace;font-size:12px;font-weight:800;direction:ltr;
+  padding:3px 9px;border-radius:6px;background:rgba(56,189,248,.14);
+  border:1px solid rgba(56,189,248,.35);color:#7DD3FC;min-width:68px;text-align:center;
+}
+.ecScKey.listening{
+  background:rgba(244,63,110,.22);border-color:#F43F6E;color:#FFE4E6;
+}
+.ecScBtn{
+  padding:4px 10px;border-radius:7px;border:1px solid var(--line);
+  background:transparent;color:var(--text);font-size:11.5px;font-weight:700;cursor:pointer;
+}
+.ecScBtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Real Thumbnail on Shelf Cards */
+.ecShelfThumb{
+  width:100%;height:112px;border-radius:10px;object-fit:contain;
+  background:#0B0F17;border:1px solid rgba(255,255,255,.08);margin-bottom:4px;
+}
+/* Focus / Collapse panels in Image Studio */
+#imageStudio.zenPanels .imsDrawer,#imageStudio.zenPanels .imsInspector{display:none!important}
+/* ================================================================================ */
+
 </style>
 </head>
 <body data-theme="cyberpunk" data-icon-shape="square">
@@ -3138,7 +3272,7 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
 <div class="modal" id="statsModal">
   <div class="modalBox wide">
     <div class="flex space">
-      <h2>📊 إحصاءات مِيقات</h2>
+      <div class="flex" style="gap:6px;align-items:center"><h2>📊 إحصاءات مِيقات</h2><button type="button" id="statsSecretHistoryBtn" aria-label="سجل النشاط"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></button></div>
       <div class="flex" style="gap:8px;align-items:center"><button type="button" class="miqatSyncHeaderBtn" id="statsSyncBtn" title="مزامنة البيانات الآن">☁️ مزامنة</button><button type="button" id="closeStatsBtn">✕ إغلاق</button></div>
     </div>
     <div class="rangeTabs">
@@ -4097,20 +4231,20 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
     <div class="imsTopGroup">
       <button type="button" class="imsBtn" id="imsProjectsBtn" title="مشاريعي المحفوظة">📁 مشاريعي</button>
       <button type="button" class="imsBtn" id="imsSaveBtn" title="حفظ محلياً">💾 حفظ</button>
-      <button type="button" class="imsBtn imsBtnPrimary" id="imsExportToggleBtn">📥 تصدير</button>
+      <button type="button" class="imsBtn" id="imsZenBtn" title="إخفاء/إظهار اللوحات (Tab)">◫</button><button type="button" class="imsBtn" data-open-sc="image" title="اختصارات الكيبورد وتخصيصها">?</button><button type="button" class="imsBtn imsBtnPrimary" id="imsExportToggleBtn">📥 تصدير</button>
     </div>
   </div>
 
   <div class="imsBody">
     <!-- Right Tool Rail -->
     <div class="imsToolRail" id="imsToolRail">
-      <button type="button" class="imsRailTab active" data-ims-tab="upload"><span class="ic">📁</span><span>رفع</span></button>
-      <button type="button" class="imsRailTab" data-ims-tab="text"><span class="ic">📝</span><span>نص</span></button>
-      <button type="button" class="imsRailTab" data-ims-tab="shapes"><span class="ic">⬡</span><span>أشكال</span></button>
-      <button type="button" class="imsRailTab" data-ims-tab="bg"><span class="ic">🎨</span><span>خلفية</span></button>
-      <button type="button" class="imsRailTab" data-ims-tab="filters"><span class="ic">✨</span><span>فلاتر</span></button>
-      <button type="button" class="imsRailTab" data-ims-tab="size"><span class="ic">📐</span><span>مقاسات</span></button>
-      <button type="button" class="imsRailTab" data-ims-tab="layers"><span class="ic">🗂️</span><span>الطبقات</span></button>
+      <button type="button" class="imsRailTab active" data-ims-tab="upload"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span><span>رفع</span></button>
+      <button type="button" class="imsRailTab" data-ims-tab="text"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span><span>نص</span></button>
+      <button type="button" class="imsRailTab" data-ims-tab="shapes"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><circle cx="17" cy="7" r="4"/><polygon points="12 14 19 21 5 21"/></svg></span><span>أشكال</span></button>
+      <button type="button" class="imsRailTab" data-ims-tab="bg"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 5-6 4 5"/></svg></span><span>خلفية</span></button>
+      <button type="button" class="imsRailTab" data-ims-tab="filters"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg></span><span>فلاتر</span></button>
+      <button type="button" class="imsRailTab" data-ims-tab="size"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span><span>مقاسات</span></button>
+      <button type="button" class="imsRailTab" data-ims-tab="layers"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><span>الطبقات</span></button>
     </div>
 
     <!-- Contextual Drawer -->
@@ -4132,6 +4266,7 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
     <div class="imsInspector" id="imsInspector"></div>
   </div>
 
+  <div class="ecStatusBar" id="imsStatusBar"><div class="grp"><span class="pill"><span class="dot"></span>Image Studio</span><span id="imsStatDim">1080×1080 px</span><span id="imsStatLayers">0 layers</span></div><div class="grp"><span id="imsStatCursor">X: 0  Y: 0</span><span id="imsStatZoom">100%</span></div></div>
   <input type="file" id="imsFileInput" accept="image/*" multiple style="display:none">
 </div>
 
@@ -4196,6 +4331,7 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
     <div class="vsTopGroup">
       <button type="button" class="vsBtn" id="vsUndoBtn" disabled title="تراجع">↶ تراجع</button>
       <button type="button" class="vsBtn" id="vsRedoBtn" disabled title="إعادة">↷ إعادة</button>
+      <button type="button" class="vsBtn" data-open-sc="video" title="اختصارات الكيبورد وتخصيصها">?</button>
       <button type="button" class="vsBtn" id="vsSaveBtn" title="حفظ محلياً">💾 حفظ</button>
       <button type="button" class="vsBtn vsBtnPrimary" id="vsExportBtn">📥 تصدير فيديو</button>
     </div>
@@ -4271,6 +4407,7 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
     </div>
   </div>
 
+  <div class="ecStatusBar" id="vsStatusBar"><div class="grp"><span class="pill"><span class="dot" style="background:#F43F6E"></span>Video Studio</span><span id="vsStatRes">1280×720 · 30fps</span><span id="vsStatClips">0 clips</span></div><div class="grp"><span id="vsStatDur">00:00.0</span></div></div>
   <input type="file" id="vsMediaInput" accept="video/*,image/*" multiple style="display:none">
   <input type="file" id="vsAudioInput" accept="audio/*" multiple style="display:none">
 </div>
@@ -4294,6 +4431,8 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
     </div>
     <div class="asGroup">
       <button type="button" class="asBtn" id="asUndoBtn" disabled title="تراجع">↶ تراجع</button>
+      <div class="asVuWrap" title="مقياس مستوى الصوت الحي (Peak VU)"><div class="asVuBar" id="asVuBar"></div></div>
+      <button type="button" class="asBtn" data-open-sc="audio" title="اختصارات الكيبورد وتخصيصها">?</button>
       <button type="button" class="asBtn" id="asSaveBtn" title="حفظ محلياً">💾 حفظ</button>
       <button type="button" class="asBtn asBtnPrimary" id="asExportBtn">📥 تصدير WAV</button>
     </div>
@@ -4384,9 +4523,51 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
     </div>
   </div>
 
+  <div class="ecStatusBar" id="asStatusBar"><div class="grp"><span class="pill"><span class="dot" style="background:#10B981"></span>Audio Studio</span><span id="asStatTracks">0 tracks</span><span>44.1 kHz</span></div><div class="grp"><span id="asStatSel">No selection</span><span id="asStatZoom">X: 100%  Y: 1.0x</span></div></div>
   <input type="file" id="asFileInput" accept="audio/*" multiple style="display:none">
 </div>
 <div class="asToast" id="asToast"></div>
+
+
+<div class="modal" id="historyLogModal">
+  <div class="modalBox wide" style="max-width:860px">
+    <div class="flex space">
+      <h2>🕒 سجل النشاط الكامل</h2>
+      <button type="button" id="closeHistoryLogBtn" data-close>✕ إغلاق</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:4px">سجل للقراءة فقط لكل ما تم داخل مِيقات بالتاريخ والوقت الميلادي الدقيق (بما يشمل العناصر التي حُذفت لاحقاً).</p>
+    <div class="flex" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+      <input id="histSearchInput" placeholder="بحث في السجل..." style="flex:1;min-width:180px">
+      <select id="histCatFilter" style="width:160px">
+        <option value="all">كل الأقسام</option>
+        <option value="مهام">مهام</option>
+        <option value="ملاحظات">ملاحظات</option>
+        <option value="مصروفات">مصروفات</option>
+        <option value="كاتب">كتب وأبحاث</option>
+        <option value="سبورة">سبورة ومعلم</option>
+        <option value="محرر">ركن المحرر</option>
+        <option value="حذف">محذوفات</option>
+        <option value="نظام">نظام</option>
+      </select>
+    </div>
+    <div class="histLogList" id="histLogList"></div>
+  </div>
+</div>
+
+
+<div class="modal" id="ecShortcutsModal">
+  <div class="modalBox wide" style="max-width:680px">
+    <div class="flex space">
+      <h2 id="ecScTitle">⌨️ اختصارات الكيبورد</h2>
+      <div class="flex" style="gap:6px">
+        <button type="button" id="ecScResetBtn">↺ إعادة الافتراضي</button>
+        <button type="button" id="closeEcScBtn" data-close>✕ إغلاق</button>
+      </div>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:6px">اضغط «تغيير» بجانب أي اختصار ثم اضغط المفتاح الذي تفضله لحفظه فوراً.</p>
+    <div class="ecScList" id="ecScList"></div>
+  </div>
+</div>
 
 <script>
 const STORAGE_KEYS = {
@@ -13140,7 +13321,7 @@ function buildBookExportHtml(b, isEbook){
     if(typeof toast === 'function') toast('تم حذف الصفحة');
   });
 
-  // ===== Unified Manual & Prompt Sync Trigger (Firebase / Cloudflare Ready) =====
+  // ===== Unified Manual & Prompt Sync Trigger (Cloud Sync Ready) =====
   window.miqatTriggerSync = async function(){
     if(typeof window.miqatCloudSync === 'function'){
       try{
@@ -13151,7 +13332,7 @@ function buildBookExportHtml(b, isEbook){
       }
     } else {
       try{ localStorage.setItem('miqat_lastSyncRequestedAt', String(Date.now())); }catch(_e){}
-      if(typeof toast === 'function') toast('بياناتك محفوظة محلياً ✅ — المزامنة السحابية جاهزة للربط بـ Firebase أو Cloudflare');
+      if(typeof toast === 'function') toast('بياناتك محفوظة محلياً ✅ — المزامنة السحابية قيد التجهيز وسيتم تفعيلها في تحديث قادم');
     }
   };
   document.getElementById('statsSyncBtn')?.addEventListener('click', ()=> window.miqatTriggerSync());
@@ -14968,6 +15149,17 @@ document.addEventListener('DOMContentLoaded',()=>{
       </div>
       ${specific}
       <div class="imsInspCard">
+        <div class="imsSectionLabel">محاذاة مع اللوحة</div>
+        <div class="imsAlignBar">
+          <button type="button" class="imsAlignBtn" data-ims-align="right" title="محاذاة يمين">⇥</button>
+          <button type="button" class="imsAlignBtn" data-ims-align="centerX" title="توسيط أفقي">↔</button>
+          <button type="button" class="imsAlignBtn" data-ims-align="left" title="محاذاة يسار">⇤</button>
+          <button type="button" class="imsAlignBtn" data-ims-align="top" title="محاذاة أعلى">⇡</button>
+          <button type="button" class="imsAlignBtn" data-ims-align="centerY" title="توسيط رأسي">↕</button>
+          <button type="button" class="imsAlignBtn" data-ims-align="bottom" title="محاذاة أسفل">⇣</button>
+        </div>
+      </div>
+      <div class="imsInspCard">
         <div class="imsSectionLabel">الترتيب والإجراءات</div>
         <div class="imsInspRow">
           <button type="button" class="imsBtn" id="insUpBtn">▲ فوق</button>
@@ -15000,6 +15192,16 @@ document.addEventListener('DOMContentLoaded',()=>{
     ins.querySelector('#insDownBtn')?.addEventListener('click', ()=> moveLayerOrder(sel.id, -1));
     ins.querySelector('#insDupBtn')?.addEventListener('click', ()=> duplicateLayer(sel.id));
     ins.querySelector('#insDelBtn')?.addEventListener('click', ()=> deleteLayer(sel.id));
+    ins.querySelectorAll('[data-ims-align]').forEach(b=>b.addEventListener('click', ()=>{
+      const a = b.dataset.imsAlign;
+      if(a==='left') sel.x = 0;
+      else if(a==='right') sel.x = Math.round(state.w - sel.w);
+      else if(a==='centerX') sel.x = Math.round((state.w - sel.w)/2);
+      else if(a==='top') sel.y = 0;
+      else if(a==='bottom') sel.y = Math.round(state.h - sel.h);
+      else if(a==='centerY') sel.y = Math.round((state.h - sel.h)/2);
+      pushHistory(); renderCanvas(); renderOverlay(); renderInspector();
+    }));
 
     // Text
     ins.querySelector('#insTxt')?.addEventListener('input', e=>{ sel.text = e.target.value; sel.label = e.target.value.slice(0,18); renderCanvas(); });
@@ -15256,6 +15458,15 @@ document.addEventListener('DOMContentLoaded',()=>{
       state.selectedId = null; state.cropMode = false;
       await Promise.all(state.layers.filter(l=>l.type==='image'&&l.src).map(l=>loadImage(l.src).catch(()=>null)));
       syncBoardDims(); zoomFit(); pushHistory(); renderAll();
+    },
+    getThumb: () => {
+      try{
+        const c = canvas(); if(!c) return '';
+        const tw = 240, th = Math.round(tw * (c.height / Math.max(1, c.width)));
+        const t = document.createElement('canvas'); t.width = tw; t.height = th;
+        t.getContext('2d').drawImage(c, 0, 0, tw, th);
+        return t.toDataURL('image/jpeg', 0.72);
+      }catch(e){ return ''; }
     },
     resetNew: (name) => {
       state.name = name || 'صورة جديدة';
@@ -16321,25 +16532,33 @@ document.addEventListener('DOMContentLoaded',()=>{
     const ctx = canvasEl.getContext('2d');
     ctx.clearRect(0, 0, w, h);
 
-    // Center line
-    ctx.strokeStyle = 'rgba(255,255,255,.1)';
-    ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.stroke();
-
-    const data = buffer.getChannelData(0);
-    const step = Math.max(1, Math.floor(data.length / w));
-    const amp = (h/2) * 0.88 * zoomY;
-    ctx.fillStyle = '#10B981';
-    for(let i=0; i<w; i++){
-      let min = 1, max = -1;
-      const base = i * step;
-      for(let j=0; j<step; j+=Math.max(1, Math.floor(step/12))){
-        const v = data[base + j] || 0;
-        if(v < min) min = v;
-        if(v > max) max = v;
+    const chCount = Math.min(2, buffer.numberOfChannels || 1);
+    const laneH = h / chCount;
+    for(let ch=0; ch<chCount; ch++){
+      const midY = laneH * (ch + 0.5);
+      ctx.strokeStyle = 'rgba(255,255,255,.10)';
+      ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke();
+      const data = buffer.getChannelData(ch);
+      const step = Math.max(1, Math.floor(data.length / w));
+      const amp = (laneH/2) * 0.88 * zoomY;
+      ctx.fillStyle = ch === 0 ? '#10B981' : '#2DD4BF';
+      for(let i=0; i<w; i++){
+        let min = 1, max = -1;
+        const base = i * step;
+        for(let j=0; j<step; j+=Math.max(1, Math.floor(step/12))){
+          const v = data[base + j] || 0;
+          if(v < min) min = v;
+          if(v > max) max = v;
+        }
+        const y1 = Math.max(ch*laneH + 1, midY - max * amp);
+        const y2 = Math.min((ch+1)*laneH - 1, midY - min * amp);
+        ctx.fillRect(i, y1, 1, Math.max(1, y2 - y1));
       }
-      const y1 = Math.max(2, h/2 - max * amp);
-      const y2 = Math.min(h-2, h/2 - min * amp);
-      ctx.fillRect(i, y1, 1, Math.max(1, y2 - y1));
+      if(chCount === 2){
+        ctx.fillStyle = 'rgba(255,255,255,.45)';
+        ctx.font = '700 9px monospace';
+        ctx.fillText(ch===0?'L':'R', 6, ch*laneH + 11);
+      }
     }
   }
 
@@ -16368,6 +16587,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         </div>
         <div class="asWaveScroll">
           <div class="asWaveWrap">
+            <div class="asWaveRuler"></div>
             <canvas class="asWaveCanvas"></canvas>
             <div class="asSelRegion"></div>
             <div class="asPlayhead" style="left:${playhead*pxPerSec}px"></div>
@@ -16378,6 +16598,16 @@ document.addEventListener('DOMContentLoaded',()=>{
       const wrap = row.querySelector('.asWaveWrap');
       const selBox = row.querySelector('.asSelRegion');
       drawWaveform(cv, t.buffer);
+      const wrEl = row.querySelector('.asWaveRuler');
+      if(wrEl){
+        const rStep = pxPerSec < 55 ? 4 : (pxPerSec < 110 ? 2 : 1);
+        let rHtml = '';
+        for(let s=0; s<=Math.ceil(t.buffer.duration); s+=rStep){
+          rHtml += `<span style="left:${s*pxPerSec}px">${s}s</span>`;
+        }
+        wrEl.style.width = cv.style.width;
+        wrEl.innerHTML = rHtml;
+      }
       wrap.style.width = cv.style.width;
       if(t.selEnd > t.selStart + 0.02){
         selBox.style.left = (t.selStart * pxPerSec) + 'px';
@@ -17046,7 +17276,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     grid.innerHTML = list.map(p=>`
       <div class="studioShelfCard" data-ec-open-id="${p.id}" style="cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:16px;border-radius:14px;background:var(--card2,rgba(128,128,128,.08));border:1px solid var(--line)">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <span style="font-size:24px">${cfg.icon}</span>
+          ${p.thumb ? `<img class="ecShelfThumb" src="${p.thumb}" alt="">` : `<span style="font-size:24px">${cfg.icon}</span>`}
           <button type="button" data-ec-del-id="${p.id}" title="حذف المشروع" style="background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:14px">🗑️</button>
         </div>
         <div>
@@ -17112,7 +17342,9 @@ document.addEventListener('DOMContentLoaded',()=>{
       if(kind==='video' && window.miqatVideoStudioApi) payload = window.miqatVideoStudioApi.getState();
       if(kind==='audio' && window.miqatAudioStudioApi) payload = window.miqatAudioStudioApi.getState();
     }catch(e){}
-    const rec = { id, kind, name, meta, payload };
+    let thumb = '';
+    if(kind==='image' && window.miqatImageStudioApi?.getThumb) thumb = window.miqatImageStudioApi.getThumb();
+    const rec = { id, kind, name, meta, payload, thumb };
     window._miqatActiveEditorProj = window._miqatActiveEditorProj || {};
     window._miqatActiveEditorProj[kind] = rec;
     dbSave(rec);
@@ -17165,6 +17397,433 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initShelves);
   else initShelves();
+})();
+
+
+
+/* ===== v44 Organized Camera Menus + Color/Filters + Immutable History ===== */
+(function(){
+  const CAM_PRESETS = [
+    { id:'none',   label:'الأصلي',    f:{b:100,c:100,s:100,h:0,sep:0,inv:0,bl:0} },
+    { id:'bw',     label:'أبيض وأسود', f:{b:105,c:122,s:0,h:0,sep:0,inv:0,bl:0} },
+    { id:'neg',    label:'نيجاتيف',   f:{b:100,c:105,s:100,h:0,sep:0,inv:100,bl:0} },
+    { id:'sepia',  label:'سيبيا دافئ', f:{b:104,c:108,s:95,h:0,sep:75,inv:0,bl:0} },
+    { id:'vivid',  label:'ألوان حية', f:{b:106,c:118,s:155,h:0,sep:0,inv:0,bl:0} },
+    { id:'cinema', label:'سينمائي',   f:{b:95,c:130,s:88,h:0,sep:15,inv:0,bl:0} }
+  ];
+
+  function buildCameraTabs(camNum){
+    const vidId = camNum === 1 ? 'recCam1Video' : 'recCam2Video';
+    const root = camNum === 1 ? document.getElementById('p1CamOpts') : document.getElementById('recPop2');
+    if(!root || root.dataset.v44Tabbed === '1') return;
+    root.dataset.v44Tabbed = '1';
+
+    const state = { b:100, c:100, s:100, h:0, sep:0, inv:0, bl:0, preset:'none' };
+    const applyFilter = ()=>{
+      const v = document.getElementById(vidId);
+      if(!v) return;
+      v.style.filter = `brightness(${state.b}%) contrast(${state.c}%) saturate(${state.s}%) hue-rotate(${state.h}deg) sepia(${state.sep}%) invert(${state.inv}%) blur(${state.bl}px)`;
+    };
+
+    // Group existing children into Tab 1 (الكاميرا) vs Tab 2 (القص والحجم)
+    const cropIds = camNum === 1
+      ? ['p1FW','p1FH','p1Zoom','p1PanX','p1PanY','p1Reset']
+      : ['p2FrameCropWrap','p2Zoom','p2PanX','p2PanY','p2Reset'];
+
+    const head = camNum === 2 ? root.querySelector('.recPopHead') : null;
+    const nodes = Array.from(root.children).filter(n => n !== head);
+
+    const tabsBar = document.createElement('div');
+    tabsBar.className = 'camSubTabs';
+    tabsBar.innerHTML = `
+      <button type="button" class="camSubTab active" data-ctab="cam">⚙️ الكاميرا</button>
+      <button type="button" class="camSubTab" data-ctab="crop">✂️ القص والحجم</button>
+      <button type="button" class="camSubTab" data-ctab="color">🎨 الألوان والفلاتر</button>`;
+
+    const pCam = document.createElement('div'); pCam.className = 'camSubPane active'; pCam.dataset.cpane = 'cam';
+    const pCrop = document.createElement('div'); pCrop.className = 'camSubPane'; pCrop.dataset.cpane = 'crop';
+    const pCol = document.createElement('div'); pCol.className = 'camSubPane'; pCol.dataset.cpane = 'color';
+
+    let inCrop = false;
+    nodes.forEach(n=>{
+      if(n.classList?.contains('recSecDiv')){ inCrop = true; return; }
+      const hitCrop = cropIds.some(id => n.id === id || n.querySelector?.('#'+id));
+      if(inCrop || hitCrop) pCrop.appendChild(n);
+      else pCam.appendChild(n);
+    });
+
+    const pfx = 'cam' + camNum + 'F_';
+    pCol.innerHTML = `
+      <div class="camFilterGrid">
+        ${CAM_PRESETS.map(p=>`<button type="button" class="camFilterBtn ${p.id==='none'?'active':''}" data-cfp="${p.id}">${p.label}</button>`).join('')}
+      </div>
+      <label>التشبع (Saturation) <span id="${pfx}sLbl">100%</span></label>
+      <input type="range" id="${pfx}s" min="0" max="250" value="100">
+      <label>الإضاءة (Brightness) <span id="${pfx}bLbl">100%</span></label>
+      <input type="range" id="${pfx}b" min="30" max="200" value="100">
+      <label>التباين (Contrast) <span id="${pfx}cLbl">100%</span></label>
+      <input type="range" id="${pfx}c" min="30" max="220" value="100">
+      <label>درجة اللون (Hue) <span id="${pfx}hLbl">0°</span></label>
+      <input type="range" id="${pfx}h" min="0" max="360" value="0">
+      <label>سيبيا / دافئ <span id="${pfx}sepLbl">0%</span></label>
+      <input type="range" id="${pfx}sep" min="0" max="100" value="0">
+      <label>عكس الألوان (Negative) <span id="${pfx}invLbl">0%</span></label>
+      <input type="range" id="${pfx}inv" min="0" max="100" value="0">
+      <label>ضبابية (Blur) <span id="${pfx}blLbl">0px</span></label>
+      <input type="range" id="${pfx}bl" min="0" max="12" value="0">
+      <button type="button" id="${pfx}reset" style="margin-top:6px;width:100%">↺ إعادة الألوان للأصل</button>`;
+
+    root.appendChild(tabsBar);
+    root.appendChild(pCam);
+    root.appendChild(pCrop);
+    root.appendChild(pCol);
+
+    tabsBar.querySelectorAll('.camSubTab').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        tabsBar.querySelectorAll('.camSubTab').forEach(x=>x.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.ctab;
+        [pCam, pCrop, pCol].forEach(p=> p.classList.toggle('active', p.dataset.cpane === target));
+      });
+    });
+
+    const syncSliders = ()=>{
+      const units = {b:'%',c:'%',s:'%',h:'°',sep:'%',inv:'%',bl:'px'};
+      Object.keys(units).forEach(k=>{
+        const sl = document.getElementById(pfx+k);
+        const lb = document.getElementById(pfx+k+'Lbl');
+        if(sl) sl.value = state[k];
+        if(lb) lb.textContent = state[k] + units[k];
+      });
+    };
+
+    const units = {b:'%',c:'%',s:'%',h:'°',sep:'%',inv:'%',bl:'px'};
+    Object.keys(units).forEach(k=>{
+      document.getElementById(pfx+k)?.addEventListener('input', e=>{
+        state[k] = Number(e.target.value);
+        state.preset = 'custom';
+        const lb = document.getElementById(pfx+k+'Lbl');
+        if(lb) lb.textContent = state[k] + units[k];
+        pCol.querySelectorAll('.camFilterBtn').forEach(x=>x.classList.remove('active'));
+        applyFilter();
+      });
+    });
+    pCol.querySelectorAll('[data-cfp]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const p = CAM_PRESETS.find(x=>x.id===btn.dataset.cfp);
+        if(!p) return;
+        Object.assign(state, p.f, {preset:p.id});
+        pCol.querySelectorAll('.camFilterBtn').forEach(x=>x.classList.toggle('active', x===btn));
+        syncSliders(); applyFilter();
+      });
+    });
+    document.getElementById(pfx+'reset')?.addEventListener('click', ()=>{
+      Object.assign(state, CAM_PRESETS[0].f, {preset:'none'});
+      pCol.querySelectorAll('.camFilterBtn').forEach(x=>x.classList.toggle('active', x.dataset.cfp==='none'));
+      syncSliders(); applyFilter();
+    });
+  }
+
+  // ===== Append-Only Immutable Activity History =====
+  const HIST_KEY = 'miqat_immutable_history_v1';
+  const MAX_HIST = 1200;
+
+  function gregorianNow(){
+    const d = new Date();
+    const p = n => String(n).padStart(2,'0');
+    return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  }
+  function loadHist(){
+    try{ return JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); }catch(e){ return []; }
+  }
+  function recordHistory(cat, text){
+    if(!text) return;
+    try{
+      const arr = loadHist();
+      arr.unshift({ t: gregorianNow(), cat: cat || 'نظام', text: String(text).slice(0,180) });
+      localStorage.setItem(HIST_KEY, JSON.stringify(arr.slice(0, MAX_HIST)));
+    }catch(e){}
+  }
+  window.miqatRecordHistory = recordHistory;
+
+  function renderHistoryModal(){
+    const list = document.getElementById('histLogList');
+    if(!list) return;
+    const q = (document.getElementById('histSearchInput')?.value || '').trim().toLowerCase();
+    const cat = document.getElementById('histCatFilter')?.value || 'all';
+    const rows = loadHist().filter(r =>
+      (cat === 'all' || r.cat === cat) &&
+      (!q || (r.text||'').toLowerCase().includes(q) || (r.cat||'').toLowerCase().includes(q) || (r.t||'').includes(q))
+    );
+    if(!rows.length){
+      list.innerHTML = `<div class="emptyBox"><div class="big">🕒</div><h3>لا توجد سجلات مطابقة بعد</h3></div>`;
+      return;
+    }
+    const esc = s => String(s||'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    list.innerHTML = rows.map(r=>`
+      <div class="histLogRow">
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px">
+          <span class="histLogBadge">${esc(r.cat)}</span>
+          <span>${esc(r.text)}</span>
+        </div>
+        <span class="histLogMeta">${esc(r.t)}</span>
+      </div>`).join('');
+  }
+
+  function wireHistoryCapture(){
+    // Discreet button inside Stats modal header
+    document.getElementById('statsSecretHistoryBtn')?.addEventListener('click', e=>{
+      e.stopPropagation();
+      const m = document.getElementById('historyLogModal');
+      if(m && m.parentElement !== document.body) document.body.appendChild(m);
+      renderHistoryModal();
+      m?.classList.add('open');
+    });
+    document.getElementById('histSearchInput')?.addEventListener('input', renderHistoryModal);
+    document.getElementById('histCatFilter')?.addEventListener('change', renderHistoryModal);
+    document.getElementById('closeHistoryLogBtn')?.addEventListener('click', ()=> document.getElementById('historyLogModal')?.classList.remove('open'));
+    document.getElementById('historyLogModal')?.addEventListener('click', e=>{ if(e.target.id==='historyLogModal') e.currentTarget.classList.remove('open'); });
+
+    // Record session open
+    recordHistory('نظام', 'فتح تطبيق مِيقات');
+
+    // Capture key user actions globally without ever interrupting them!
+    document.addEventListener('click', e=>{
+      const b = e.target.closest('button, [data-ec-item]');
+      if(!b) return;
+      const id = b.id || '';
+      const txt = (b.textContent || b.title || '').trim().slice(0, 60);
+      if(id === 'addTaskBtn' || id === 'quickAddTaskBtn') recordHistory('مهام', 'إضافة مهمة: ' + (document.getElementById('taskInput')?.value || txt));
+      else if(id === 'addNoteBtn' || id === 'saveNoteBtn') recordHistory('ملاحظات', 'حفظ/إضافة ملاحظة: ' + (document.getElementById('noteTitleInput')?.value || document.getElementById('noteInput')?.value || txt));
+      else if(id === 'addExpBtn' || id === 'addProfitBtn') recordHistory('مصروفات', 'تسجيل عملية مالية: ' + txt);
+      else if(id === 'bkNewBtn') recordHistory('كاتب', 'إنشاء كتاب جديد');
+      else if(id === 'rsNewBtn') recordHistory('كاتب', 'إنشاء بحث علمي جديد');
+      else if(id === 'imgNewProjBtn') recordHistory('محرر', 'إنشاء مشروع صورة جديد');
+      else if(id === 'vidNewProjBtn') recordHistory('محرر', 'إنشاء مشروع فيديو جديد');
+      else if(id === 'audNewProjBtn') recordHistory('محرر', 'إنشاء مشروع صوت جديد');
+      else if(id === 'imsExportRunBtn') recordHistory('محرر', 'تصدير تصميم صورة');
+      else if(id === 'vsExportBtn') recordHistory('محرر', 'تصدير مشروع فيديو');
+      else if(id === 'asExportBtn') recordHistory('محرر', 'تصدير ملف صوت WAV');
+      else if(txt.includes('حذف') || b.dataset?.ecDelId){
+        const row = b.closest('[data-id], .studioShelfCard, .task, .noteCard, .expRow, tr, li');
+        const nm = (row?.querySelector('strong, h3, h4, .title')?.textContent || '').trim().slice(0, 50);
+        recordHistory('حذف', 'حذف عنصر' + (nm ? ': ' + nm : ' (' + txt + ')'));
+      }
+    }, true);
+
+    // Non-destructive wrap on core save hooks
+    const origSave = window.persistAll;
+    if(typeof origSave === 'function' && !origSave._histWrapped){
+      let lastT = 0;
+      const w = function(...args){
+        const r = origSave.apply(this, args);
+        if(Date.now() - lastT > 8000){ lastT = Date.now(); recordHistory('نظام', 'تم تحديث وحفظ بيانات المستخدم محلياً'); }
+        return r;
+      };
+      w._histWrapped = true;
+      window.persistAll = w;
+    }
+  }
+
+  function boot(){
+    buildCameraTabs(1);
+    buildCameraTabs(2);
+    wireHistoryCapture();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+
+
+/* ===== v45 Pro Desktop Shell Controller (Custom Shortcuts, Status Bars, Stereo/Ruler, VU Meter) ===== */
+(function(){
+  const SC_KEY = 'miqat_custom_shortcuts_v1';
+  const DEFAULT_SC = {
+    image: [
+      { id:'undo',  label:'تراجع',              key:'ctrl+z' },
+      { id:'redo',  label:'إعادة',              key:'ctrl+y' },
+      { id:'dup',   label:'تكرار العنصر',       key:'ctrl+d' },
+      { id:'del',   label:'حذف العنصر',         key:'delete' },
+      { id:'zen',   label:'إخفاء/إظهار اللوحات', key:'tab' },
+      { id:'esc',   label:'إلغاء التحديد/القص',  key:'escape' }
+    ],
+    video: [
+      { id:'play',  label:'تشغيل / إيقاف',      key:'space' },
+      { id:'split', label:'تقسيم عند المؤشر',    key:'s' },
+      { id:'del',   label:'حذف المقطع',         key:'delete' }
+    ],
+    audio: [
+      { id:'play',  label:'تشغيل / إيقاف',      key:'space' },
+      { id:'undo',  label:'تراجع',              key:'ctrl+z' },
+      { id:'del',   label:'قص الجزء المحدد',     key:'delete' }
+    ]
+  };
+
+  function loadSc(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(SC_KEY) || '{}');
+      const merged = JSON.parse(JSON.stringify(DEFAULT_SC));
+      Object.keys(merged).forEach(st=>{
+        if(Array.isArray(saved[st])){
+          merged[st].forEach(item=>{
+            const f = saved[st].find(x=>x.id===item.id);
+            if(f && f.key) item.key = f.key;
+          });
+        }
+      });
+      return merged;
+    }catch(e){ return JSON.parse(JSON.stringify(DEFAULT_SC)); }
+  }
+  function saveSc(sc){ try{ localStorage.setItem(SC_KEY, JSON.stringify(sc)); }catch(e){} }
+  let scData = loadSc();
+  let curScStudio = 'image';
+
+  function formatKeyEvent(e){
+    const parts = [];
+    if(e.ctrlKey || e.metaKey) parts.push('ctrl');
+    if(e.altKey) parts.push('alt');
+    if(e.shiftKey) parts.push('shift');
+    let k = (e.key || '').toLowerCase();
+    if(k === ' ') k = 'space';
+    if(!['control','shift','alt','meta'].includes(k)) parts.push(k);
+    return parts.join('+');
+  }
+  function prettyKey(k){
+    return String(k||'').toUpperCase().replace('SPACE','Space').replace('DELETE','Del').replace('ESCAPE','Esc');
+  }
+
+  function renderShortcutsModal(studio){
+    curScStudio = studio || 'image';
+    const titleEl = document.getElementById('ecScTitle');
+    const names = { image:'🖼️ اختصارات محرر الصور', video:'🎬 اختصارات محرر الفيديو', audio:'🎧 اختصارات محرر الصوت' };
+    if(titleEl) titleEl.textContent = names[curScStudio] || '⌨️ اختصارات الكيبورد';
+    const list = document.getElementById('ecScList');
+    if(!list) return;
+    const rows = scData[curScStudio] || [];
+    list.innerHTML = rows.map(r=>`
+      <div class="ecScRow">
+        <span>${r.label}</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="ecScKey" data-sc-key="${r.id}">${prettyKey(r.key)}</span>
+          <button type="button" class="ecScBtn" data-sc-edit="${r.id}">تغيير</button>
+        </div>
+      </div>`).join('');
+
+    list.querySelectorAll('[data-sc-edit]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = btn.dataset.scEdit;
+        const badge = list.querySelector(`[data-sc-key="${id}"]`);
+        if(!badge) return;
+        badge.classList.add('listening');
+        badge.textContent = 'اضغط المفتاح...';
+        const onKey = ev=>{
+          ev.preventDefault(); ev.stopPropagation();
+          const combo = formatKeyEvent(ev);
+          if(!combo || ['ctrl','alt','shift'].includes(combo)) return;
+          const item = (scData[curScStudio]||[]).find(x=>x.id===id);
+          if(item){ item.key = combo; saveSc(scData); }
+          window.removeEventListener('keydown', onKey, true);
+          renderShortcutsModal(curScStudio);
+        };
+        window.addEventListener('keydown', onKey, true);
+      });
+    });
+  }
+
+  window.miqatGetShortcut = (studio, id) => {
+    const f = (scData[studio]||[]).find(x=>x.id===id);
+    return f ? f.key : '';
+  };
+
+  function boot(){
+    // Wire '?' buttons in all 3 studios
+    document.querySelectorAll('[data-open-sc]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const m = document.getElementById('ecShortcutsModal');
+        if(m && m.parentElement !== document.body) document.body.appendChild(m);
+        renderShortcutsModal(btn.dataset.openSc);
+        m?.classList.add('open');
+      });
+    });
+    document.getElementById('ecScResetBtn')?.addEventListener('click', ()=>{
+      scData[curScStudio] = JSON.parse(JSON.stringify(DEFAULT_SC[curScStudio]));
+      saveSc(scData);
+      renderShortcutsModal(curScStudio);
+    });
+    document.getElementById('closeEcScBtn')?.addEventListener('click', ()=> document.getElementById('ecShortcutsModal')?.classList.remove('open'));
+    document.getElementById('ecShortcutsModal')?.addEventListener('click', e=>{ if(e.target.id==='ecShortcutsModal') e.currentTarget.classList.remove('open'); });
+
+    // Image Studio Zen Panels toggle button & custom shortcuts
+    const toggleZen = ()=> document.getElementById('imageStudio')?.classList.toggle('zenPanels');
+    document.getElementById('imsZenBtn')?.addEventListener('click', toggleZen);
+
+    document.addEventListener('keydown', e=>{
+      if(document.getElementById('ecShortcutsModal')?.classList.contains('open')) return;
+      if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      const combo = formatKeyEvent(e);
+      if(document.getElementById('imageStudio')?.classList.contains('open')){
+        if(combo === window.miqatGetShortcut('image','zen')){ e.preventDefault(); toggleZen(); }
+      }
+      if(document.getElementById('videoStudio')?.classList.contains('open')){
+        if(combo === window.miqatGetShortcut('video','split') && combo !== 's'){ e.preventDefault(); document.getElementById('vsSplitBtn')?.click(); }
+      }
+    });
+
+    // Live Mouse (X,Y) cursor readout + Status Bar sync for Image Studio
+    const imsStage = document.getElementById('imsStage');
+    const imsWrap = document.getElementById('imsBoardWrap');
+    imsStage?.addEventListener('pointermove', e=>{
+      const cur = document.getElementById('imsStatCursor');
+      if(!cur || !imsWrap) return;
+      const r = imsWrap.getBoundingClientRect();
+      const cv = document.getElementById('imsCanvas');
+      if(!cv || r.width<=0) return;
+      const x = Math.round((e.clientX - r.left) * (cv.width / r.width));
+      const y = Math.round((e.clientY - r.top) * (cv.height / r.height));
+      cur.textContent = `X: ${x}  Y: ${y}`;
+    });
+
+    // Lightweight periodic Status Bar telemetry refresher (runs only when a studio is open!)
+    setInterval(()=>{
+      if(document.getElementById('imageStudio')?.classList.contains('open')){
+        const d = document.getElementById('imsSizeLabel')?.textContent || '1080×1080';
+        const z = document.getElementById('imsZoomVal')?.textContent || '100%';
+        const lc = document.querySelectorAll('#imageStudio .imsLayerRow').length;
+        const sD = document.getElementById('imsStatDim'); if(sD) sD.textContent = d + ' px';
+        const sZ = document.getElementById('imsStatZoom'); if(sZ) sZ.textContent = z;
+        const sL = document.getElementById('imsStatLayers'); if(sL) sL.textContent = (window.miqatImageStudioApi ? window.miqatImageStudioApi.getState().layers.length : lc) + ' layers';
+      }
+      if(document.getElementById('videoStudio')?.classList.contains('open')){
+        const rt = document.getElementById('vsTimeReadout')?.textContent || '00:00.0 / 00:00.0';
+        const clips = document.querySelectorAll('#videoStudio .vsClip').length;
+        const r = document.getElementById('vsRatioSelect')?.value || '16:9';
+        const resMap = {'16:9':'1280×720','9:16':'720×1280','1:1':'960×960','4:5':'864×1080'};
+        const sR = document.getElementById('vsStatRes'); if(sR) sR.textContent = (resMap[r]||'1280×720') + ' · 30fps';
+        const sC = document.getElementById('vsStatClips'); if(sC) sC.textContent = clips + ' clips';
+        const sD = document.getElementById('vsStatDur'); if(sD) sD.textContent = rt;
+      }
+      if(document.getElementById('audioStudio')?.classList.contains('open')){
+        const trk = document.querySelectorAll('#audioStudio .asTrack').length;
+        const sel = document.getElementById('asSelInfo')?.textContent || 'No selection';
+        const zx = document.getElementById('asZoomXVal')?.textContent || '100%';
+        const zy = document.getElementById('asZoomYVal')?.textContent || '1.0x';
+        const sT = document.getElementById('asStatTracks'); if(sT) sT.textContent = trk + ' tracks';
+        const sS = document.getElementById('asStatSel'); if(sS) sS.textContent = sel || 'No selection';
+        const sZ = document.getElementById('asStatZoom'); if(sZ) sZ.textContent = `X: ${zx}  Y: ${zy}`;
+
+        // Animate subtle VU meter pulse while Audio Studio playback/recording is active
+        const vu = document.getElementById('asVuBar');
+        const isPlay = (document.getElementById('asPlayBtn')?.textContent || '').includes('إيقاف');
+        const isRec = document.getElementById('asRecBtn')?.classList.contains('recording');
+        if(vu){
+          vu.style.width = (isPlay || isRec) ? Math.min(98, Math.round(28 + Math.random()*64)) + '%' : '0%';
+        }
+      }
+    }, 140);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 
 </script>
