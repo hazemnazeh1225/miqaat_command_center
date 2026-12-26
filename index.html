@@ -1617,18 +1617,91 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
 @media(max-width:780px){.studioHfGrid2{grid-template-columns:1fr 1fr}}
 .studioHfField select,.studioHfField input[type="range"]{width:100%;padding:5px 7px;border-radius:8px;font-size:12px;background:var(--bg);border:1px solid var(--line);color:var(--text);accent-color:var(--accent)}
 
-.editorCornerGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
-@media(max-width:640px){.editorCornerGrid{grid-template-columns:1fr}}
-.ecTile{
-  background:var(--card2,rgba(128,128,128,.08));border:1px solid var(--line);
-  border-radius:16px;padding:24px 16px;text-align:center;cursor:pointer;
-  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
-  color:var(--text);display:flex;flex-direction:column;align-items:center;gap:8px;
+#editorCornerModal .modalBox.ecHubBox{
+  width:min(1220px,95vw);
+  max-width:1220px;
+  min-height:min(76vh,700px);
+  padding:34px 36px 38px;
+  border-radius:26px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:radial-gradient(circle at 85% 10%, rgba(244,63,110,.09), transparent 40%),
+             radial-gradient(circle at 15% 90%, rgba(56,189,248,.09), transparent 42%),
+             var(--card);
+  border:1px solid var(--line);
+  box-shadow:0 28px 80px rgba(0,0,0,.48);
 }
-.ecTile:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 26px rgba(0,0,0,.28)}
-.ecTile .big{font-size:40px;line-height:1}
-.ecTile h3{margin:0;font-size:17px;font-weight:900}
-.ecTile p{margin:0;font-size:12px;color:var(--muted)}
+.ecHubHeader{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.ecHubTitleWrap h2{margin:0;font-size:clamp(26px,2.8vw,36px);font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+.ecHubTitleWrap p{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.6}
+.ecCloseBtn{
+  background:var(--card2);border:1px solid var(--line);color:var(--text);
+  border-radius:12px;padding:10px 18px;font-size:14px;font-weight:700;
+  cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .14s ease;
+}
+.ecCloseBtn:hover{border-color:var(--accent);background:rgba(244,63,110,.12);transform:translateY(-1px)}
+.editorCornerGrid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  flex:1;
+  align-items:stretch;
+  margin-top:4px;
+}
+@media(max-width:860px){
+  #editorCornerModal .modalBox.ecHubBox{min-height:auto;padding:24px 18px 26px}
+  .editorCornerGrid{grid-template-columns:1fr;gap:16px}
+}
+.ecTile{
+  --ec-c1:#F43F6E;--ec-c2:#FB7185;--ec-glow:rgba(244,63,110,.22);
+  position:relative;overflow:hidden;
+  background:var(--card2,rgba(128,128,128,.08));
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:42px 26px 34px;
+  min-height:clamp(270px,42vh,390px);
+  text-align:center;cursor:pointer;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease,box-shadow .22s ease;
+  color:var(--text);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+}
+.ecTile::before{
+  content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 25%, var(--ec-glow), transparent 68%);
+  transition:opacity .25s ease;
+}
+.ecTile:hover{transform:translateY(-6px);border-color:var(--ec-c1);box-shadow:0 22px 46px rgba(0,0,0,.32),0 0 0 1px var(--ec-c1) inset}
+.ecTile:hover::before{opacity:1}
+.ecTile:active{transform:translateY(-2px) scale(.99)}
+.ecTile.ecVideo{--ec-c1:#F43F6E;--ec-c2:#FB923C;--ec-glow:rgba(244,63,110,.24)}
+.ecTile.ecImage{--ec-c1:#38BDF8;--ec-c2:#818CF8;--ec-glow:rgba(56,189,248,.24)}
+.ecTile.ecAudio{--ec-c1:#10B981;--ec-c2:#2DD4BF;--ec-glow:rgba(16,185,129,.24)}
+.ecIconBadge{
+  position:relative;z-index:1;
+  width:96px;height:96px;border-radius:26px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--ec-c1),var(--ec-c2));
+  color:#fff;
+  box-shadow:0 16px 34px var(--ec-glow);
+  transition:transform .25s cubic-bezier(.22,1,.36,1);
+}
+.ecTile:hover .ecIconBadge{transform:scale(1.08) rotate(-2deg)}
+.ecIconBadge svg{width:46px;height:46px}
+.ecTile h3{position:relative;z-index:1;margin:8px 0 0;font-size:clamp(24px,2.2vw,30px);font-weight:900;letter-spacing:-.01em}
+.ecTile p{position:relative;z-index:1;margin:0;font-size:14.5px;color:var(--muted);line-height:1.65;max-width:240px}
+.ecSoonPill{
+  position:relative;z-index:1;margin-top:8px;
+  padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;
+  color:var(--ec-c1);
+  background:color-mix(in srgb, var(--ec-c1) 12%, transparent);
+  border:1px solid color-mix(in srgb, var(--ec-c1) 30%, transparent);
+}
+.ecHubFooter{
+  margin-top:24px;padding-top:16px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:13px;color:var(--muted);
+}
 /* ================================================================================= */
 
 </style>
@@ -3475,38 +3548,67 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
 
 
 <div class="modal" id="editorCornerModal">
-  <div class="modalBox wide" style="max-width:740px">
-    <div class="flex space">
-      <h2 id="ecModalTitle">🎞️ ركن المحرر</h2>
-      <button type="button" id="closeEditorCornerBtn">✕ إغلاق</button>
+  <div class="modalBox ecHubBox" role="dialog" aria-modal="true" aria-labelledby="ecModalTitle">
+    <div class="ecHubHeader">
+      <div class="ecHubTitleWrap">
+        <h2 id="ecModalTitle">🎞️ ركن المحرر</h2>
+        <p id="ecModalSub">مساحتك الإبداعية لتحرير الفيديو والصور والصوت في مكان واحد — اختر الاستوديو:</p>
+      </div>
+      <button type="button" class="ecCloseBtn" id="closeEditorCornerBtn">✕ إغلاق</button>
     </div>
-    <p id="ecModalSub" style="font-size:13px;color:var(--muted);margin-top:6px">اختر نوع الاستوديو الذي تريد العمل عليه:</p>
+
     <div class="editorCornerGrid">
-      <button type="button" class="ecTile" data-ec-item="فيديو">
-        <span class="big">🎬</span>
+      <button type="button" class="ecTile ecVideo" data-ec-item="video">
+        <span class="ecIconBadge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="5" width="14" height="14" rx="3"/>
+            <path d="M16.5 10l5-3v10l-5-3z"/>
+          </svg>
+        </span>
         <h3 id="ecTitleVideo">فيديو</h3>
-        <p id="ecDescVideo">مونتاج وتعديل المقاطع</p>
+        <p id="ecDescVideo">مونتاج وقص المقاطع وترتيب المشاهد بسهولة</p>
+        <span class="ecSoonPill" data-ec-pill>قريباً</span>
       </button>
-      <button type="button" class="ecTile" data-ec-item="صورة">
-        <span class="big">🖼️</span>
+
+      <button type="button" class="ecTile ecImage" data-ec-item="image">
+        <span class="ecIconBadge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+            <circle cx="9" cy="10" r="2"/>
+            <path d="M21 15.5l-5-5L6 20"/>
+          </svg>
+        </span>
         <h3 id="ecTitleImage">صورة</h3>
-        <p id="ecDescImage">تحرير وتنسيق الصور</p>
+        <p id="ecDescImage">تحرير وتنسيق واقتصاص الصور بجودة عالية</p>
+        <span class="ecSoonPill" data-ec-pill>قريباً</span>
       </button>
-      <button type="button" class="ecTile" data-ec-item="صوت">
-        <span class="big">🎧</span>
+
+      <button type="button" class="ecTile ecAudio" data-ec-item="audio">
+        <span class="ecIconBadge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 13a8 8 0 0 1 16 0"/>
+            <rect x="3" y="13" width="4" height="7" rx="2"/>
+            <rect x="17" y="13" width="4" height="7" rx="2"/>
+          </svg>
+        </span>
         <h3 id="ecTitleAudio">صوت</h3>
-        <p id="ecDescAudio">تعديل وتسجيل الصوتيات</p>
+        <p id="ecDescAudio">تسجيل وتعديل وتصفية المقاطع الصوتية</p>
+        <span class="ecSoonPill" data-ec-pill>قريباً</span>
       </button>
+    </div>
+
+    <div class="ecHubFooter" id="ecHubFooter">
+      <span>✨ كل أدوات التحرير قيد التجهيز وستصل تباعاً داخل مِيقات.</span>
     </div>
   </div>
 </div>
 
 <div class="modal" id="comingSoonModal">
-  <div class="modalBox" style="max-width:440px;text-align:center;padding:34px 24px">
-    <div style="font-size:48px;margin-bottom:10px">⏳</div>
-    <h2 id="csModalTitle" style="margin-bottom:8px">يُضاف محتوى قريباً</h2>
-    <p id="csModalSub" style="font-size:13.5px;color:var(--muted);line-height:1.9;margin-bottom:18px">هذا القسم قيد التجهيز وسيتم تفعيله في التحديث القادم.</p>
-    <button type="button" class="btnGold" id="closeComingSoonBtn">حسناً</button>
+  <div class="modalBox" style="max-width:460px;text-align:center;padding:38px 28px;border-radius:22px">
+    <div style="font-size:52px;margin-bottom:12px">⏳</div>
+    <h2 id="csModalTitle" style="margin-bottom:10px;font-size:24px;font-weight:900">يُضاف محتوى قريباً</h2>
+    <p id="csModalSub" style="font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:22px">هذا القسم قيد التجهيز وسيتم تفعيله في التحديث القادم.</p>
+    <button type="button" class="btnGold" id="closeComingSoonBtn" style="padding:10px 30px;font-size:14.5px">حسناً</button>
   </div>
 </div>
 
@@ -13364,7 +13466,7 @@ function buildBookExportHtml(b, isEbook){
   });
   document.querySelectorAll('[data-ec-item]').forEach(tile=>{
     tile.addEventListener('click', ()=>{
-      const nm = tile.getAttribute('data-ec-item') || '';
+      const nm = (tile.querySelector('h3')?.textContent || tile.getAttribute('data-ec-item') || '').trim();
       document.getElementById('editorCornerModal')?.classList.remove('open');
       const tEl = document.getElementById('csModalTitle');
       if(tEl){
@@ -13373,6 +13475,10 @@ function buildBookExportHtml(b, isEbook){
       }
       document.getElementById('comingSoonModal')?.classList.add('open');
     });
+  });
+  ['editorCornerModal','comingSoonModal'].forEach(mid=>{
+    const mEl = document.getElementById(mid);
+    if(mEl) mEl.addEventListener('click', e=>{ if(e.target === mEl) mEl.classList.remove('open'); });
   });
 
   // 4. Extra Translation Sync (rail buttons, dock, sync bar, Editor Corner) across ALL languages!
