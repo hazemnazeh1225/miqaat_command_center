@@ -1187,20 +1187,32 @@ body{
 
 /* Quote of the Day directly ABOVE the bottom dock (in the calm zone outside curve) */
 .miqatQuoteBar{
-  position:fixed;bottom:106px;left:50%;transform:translateX(-50%);
-  max-width:min(820px, 90vw);
+  position:fixed;bottom:102px;left:50%;transform:translateX(-50%);
+  max-width:min(840px, 92vw);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
   text-align:center;
-  font-size:clamp(28px, 3.8vw, 50px);font-weight:900;
-  line-height:1.25;
   color:var(--text);
-  opacity:.96;
-  letter-spacing:.2px;
-  text-shadow:0 4px 24px rgba(0,0,0,.32);
   pointer-events:none;
   z-index:7;
 }
-.miqatQuoteBar::before{content:'“';color:var(--accent);margin-inline-end:4px}
-.miqatQuoteBar::after{content:'”';color:var(--accent);margin-inline-start:4px}
+.miqatQuoteMain{
+  direction:rtl;
+  font-size:clamp(28px, 3.8vw, 50px);font-weight:900;
+  line-height:1.24;
+  opacity:.96;
+  letter-spacing:.2px;
+  text-shadow:0 4px 24px rgba(0,0,0,.32);
+}
+.miqatQuoteMain::before{content:'“';color:var(--accent);margin-inline-end:4px}
+.miqatQuoteMain::after{content:'”';color:var(--accent);margin-inline-start:4px}
+.miqatQuoteSub{
+  font-size:clamp(12.5px, 1.3vw, 16px);font-weight:600;
+  line-height:1.4;
+  opacity:.76;
+  letter-spacing:.15px;
+  text-shadow:0 2px 12px rgba(0,0,0,.35);
+  max-width:92%;
+}
 
 /* Bottom-Left Utility Icons: Settings & Stats */
 .miqatBottomLeft{
@@ -2361,6 +2373,134 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
 #imageStudio.zenPanels .imsDrawer,#imageStudio.zenPanels .imsInspector{display:none!important}
 /* ================================================================================ */
 
+
+/* ===== v47 Clean Note Preview Cards & Full-Screen Board-Style Note Editor ===== */
+#notesList{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;
+}
+.notePreviewCard{
+  border-radius:15px;padding:15px 15px 12px;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:space-between;gap:9px;
+  min-height:142px;border:1px solid rgba(0,0,0,.10);
+  box-shadow:0 6px 18px rgba(0,0,0,.16);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.notePreviewCard:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.24)}
+.notePreviewTitle{font-size:15.5px;font-weight:900;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notePreviewExcerpt{
+  font-size:13px;opacity:.86;line-height:1.65;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:42px;word-break:break-word;
+}
+.notePreviewMeta{
+  font-size:10.5px;opacity:.68;display:flex;flex-direction:column;gap:2px;
+  border-top:1px solid rgba(0,0,0,.10);padding-top:7px;direction:ltr;text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+
+/* ===== v48 Board-Style Note Editor (Lighter Classroom Board Clone) ===== */
+#noteBoardEditor{
+  position:fixed;inset:0;z-index:2147483250;display:none;flex-direction:column;
+  background:var(--bg,#0F131C);direction:rtl;
+}
+#noteBoardEditor.open{display:flex}
+#noteBoardEditor .nbTitleInput{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  color:#F8FAFC;border-radius:8px;padding:4px 10px;font-size:13.5px;font-weight:900;
+  width:clamp(140px,18vw,240px);outline:none;font-family:inherit;height:32px;
+}
+#noteBoardEditor .nbTitleInput:focus{border-color:var(--accent,#38BDF8)}
+#noteBoardEditor .nbMiniPick{
+  width:28px;height:28px;padding:2px;border-radius:7px;
+  border:1px solid rgba(255,255,255,.22);background:transparent;cursor:pointer;vertical-align:middle;
+}
+#noteBoardEditor .nbSheetScroll{
+  flex:1;min-height:0;overflow:auto;display:flex;justify-content:center;align-items:flex-start;
+  padding:22px 18px 40px;background:var(--bg,#0F131C);
+}
+#noteBoardEditor .nbSheetScroll.panning{cursor:grabbing}
+#noteBoardEditor .nbSheetScroll.mode-move{cursor:grab}
+#noteBoardEditor .nbSheetScaleWrap{
+  transform-origin:top center;flex-shrink:0;
+}
+#noteBoardEditor .nbSheet{
+  position:relative;width:794px;min-height:1020px;border-radius:14px;overflow:hidden;
+  box-shadow:0 22px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.10);
+  background:#FFF8D6;
+}
+#noteBoardEditor .nbSheet[data-bg-type="lined"]::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 33px,
+    rgba(100,116,139,.24) 33px,
+    rgba(100,116,139,.24) 34px
+  );
+  background-position:0 28px;
+}
+#noteBoardEditor .nbSheet[data-bg-type="grid"]::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(to right, rgba(100,116,139,.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100,116,139,.18) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+#noteBoardEditor .nbSheet[data-bg-type="plain"]::before{display:none}
+#noteBoardEditor #nbTextArea{
+  position:relative;z-index:1;width:100%;min-height:1020px;border:none;outline:none;resize:none;
+  background:transparent;padding:28px 36px 40px;line-height:34px;font-family:'Cairo',sans-serif;
+  font-size:18px;color:#222222;box-shadow:none;border-radius:0;overflow:hidden;display:block;
+}
+#noteBoardEditor .nbLayerCanvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;
+}
+#noteBoardEditor #nbHighCanvas{z-index:2;pointer-events:none}
+#noteBoardEditor #nbPenCanvas{z-index:3;pointer-events:none}
+#noteBoardEditor #nbTempCanvas{z-index:4;pointer-events:none}
+#noteBoardEditor.draw-active #nbTempCanvas{pointer-events:auto;cursor:crosshair}
+#noteBoardEditor.mode-eraser #nbTempCanvas{cursor:cell}
+#noteBoardEditor.mode-move #nbTempCanvas{pointer-events:auto;cursor:grab}
+#noteBoardEditor.mode-text #nbTextArea{pointer-events:auto;cursor:text}
+#noteBoardEditor.draw-active #nbTextArea,
+#noteBoardEditor.mode-move #nbTextArea{pointer-events:none;user-select:none}
+#noteBoardEditor .nbFootBar{
+  height:28px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;background:#121722;border-top:1px solid rgba(255,255,255,.08);
+  font-size:11px;color:#94A3B8;direction:rtl;font-variant-numeric:tabular-nums;
+}
+#noteBoardEditor .nbFootBar .nbFootDates{direction:ltr;text-align:left}
+#noteBoardEditor .nbQuickColor{
+  width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.28);
+  cursor:pointer;padding:0;flex-shrink:0;
+}
+#noteBoardEditor .nbQuickColor.active{border-color:#fff;box-shadow:0 0 0 2px var(--accent,#38BDF8)}
+#noteBoardEditor .nbQuickRow{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+#noteBoardEditor .nbModeBadge{
+  font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;
+  background:rgba(56,189,248,.16);color:#7DD3FC;border:1px solid rgba(56,189,248,.35);
+}
+#noteBoardEditor .nbLightTag{
+  font-size:10.5px;color:#94A3B8;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:2px 8px;font-weight:700;
+}
+#noteBoardEditor .beBg[data-bg="#FFF8D6"]{background:#FFF8D6;color:#222}
+#noteBoardEditor .beBg[data-bg="#FFFFFF"]{background:#FFFFFF;color:#222}
+#noteBoardEditor .beBg[data-bg="#0F172A"]{background:#0F172A;color:#F8FAFC}
+#noteBoardEditor .beBg[data-bg="#0F5132"]{background:#0F5132;color:#F8FAFC}
+#noteBoardEditor .beBg.active{outline:2px solid var(--accent,#38BDF8);outline-offset:1px}
+#noteBoardEditor .beTop{gap:8px;flex-wrap:wrap}
+#noteBoardEditor .nbCtrlSel{
+  height:32px;padding:0 8px;border-radius:8px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06);color:#E2E8F0;font-size:12px;font-weight:700;
+  cursor:pointer;font-family:inherit;outline:none;
+}
+#noteBoardEditor .nbCtrlSel option{background:#151B28;color:#F8FAFC}
+/* ===== End v48 Board-Style Note Editor ===== */
+
+/* ============================================================================== */
+
 </style>
 </head>
 <body data-theme="cyberpunk" data-icon-shape="square">
@@ -3036,7 +3176,7 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
   </nav>
 
   <!-- Quote of the Day (above bottom dock, outside theme-shape animation) -->
-  <div class="miqatQuoteBar" id="miqatQuoteBar">اعقِلهَا وَتَوَكَّل</div>
+  <div class="miqatQuoteBar" id="miqatQuoteBar">اعقلها وتوكل</div>
 
   <!-- Bottom-Center 5 Icon-Only Dock (RTL: Notes, Tasks, Goals, Focus, Search) -->
   <nav class="miqatBottomDock" aria-label="أدوات اليوم">
@@ -3451,7 +3591,7 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
             <span class="studioExtSizeBadge" id="rsPaperSizeBadge">A4 • 210×297 mm</span>
           </div>
           <div class="studioPageNav" id="rsPageNavBar"><div class="spnGroup"><button type="button" id="rsPrevPageBtn" title="الصفحة السابقة">▶ السابقة</button><span class="spnBadge" id="rsPageIndicator">صفحة 1 من 1</span><button type="button" id="rsNextPageBtn" title="الصفحة التالية">التالية ◀</button></div><div class="spnGroup"><button type="button" class="spnAddBtn" id="rsAddPageBtn" title="إضافة صفحة جديدة داخل هذا القسم">+ صفحة</button><button type="button" id="rsHfToggleBtn" title="إعدادات رأس وتذييل ورقم الصفحة">⚙ رأس/تذييل</button><button type="button" id="rsDelPageBtn" title="حذف هذه الصفحة">🗑 حذف</button></div></div>
-          <div class="studioHfDrawer" id="rsHfDrawer"><div class="studioHfGrid"><div class="studioHfField"><label>نص أعلى الصفحة (الترويسة)</label><input id="rsHfHead" placeholder="اتركه فارغاً للتلقائي أو اكتب نصاً..."></div><div class="studioHfField"><label>نص أسفل الصفحة (التذييل)</label><input id="rsHfFoot" placeholder="مثال: اسم البحث / حقوق النشر"></div><div class="studioHfField"><label>رقم خاص للصفحة</label><input id="rsHfNum" placeholder="تلقائي أو - لإخفاء"></div></div><div class="studioHfGrid2"><div class="studioHfField"><label>محاذاة الترويسة والتذييل</label><select id="rsHfAlign"><option value="center">في المنتصف</option><option value="right">على اليمين</option><option value="left">على اليسار</option></select></div><div class="studioHfField"><label>المسافة/الارتفاع: <span id="rsHfGapLbl">10</span>px</label><input type="range" id="rsHfGap" min="2" max="46" value="10"></div><div class="studioHfField"><label>سمك الخط الفاصل</label><select id="rsHfRuleThick"><option value="1">رفيع (1px)</option><option value="2">متوسط (2px)</option><option value="3">سميك (3px)</option><option value="0">بدون خط</option></select></div><div class="studioHfField"><label>عرض الخط الفاصل: <span id="rsHfRuleWLbl">100</span>%</label><input type="range" id="rsHfRuleW" min="15" max="100" value="100"></div><div class="studioHfField"><label>رفع/تنزيل خط الترويسة: <span id="rsHfHeadLineGapLbl">6</span>px</label><input type="range" id="rsHfHeadLineGap" min="0" max="32" value="6"></div><div class="studioHfField"><label>رفع/تنزيل خط التذييل: <span id="rsHfFootLineGapLbl">6</span>px</label><input type="range" id="rsHfFootLineGap" min="0" max="32" value="6"></div><div class="studioHfField"><label>نوع أرقام الصفحات</label><select id="rsHfNumStyle"><option value="latn">إنجليزية (1, 2, 3)</option><option value="arab">عربية (١, ٢, ٣)</option><option value="fa">فارسية (۱, ۲, ۳)</option><option value="roman-lower">رومانية صغيرة (i, ii, iii)</option><option value="roman-upper">رومانية كبيرة (I, II, III)</option><option value="alpha-ar">حروف عربية (أ، ب، ج)</option><option value="alpha-en">حروف إنجليزية (a, b, c)</option></select></div></div><div class="studioHfBtns"><button type="button" class="primary" id="rsHfApplyPage">تطبيق على هذه الصفحة</button><button type="button" id="rsHfApplySec">تطبيق على كل القسم</button><button type="button" id="rsHfApplyAll">تطبيق على كل البحث</button></div></div>
+          <div class="studioHfDrawer" id="rsHfDrawer"><div class="studioHfGrid"><div class="studioHfField"><label>نص أعلى الصفحة (الترويسة)</label><input id="rsHfHead" placeholder="اتركه فارغاً للتلقائي أو اكتب نصاً..."></div><div class="studioHfField"><label>نص أسفل الصفحة (التذييل)</label><input id="rsHfFoot" placeholder="مثال: اسم البحث / حقوق النشر"></div><div class="studioHfField"><label>رقم خاص للصفحة</label><input id="rsHfNum" placeholder="تلقائي أو - لإخفاء"></div></div><div class="studioHfGrid2"><div class="studioHfField"><label>محاذاة الترويسة والتذييل</label><select id="rsHfAlign"><option value="center">في المنتصف</option><option value="right">على اليمين</option><option value="left">على اليسار</option></select></div><div class="studioHfField"><label>المسافة/الارتفاع: <span id="rsHfGapLbl">10</span>px</label><input type="range" id="rsHfGap" min="2" max="46" value="10"></div><div class="studioHfField"><label>سمك الخط الفاصل</label><select id="rsHfRuleThick"><option value="1">رفيع (1px)</option><option value="2">متوسط (2px)</option><option value="3">سميك (3px)</option><option value="0">بدون خط</option></select></div><div class="studioHfField"><label>عرض الخط الفاصل: <span id="rsHfRuleWLbl">100</span>%</label><input type="range" id="rsHfRuleW" min="15" max="100" value="100"></div><div class="studioHfField"><label>مكان الخط بالنسبة للنص</label><select id="rsHfRuleMode"><option value="below">تحت/فوق النص (سطر منفصل)</option><option value="inline">في نفس السطر مع النص</option></select></div><div class="studioHfField"><label>رفع/تنزيل خط الترويسة: <span id="rsHfHeadLineGapLbl">6</span>px</label><input type="range" id="rsHfHeadLineGap" min="0" max="32" value="6"></div><div class="studioHfField"><label>رفع/تنزيل خط التذييل: <span id="rsHfFootLineGapLbl">6</span>px</label><input type="range" id="rsHfFootLineGap" min="0" max="32" value="6"></div><div class="studioHfField"><label>نوع أرقام الصفحات</label><select id="rsHfNumStyle"><option value="latn">إنجليزية (1, 2, 3)</option><option value="arab">عربية (١, ٢, ٣)</option><option value="fa">فارسية (۱, ۲, ۳)</option><option value="roman-lower">رومانية صغيرة (i, ii, iii)</option><option value="roman-upper">رومانية كبيرة (I, II, III)</option><option value="alpha-ar">حروف عربية (أ، ب، ج)</option><option value="alpha-en">حروف إنجليزية (a, b, c)</option></select></div></div><div class="studioHfBtns"><button type="button" class="primary" id="rsHfApplyPage">تطبيق على هذه الصفحة</button><button type="button" id="rsHfApplySec">تطبيق على كل القسم</button><button type="button" id="rsHfApplyAll">تطبيق على كل البحث</button></div></div>
         </div>
         <div class="studioPage wysiwygPaper" id="rsPageBox">
           <div class="wysiwygRunHead" id="rsRunHead"></div>
@@ -3551,7 +3691,7 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
             <span class="studioExtSizeBadge" id="bkPaperSizeBadge">A5 • 148×210 mm</span>
           </div>
           <div class="studioPageNav" id="bkPageNavBar"><div class="spnGroup"><button type="button" id="bkPrevPageBtn" title="الصفحة السابقة">▶ السابقة</button><span class="spnBadge" id="bkPageIndicator">صفحة 1 من 1</span><button type="button" id="bkNextPageBtn" title="الصفحة التالية">التالية ◀</button></div><div class="spnGroup"><button type="button" class="spnAddBtn" id="bkAddPageBtn" title="إضافة صفحة جديدة داخل هذا الفصل">+ صفحة</button><button type="button" id="bkHfToggleBtn" title="إعدادات رأس وتذييل ورقم الصفحة">⚙ رأس/تذييل</button><button type="button" id="bkDelPageBtn" title="حذف هذه الصفحة">🗑 حذف</button></div></div>
-          <div class="studioHfDrawer" id="bkHfDrawer"><div class="studioHfGrid"><div class="studioHfField"><label>نص أعلى الصفحة (الترويسة)</label><input id="bkHfHead" placeholder="اتركه فارغاً للتلقائي أو اكتب نصاً..."></div><div class="studioHfField"><label>نص أسفل الصفحة (التذييل)</label><input id="bkHfFoot" placeholder="مثال: اسم الكتاب / المؤلف"></div><div class="studioHfField"><label>رقم خاص للصفحة</label><input id="bkHfNum" placeholder="تلقائي أو - لإخفاء"></div></div><div class="studioHfGrid2"><div class="studioHfField"><label>محاذاة الترويسة والتذييل</label><select id="bkHfAlign"><option value="center">في المنتصف</option><option value="right">على اليمين</option><option value="left">على اليسار</option></select></div><div class="studioHfField"><label>المسافة/الارتفاع: <span id="bkHfGapLbl">10</span>px</label><input type="range" id="bkHfGap" min="2" max="46" value="10"></div><div class="studioHfField"><label>سمك الخط الفاصل</label><select id="bkHfRuleThick"><option value="1">رفيع (1px)</option><option value="2">متوسط (2px)</option><option value="3">سميك (3px)</option><option value="0">بدون خط</option></select></div><div class="studioHfField"><label>عرض الخط الفاصل: <span id="bkHfRuleWLbl">100</span>%</label><input type="range" id="bkHfRuleW" min="15" max="100" value="100"></div><div class="studioHfField"><label>رفع/تنزيل خط الترويسة: <span id="bkHfHeadLineGapLbl">6</span>px</label><input type="range" id="bkHfHeadLineGap" min="0" max="32" value="6"></div><div class="studioHfField"><label>رفع/تنزيل خط التذييل: <span id="bkHfFootLineGapLbl">6</span>px</label><input type="range" id="bkHfFootLineGap" min="0" max="32" value="6"></div><div class="studioHfField"><label>نوع أرقام الصفحات</label><select id="bkHfNumStyle"><option value="latn">إنجليزية (1, 2, 3)</option><option value="arab">عربية (١, ٢, ٣)</option><option value="fa">فارسية (۱, ۲, ۳)</option><option value="roman-lower">رومانية صغيرة (i, ii, iii)</option><option value="roman-upper">رومانية كبيرة (I, II, III)</option><option value="alpha-ar">حروف عربية (أ، ب، ج)</option><option value="alpha-en">حروف إنجليزية (a, b, c)</option></select></div></div><div class="studioHfBtns"><button type="button" class="primary" id="bkHfApplyPage">تطبيق على هذه الصفحة</button><button type="button" id="bkHfApplySec">تطبيق على كل الفصل</button><button type="button" id="bkHfApplyAll">تطبيق على كل الكتاب</button></div></div>
+          <div class="studioHfDrawer" id="bkHfDrawer"><div class="studioHfGrid"><div class="studioHfField"><label>نص أعلى الصفحة (الترويسة)</label><input id="bkHfHead" placeholder="اتركه فارغاً للتلقائي أو اكتب نصاً..."></div><div class="studioHfField"><label>نص أسفل الصفحة (التذييل)</label><input id="bkHfFoot" placeholder="مثال: اسم الكتاب / المؤلف"></div><div class="studioHfField"><label>رقم خاص للصفحة</label><input id="bkHfNum" placeholder="تلقائي أو - لإخفاء"></div></div><div class="studioHfGrid2"><div class="studioHfField"><label>محاذاة الترويسة والتذييل</label><select id="bkHfAlign"><option value="center">في المنتصف</option><option value="right">على اليمين</option><option value="left">على اليسار</option></select></div><div class="studioHfField"><label>المسافة/الارتفاع: <span id="bkHfGapLbl">10</span>px</label><input type="range" id="bkHfGap" min="2" max="46" value="10"></div><div class="studioHfField"><label>سمك الخط الفاصل</label><select id="bkHfRuleThick"><option value="1">رفيع (1px)</option><option value="2">متوسط (2px)</option><option value="3">سميك (3px)</option><option value="0">بدون خط</option></select></div><div class="studioHfField"><label>عرض الخط الفاصل: <span id="bkHfRuleWLbl">100</span>%</label><input type="range" id="bkHfRuleW" min="15" max="100" value="100"></div><div class="studioHfField"><label>مكان الخط بالنسبة للنص</label><select id="bkHfRuleMode"><option value="below">تحت/فوق النص (سطر منفصل)</option><option value="inline">في نفس السطر مع النص</option></select></div><div class="studioHfField"><label>رفع/تنزيل خط الترويسة: <span id="bkHfHeadLineGapLbl">6</span>px</label><input type="range" id="bkHfHeadLineGap" min="0" max="32" value="6"></div><div class="studioHfField"><label>رفع/تنزيل خط التذييل: <span id="bkHfFootLineGapLbl">6</span>px</label><input type="range" id="bkHfFootLineGap" min="0" max="32" value="6"></div><div class="studioHfField"><label>نوع أرقام الصفحات</label><select id="bkHfNumStyle"><option value="latn">إنجليزية (1, 2, 3)</option><option value="arab">عربية (١, ٢, ٣)</option><option value="fa">فارسية (۱, ۲, ۳)</option><option value="roman-lower">رومانية صغيرة (i, ii, iii)</option><option value="roman-upper">رومانية كبيرة (I, II, III)</option><option value="alpha-ar">حروف عربية (أ، ب، ج)</option><option value="alpha-en">حروف إنجليزية (a, b, c)</option></select></div></div><div class="studioHfBtns"><button type="button" class="primary" id="bkHfApplyPage">تطبيق على هذه الصفحة</button><button type="button" id="bkHfApplySec">تطبيق على كل الفصل</button><button type="button" id="bkHfApplyAll">تطبيق على كل الكتاب</button></div></div>
         </div>
         <div class="studioPage wysiwygPaper" id="bkPageBox">
           <div class="wysiwygRunHead" id="bkRunHead"></div>
@@ -4569,6 +4709,140 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
   </div>
 </div>
 
+
+<div class="boardEditor" id="noteBoardEditor" aria-hidden="true">
+  <div class="beTop">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <button type="button" id="nbBackBtn" class="beIconOnly" title="رجوع للملاحظات">✕</button>
+      <button type="button" id="nbUndoBtn" class="beIconOnly" title="تراجع عن الرسم (Ctrl + Z)">↩</button>
+      <button type="button" id="nbRedoBtn" class="beIconOnly" title="إعادة الرسم (Ctrl + Y)">↪</button>
+      <button type="button" id="nbSaveBtn" title="حفظ الملاحظة">💾 حفظ</button>
+      <button type="button" id="nbClearDrawBtn" title="مسح الرسم فقط مع إبقاء النص">🧽 مسح الرسم</button>
+      <button type="button" id="nbDelBtn" title="حذف هذه الملاحظة" style="border-color:rgba(244,63,110,.45);color:#FDA4AF">🗑 حذف</button>
+      <span class="beZoomHint">🔍 <b>Shift + عجلة</b> للتكبير</span>
+      <span class="beZoomLabel" id="nbZoomLabel">100%</span>
+      <button type="button" id="nbZoomReset" class="beIconOnly" title="إعادة الزوم إلى 100%">↺</button>
+    </div>
+
+    <div class="beTopCenter">
+      <span class="miniLabel">الورقة</span>
+      <button type="button" class="beBg active" data-nb-bg="#FFF8D6">كريمي</button>
+      <button type="button" class="beBg" data-nb-bg="#FFFFFF">أبيض</button>
+      <button type="button" class="beBg" data-nb-bg="#0F172A">داكن</button>
+      <button type="button" class="beBg" data-nb-bg="#0F5132">أخضر</button>
+      <input type="color" class="nbMiniPick" id="nbBgPick" title="لون ورقة مخصص" value="#FFF8D6">
+      <span class="sep"></span>
+      <span class="miniLabel">النوع</span>
+      <button type="button" class="beBgType active" data-nb-type="lined">مسطر</button>
+      <button type="button" class="beBgType" data-nb-type="plain">سادة</button>
+      <button type="button" class="beBgType" data-nb-type="grid">مربعات</button>
+    </div>
+
+    <div style="display:flex;gap:8px;align-items:center">
+      <input type="text" class="nbTitleInput" id="nbTitleInput" placeholder="عنوان الملاحظة...">
+      <span class="nbLightTag">ملاحظة خفيفة</span>
+      <button type="button" id="nbFullscreenBtn" class="beIconOnly" title="ملء الشاشة" style="background:var(--accent);border:none;color:#fff">⛶</button>
+    </div>
+  </div>
+
+  <div class="beLayout">
+    <div class="beSidebar" id="nbSidebar">
+      <div class="beSideGroup"><span class="sideLabel">أدوات</span>
+        <button type="button" class="beToolBig beTool active" data-nb-tool="text"><span class="ic">T</span><span>كتابة</span><i class="dotHint" id="nbTextDot" style="background:#222222"></i></button>
+        <button type="button" class="beToolBig beTool" data-nb-tool="pen"><span class="ic">✏️</span><span>قلم</span><i class="dotHint" id="nbPenDot" style="background:#FF3B5C"></i></button>
+        <button type="button" class="beToolBig beTool" data-nb-tool="highlighter"><span class="ic">🖍️</span><span>تظليل</span><i class="dotHint" id="nbHighDot" style="background:#FFE600"></i></button>
+        <button type="button" class="beToolBig beTool" data-nb-tool="eraser"><span class="ic">🧹</span><span>ممحاة</span></button>
+        <button type="button" class="beToolBig beTool" data-nb-tool="move"><span class="ic">✋</span><span>تحريك</span></button>
+      </div>
+    </div>
+
+    <div class="beToolPopup" id="nbToolPopup">
+      <button type="button" class="closePopup" id="nbPopupClose">✕</button>
+
+      <div id="nbPopupText" style="display:none;flex-direction:column;gap:10px">
+        <h4>T الكتابة <small>إعدادات النص</small></h4>
+        <div class="popupRow"><label>الخط</label>
+          <select class="nbCtrlSel" id="nbFontSel" style="width:100%">
+            <option value="'Cairo',sans-serif">القاهرة</option>
+            <option value="'Amiri',serif">أميري</option>
+            <option value="'Reem Kufi',sans-serif">كوفي</option>
+            <option value="'Tajawal',sans-serif">تجوال</option>
+          </select>
+        </div>
+        <div class="popupRow"><label>حجم الخط</label>
+          <select class="nbCtrlSel" id="nbSizeSel" style="width:100%">
+            <option value="14">صغير (14)</option>
+            <option value="18">متوسط (18)</option>
+            <option value="23">كبير (23)</option>
+            <option value="28">ضخم (28)</option>
+          </select>
+        </div>
+        <div class="popupRow"><label>لون الخط السريع</label><div class="nbQuickRow" id="nbTextQuick"></div></div>
+        <div class="popupRow"><label>لون مخصص</label><input type="color" id="nbTcPick" value="#222222"></div>
+        <div class="popupRow"><span style="font-size:11px;color:var(--muted)">اكتب مباشرة في الورقة. يتسع الارتفاع تلقائياً مع كتابتك.</span></div>
+      </div>
+
+      <div id="nbPopupPen" style="display:none;flex-direction:column;gap:10px">
+        <h4>✏️ القلم <small>إعدادات القلم</small></h4>
+        <div class="popupRow"><label>لون القلم السريع</label><div class="nbQuickRow" id="nbPenQuick"></div></div>
+        <div class="popupRow"><label>لون مخصص</label><input type="color" id="nbPenColor" value="#FF3B5C"></div>
+        <div class="popupRow"><label>السمك: <span id="nbPenSizeLabel">4</span></label><input type="range" id="nbPenSize" min="1" max="30" value="4"></div>
+        <div class="popupRow"><label>شكل الرسم</label>
+          <div class="shapeRow">
+            <button type="button" class="penShape active" data-nb-shape="free">〰️ حر</button>
+            <button type="button" class="penShape" data-nb-shape="line">╱ خط</button>
+            <button type="button" class="penShape" data-nb-shape="arrow">↗️ سهم</button>
+            <button type="button" class="penShape" data-nb-shape="ellipse">⬯ بيضاوي</button>
+            <button type="button" class="penShape" data-nb-shape="rect">▭ مستطيل</button>
+          </div>
+          <span style="font-size:11px;color:var(--muted)">اسحب من البداية للنهاية لرسم الشكل.</span>
+        </div>
+      </div>
+
+      <div id="nbPopupHigh" style="display:none;flex-direction:column;gap:10px">
+        <h4>🖍️ التظليل <small>إعدادات التظليل</small></h4>
+        <div class="popupRow"><label>لون التظليل السريع</label><div class="nbQuickRow" id="nbHighQuick"></div></div>
+        <div class="popupRow"><label>لون مخصص</label><input type="color" id="nbHighColor" value="#FFE600"></div>
+        <div class="popupRow"><label>السمك: <span id="nbHighSizeLabel">26</span></label><input type="range" id="nbHighSize" min="10" max="70" value="26"></div>
+        <div class="popupRow"><label>الشفافية: <span id="nbHighOpacityLabel">38%</span></label><input type="range" id="nbHighOpacity" min="12" max="85" value="38"></div>
+        <div class="popupRow"><span style="font-size:11px;color:var(--muted)">التظليل دائماً تحت القلم ✅ لن يغطي خطوطك.</span></div>
+      </div>
+
+      <div id="nbPopupEraser" style="display:none;flex-direction:column;gap:10px">
+        <h4>🧹 الممحاة <small>إعدادات الممحاة</small></h4>
+        <div class="popupRow"><label>حجم الممحاة: <span id="nbEraserSizeLabel">24</span></label><input type="range" id="nbEraserSize" min="8" max="80" value="24"></div>
+        <div class="popupRow"><span style="font-size:11px;color:var(--muted)">تمسح القلم والتظليل فقط، ويبقى النص والمسطر كما هما.</span></div>
+      </div>
+
+      <div id="nbPopupMove" style="display:none;flex-direction:column;gap:10px">
+        <h4>✋ تحريك <small>تمرير الورقة</small></h4>
+        <div class="popupRow"><span style="font-size:12px;color:var(--muted)">اسحب داخل الورقة للتمرير بحرية في جميع الاتجاهات.</span></div>
+      </div>
+    </div>
+
+    <div class="beMain">
+      <div class="nbSheetScroll" id="nbSheetScroll">
+        <div class="nbSheetScaleWrap" id="nbSheetScaleWrap">
+          <div class="nbSheet" id="nbSheet" data-bg-type="lined">
+            <textarea id="nbTextArea" placeholder="ابدأ الكتابة هنا بحرية... أو اختر أداة القلم/التظليل من الشريط الجانبي للرسم فوق الملاحظة"></textarea>
+            <canvas class="nbLayerCanvas" id="nbHighCanvas" width="794" height="1020"></canvas>
+            <canvas class="nbLayerCanvas" id="nbPenCanvas" width="794" height="1020"></canvas>
+            <canvas class="nbLayerCanvas" id="nbTempCanvas" width="794" height="1020"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nbFootBar">
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="nbModeBadge" id="nbModeBadge">وضع الكتابة</span>
+      <span id="nbCountLabel">0 كلمة</span>
+    </div>
+    <span class="nbFootDates" id="nbDatesLabel"></span>
+  </div>
+</div>
+
 <script>
 const STORAGE_KEYS = {
   tasks: 'miqat_tasks',
@@ -5324,21 +5598,48 @@ function addNote(){
   persistAll();
 }
 
+function _fmtNoteDT(ts){
+  if(!ts) return '—';
+  const d=new Date(ts), p=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function _fmtNoteDate(ts){
+  if(!ts) return '—';
+  const d=new Date(ts), p=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+}
 function renderNotes(){
   const b=el('notesList');if(!b)return;
-  b.innerHTML=notes.length?notes.map(n=>`<div class="noteCard" style="background:${escapeHtml(n.bg)};color:${escapeHtml(n.tc)}"><div class="flex space" style="gap:6px;flex-wrap:wrap"><b style="font-family:${escapeHtml(n.font)};flex:1;min-width:100px">${escapeHtml(n.title)}</b><span class="noteSizeBtns" title="تغيير حجم الخط"><button type="button" class="noteSizeBtn${(Number(n.fontSize)||18)===14?' active':''}" data-note-size="${escapeHtml(n.id)}" data-sz="14">أ-</button><button type="button" class="noteSizeBtn${(Number(n.fontSize)||18)===18?' active':''}" data-note-size="${escapeHtml(n.id)}" data-sz="18">أ</button><button type="button" class="noteSizeBtn${(Number(n.fontSize)||18)===23?' active':''}" data-note-size="${escapeHtml(n.id)}" data-sz="23">أ+</button></span><button type="button" data-note-del="${escapeHtml(n.id)}" style="background:rgba(0,0,0,.12);color:${escapeHtml(n.tc)};border:none">🗑 حذف</button></div><textarea data-note-text="${escapeHtml(n.id)}" style="color:${escapeHtml(n.tc)};font-family:${escapeHtml(n.font)};font-size:${Number(n.fontSize)||18}px" placeholder="اكتب ملاحظتك هنا...">${escapeHtml(n.text)}</textarea><div style="font-size:11px;opacity:.7">${new Date(n.createdAt).toLocaleDateString('ar-EG')}</div></div>`).join(''):'<div style="text-align:center;color:var(--muted);padding:14px">لا توجد ملاحظات.</div>';
-  b.querySelectorAll('[data-note-del]').forEach(x=>x.addEventListener('click',()=>{
+  if(!notes.length){
+    b.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:20px">لا توجد ملاحظات بعد — اضغط «+ ملاحظة» للبدء.</div>';
+    return;
+  }
+  b.innerHTML=notes.map(n=>{
+    const excerpt=(String(n.text||'').trim().replace(/\s+/g,' ')) || 'ملاحظة فارغة — اضغط للكتابة...';
+    const created=_fmtNoteDate(n.createdAt);
+    const updated=_fmtNoteDT(n.updatedAt || n.createdAt);
+    return `<div class="notePreviewCard" data-note-open="${escapeHtml(n.id)}" style="background:${escapeHtml(n.bg||'#FFF8D6')};color:${escapeHtml(n.tc||'#222222')};font-family:${escapeHtml(n.font||"'Cairo',sans-serif")}">
+      <div class="flex space" style="gap:6px;align-items:center">
+        <div class="notePreviewTitle" style="flex:1">${escapeHtml(n.title||'بدون عنوان')}</div>
+        <button type="button" data-note-del="${escapeHtml(n.id)}" title="حذف الملاحظة" style="background:rgba(0,0,0,.10);color:${escapeHtml(n.tc||'#222')};border:none;border-radius:7px;padding:3px 7px;cursor:pointer;font-size:12px">🗑</button>
+      </div>
+      <div class="notePreviewExcerpt">${escapeHtml(excerpt)}</div>
+      <div class="notePreviewMeta">
+        <span>أنشئت: ${created}</span>
+        <span>آخر تعديل: ${updated}</span>
+      </div>
+    </div>`;
+  }).join('');
+  b.querySelectorAll('[data-note-del]').forEach(x=>x.addEventListener('click',ev=>{
+    ev.stopPropagation();
     if(!confirm('هل تريد حذف الملاحظة؟'))return;
     const nid=x.getAttribute('data-note-del');
     notes=notes.filter(n=>!sameId(n.id,nid));
     persistAll();
   }));
-  b.querySelectorAll('[data-note-size]').forEach(x=>x.addEventListener('click',()=>{const id=x.getAttribute('data-note-size'),sz=Number(x.getAttribute('data-sz'))||18;const n=notes.find(k=>sameId(k.id,id));if(!n)return;n.fontSize=sz;persistAll();}));
-  b.querySelectorAll('[data-note-text]').forEach(ta=>ta.addEventListener('input',()=>{
-    const id=ta.getAttribute('data-note-text');
-    notes=notes.map(n=>sameId(n.id,id)?{...n,text:ta.value}:n);
-    saveJSON(STORAGE_KEYS.notes,notes);
-    updateTiles();
+  b.querySelectorAll('[data-note-open]').forEach(card=>card.addEventListener('click',ev=>{
+    if(ev.target.closest('[data-note-del]'))return;
+    if(window.miqatOpenNoteBoard) window.miqatOpenNoteBoard(card.getAttribute('data-note-open'));
   }));
 }
 
@@ -12838,12 +13139,162 @@ function buildBookExportHtml(b, isEbook){
     vi: 'Hãy buộc lạc đà lại, rồi hãy tin tưởng'
   };
 
+  const MIQAT_RANDOM_QUOTES = [
+    {
+      ar: 'ومن يتوكل على الله فهو حسبه',
+      en: 'And whoever relies upon Allah — then He is sufficient for him',
+      fr: 'Et quiconque place sa confiance en Allah, Il lui suffit',
+      es: 'Y quien confía en Allah, Él le basta',
+      de: 'Und wer auf Allah vertraut, dem genügt Er',
+      tr: 'Kim Allah’a tevekkül ederse, O ona yeter',
+      ru: 'Кто уповает на Аллаха, тому Его достаточно',
+      zh: '谁托靠真主，真主就使谁满足'
+    },
+    {
+      ar: 'ومن يتق الله يجعل له مخرجا',
+      en: 'And whoever fears Allah — He will make for him a way out',
+      fr: 'Et quiconque craint Allah, Il lui ouvrira une issue',
+      es: 'Y quien teme a Allah, Él le abrirá una salida',
+      de: 'Und wer Allah fürchtet, dem schafft Er einen Ausweg',
+      tr: 'Kim Allah’tan korkarsa, O ona bir çıkış yolu açar',
+      ru: 'Кто боится Аллаха, тому Он создаст выход',
+      zh: '谁敬畏真主，真主就为谁开辟出路'
+    },
+    {
+      ar: 'ومن يتق الله يجعل له من أمره يسرا',
+      en: 'And whoever fears Allah — He will make his matter easy',
+      fr: 'Et quiconque craint Allah, Il lui facilitera son affaire',
+      es: 'Y quien teme a Allah, Él le facilitará su asunto',
+      de: 'Und wer Allah fürchtet, dem erleichtert Er seine Sache',
+      tr: 'Kim Allah’tan korkarsa, O ona işinde kolaylık sağlar',
+      ru: 'Кто боится Аллаха, тому Он облегчит его дело',
+      zh: '谁敬畏真主，真主就使谁的事情变得容易'
+    },
+    {
+      ar: 'إن مع العسر يسرا',
+      en: 'Indeed, with hardship comes ease',
+      fr: 'En vérité, avec la difficulté vient la facilité',
+      es: 'En verdad, junto con la dificultad viene la facilidad',
+      de: 'Wahrlich, mit der Erschwernis kommt die Erleichterung',
+      tr: 'Şüphesiz zorlukla beraber bir kolaylık vardır',
+      ru: 'Воистину, за каждой тягостью наступает облегчение',
+      zh: '确然，困难是伴随容易的'
+    },
+    {
+      ar: 'واصبر وما صبرك إلا بالله',
+      en: 'And be patient, and your patience is not but through Allah',
+      fr: 'Et patiente; ta patience n’est que par Allah',
+      es: 'Y ten paciencia, pues tu paciencia solo viene de Allah',
+      de: 'Und sei geduldig; deine Geduld ist nur durch Allah',
+      tr: 'Sabret; senin sabrın ancak Allah iledir',
+      ru: 'Терпи, ибо твое терпение — только от Аллаха',
+      zh: '你当忍耐，你的忍耐只凭真主'
+    },
+    {
+      ar: 'إن الله مع الذين اتقوا والذين هم محسنون',
+      en: 'Indeed, Allah is with those who fear Him and those who are doers of good',
+      fr: 'Allah est certes avec ceux qui Le craignent et les bienfaisants',
+      es: 'Allah está con quienes Le temen y quienes hacen el bien',
+      de: 'Allah ist wahrlich mit den Gottesfürchtigen und den Gutes Tuenden',
+      tr: 'Şüphesiz Allah, takva sahipleri ve iyilik edenlerle beraberdir',
+      ru: 'Воистину, Аллах — с богобоязненными и творящими добро',
+      zh: '真主确是同敬畏者和行善者在一起的'
+    },
+    {
+      ar: 'وقال ربكم ادعوني أستجب لكم',
+      en: 'And your Lord says: Call upon Me; I will respond to you',
+      fr: 'Votre Seigneur a dit : Invoquez-Moi, Je vous répondrai',
+      es: 'Y vuestro Señor dice: Invocadme, que Yo os responderé',
+      de: 'Und euer Herr spricht: Ruft Mich an, so erhöre Ich euch',
+      tr: 'Rabbiniz buyurdu ki: Bana dua edin, size icabet edeyim',
+      ru: 'Ваш Господь сказал: Взывайте ко Мне, и Я отвечу вам',
+      zh: '你们的主说：你们祈祷我，我就应答你们'
+    },
+    {
+      ar: 'إن الله هو الرزاق ذو القوة المتين',
+      en: 'Indeed, Allah is the Provider, the Possessor of firm strength',
+      fr: 'C’est Allah qui est le Grand Pourvoyeur, le Détenteur de la force',
+      es: 'Allah es el Proveedor, el Dueño de la fuerza firme',
+      de: 'Allah ist der Versorger, der Besitzer fester Kraft',
+      tr: 'Şüphesiz Allah rızık verendir, güçlü ve kuvvetlidir',
+      ru: 'Воистину, Аллах — Наделяющий уделом, Обладатель мощи',
+      zh: '真主确是供养万物的，确是至强至坚的'
+    },
+    {
+      ar: 'وما من دابة في الأرض إلا على الله رزقها',
+      en: 'There is no creature on earth except that upon Allah is its provision',
+      fr: 'Il n’est point de créature sur terre dont la subsistance n’incombe à Allah',
+      es: 'No hay criatura en la tierra cuyo sustento no dependa de Allah',
+      de: 'Es gibt kein Lebewesen auf Erden, dessen Versorgung nicht Allah obläge',
+      tr: 'Yeryüzünde hiçbir canlı yoktur ki rızkı Allah’a ait olmasın',
+      ru: 'Нет на земле ни одного живого существа, пропитание которого не было бы у Аллаха',
+      zh: '大地上一切动物，无一不由真主供给给养'
+    },
+    {
+      ar: 'وقل اعملوا فسيرى الله عملكم',
+      en: 'And say: Work, for Allah will see your deeds',
+      fr: 'Et dis : Œuvrez, car Allah verra votre œuvre',
+      es: 'Y di: Obrad, que Allah verá vuestras obras',
+      de: 'Und sprich: Handelt, denn Allah wird euer Tun sehen',
+      tr: 'De ki: Çalışın; Allah yaptıklarınızı görecektir',
+      ru: 'Скажи: Трудитесь, и увидит Аллах ваши деяния',
+      zh: '你说：你们做事吧，真主将看见你们的工作'
+    },
+    {
+      ar: 'اعقلها وتوكل',
+      en: 'Tie your camel first, then put your trust in Allah',
+      fr: 'Attache d’abord ton chameau, puis place ta confiance en Allah',
+      es: 'Primero ata tu camello y luego confía en Allah',
+      de: 'Binde zuerst dein Kamel an und vertraue dann auf Allah',
+      tr: 'Önce deveni bağla, sonra Allah’a tevekkül et',
+      ru: 'Сначала привяжи верблюда, а потом уповай на Аллаха',
+      zh: '先拴好你的骆驼，然后再托靠真主'
+    },
+    {
+      ar: 'إذا سألت فاسأل الله',
+      en: 'When you ask, ask Allah',
+      fr: 'Lorsque tu demandes, demande à Allah',
+      es: 'Cuando pidas, pide a Allah',
+      de: 'Wenn du bittest, dann bitte Allah',
+      tr: 'Bir şey istediğin zaman Allah’tan iste',
+      ru: 'Если просишь, то проси у Аллаха',
+      zh: '当你祈求时，向真主祈求'
+    },
+    {
+      ar: 'وإذا استعنت فاستعن بالله',
+      en: 'And when you seek help, seek help from Allah',
+      fr: 'Et lorsque tu cherches secours, cherche secours auprès d’Allah',
+      es: 'Y cuando busques ayuda, busca ayuda en Allah',
+      de: 'Und wenn du Hilfe suchst, dann suche Hilfe bei Allah',
+      tr: 'Yardım dilediğin zaman Allah’tan yardım dile',
+      ru: 'А если просишь о помощи, то проси помощи у Аллаха',
+      zh: '当你求助时，向真主求助'
+    }
+  ];
+  const _sessionQuote = MIQAT_RANDOM_QUOTES[Math.floor(Math.random() * MIQAT_RANDOM_QUOTES.length)];
+
   function updateQuote(){
     const qEl = document.getElementById('miqatQuoteBar');
     if(!qEl) return;
     const lang = ((typeof settings !== 'undefined' && settings) && settings.lang) || 'ar';
     const base = lang.split('-')[0].toLowerCase();
-    qEl.textContent = QUOTE_TR[lang] || QUOTE_TR[base] || QUOTE_TR.en;
+    let mainEl = qEl.querySelector('.miqatQuoteMain');
+    let subEl = qEl.querySelector('.miqatQuoteSub');
+    if(!mainEl){
+      qEl.innerHTML = '<div class="miqatQuoteMain"></div><div class="miqatQuoteSub"></div>';
+      mainEl = qEl.querySelector('.miqatQuoteMain');
+      subEl = qEl.querySelector('.miqatQuoteSub');
+    }
+    mainEl.textContent = _sessionQuote.ar;
+    if(base === 'ar'){
+      subEl.style.display = 'none';
+      subEl.textContent = '';
+    }else{
+      const tr = _sessionQuote[lang] || _sessionQuote[base] || _sessionQuote.en || '';
+      subEl.textContent = tr;
+      subEl.style.display = tr ? 'block' : 'none';
+      subEl.dir = (base === 'he' || base === 'fa' || base === 'ur') ? 'rtl' : 'ltr';
+    }
   }
 
   function applyIconShape(){
@@ -17821,6 +18272,656 @@ document.addEventListener('DOMContentLoaded',()=>{
         }
       }
     }, 140);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+
+
+/* ===== v48 Board-Style Note Editor (Classroom Board UX, Lighter for Notes) ===== */
+(function(){
+  const CW = 794, BASE_CH = 1020;
+  let activeNoteId = null;
+  let activeTool = 'text';      // 'text' | 'pen' | 'highlighter' | 'eraser' | 'move'
+  let penShape = 'free';        // 'free' | 'line' | 'arrow' | 'ellipse' | 'rect'
+  let zoom = 1;
+  let undoStack = [], redoStack = [];
+  let drawing = false, startPt = null, lastPt = null;
+  let panning = false, panStart = null;
+  let saveTimer = null;
+
+  const PEN_COLORS  = ['#FF3B5C','#38BDF8','#111827','#10B981','#F59E0B','#A855F7','#FFFFFF'];
+  const HIGH_COLORS = ['#FFE600','#34D399','#38BDF8','#FB7185','#FDBA74','#C084FC'];
+  const TEXT_COLORS = ['#222222','#0F172A','#1E3A8A','#7F1D1D','#064E3B','#F8FAFC','#FFF8D6'];
+
+  const el = id => document.getElementById(id);
+  function ensureBoard(){
+    const m = el('noteBoardEditor');
+    if(m && m.parentElement !== document.body) document.body.appendChild(m);
+    return m;
+  }
+  function getActiveNote(){ return notes.find(n => sameId(n.id, activeNoteId)) || null; }
+
+  function fmtDT(ts){
+    if(typeof _fmtNoteDT === 'function') return _fmtNoteDT(ts);
+    const d = new Date(ts || Date.now());
+    const pad = x => String(x).padStart(2,'0');
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function updateStats(n){
+    const dl = el('nbDatesLabel');
+    const cl = el('nbCountLabel');
+    if(dl && n) dl.textContent = `Created: ${fmtDT(n.createdAt)}   |   Updated: ${fmtDT(n.updatedAt || n.createdAt)}`;
+    if(cl && n){
+      const w = (String(n.text||'').trim().split(/\s+/).filter(Boolean)).length;
+      cl.textContent = `${w} كلمة`;
+    }
+  }
+
+  function syncCanvasHeight(){
+    const ta = el('nbTextArea'), sheet = el('nbSheet');
+    if(!ta || !sheet) return;
+    ta.style.height = 'auto';
+    const targetH = Math.max(BASE_CH, ta.scrollHeight + 16);
+    ta.style.height = targetH + 'px';
+    sheet.style.minHeight = targetH + 'px';
+    sheet.style.height = targetH + 'px';
+    const hi = el('nbHighCanvas'), pn = el('nbPenCanvas'), tp = el('nbTempCanvas');
+    if(!hi || !pn || !tp) return;
+    if(hi.height !== targetH){
+      const prevHi = hi.toDataURL('image/png');
+      const prevPn = pn.toDataURL('image/png');
+      hi.height = targetH; pn.height = targetH; tp.height = targetH;
+      drawDataUrlTo(hi, prevHi);
+      drawDataUrlTo(pn, prevPn);
+    }
+  }
+
+  function drawDataUrlTo(canvas, url, cb){
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if(!url){ if(cb) cb(); return; }
+    const img = new Image();
+    img.onload = ()=>{ ctx.clearRect(0,0,canvas.width,canvas.height); ctx.drawImage(img, 0, 0); if(cb) cb(); };
+    img.onerror = ()=>{ if(cb) cb(); };
+    img.src = url;
+  }
+
+  function snapshotLayers(){
+    const hi = el('nbHighCanvas'), pn = el('nbPenCanvas');
+    if(!hi || !pn) return null;
+    return { high: hi.toDataURL('image/png'), pen: pn.toDataURL('image/png') };
+  }
+
+  function pushUndo(){
+    const s = snapshotLayers();
+    if(!s) return;
+    undoStack.push(s);
+    if(undoStack.length > 30) undoStack.shift();
+    redoStack = [];
+  }
+
+  function restoreSnapshot(s){
+    if(!s) return;
+    drawDataUrlTo(el('nbHighCanvas'), s.high);
+    drawDataUrlTo(el('nbPenCanvas'), s.pen);
+    scheduleSaveLayers();
+  }
+
+  function isCanvasBlank(canvas){
+    if(!canvas) return true;
+    const ctx = canvas.getContext('2d');
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    for(let i = 3; i < data.length; i += 16){
+      if(data[i] !== 0) return false;
+    }
+    return true;
+  }
+
+  function persistLayersNow(){
+    const n = getActiveNote(); if(!n) return;
+    const hi = el('nbHighCanvas'), pn = el('nbPenCanvas');
+    n.highImg = (hi && !isCanvasBlank(hi)) ? hi.toDataURL('image/png') : '';
+    n.penImg  = (pn && !isCanvasBlank(pn)) ? pn.toDataURL('image/png') : '';
+    n.updatedAt = Date.now();
+    updateStats(n);
+    if(typeof saveJSON === 'function') saveJSON(STORAGE_KEYS.notes, notes);
+  }
+
+  function scheduleSaveLayers(){
+    if(saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(persistLayersNow, 250);
+  }
+
+  function applyNoteStyle(n){
+    const sheet = el('nbSheet'), ta = el('nbTextArea');
+    if(!sheet || !ta || !n) return;
+    const bg = n.bg || '#FFF8D6';
+    const tc = n.tc || '#222222';
+    const bgType = n.bgType || 'lined';
+    sheet.style.background = bg;
+    sheet.setAttribute('data-bg-type', bgType);
+    ta.style.color = tc;
+    ta.style.fontFamily = n.font || "'Cairo',sans-serif";
+    ta.style.fontSize = (Number(n.fontSize) || 18) + 'px';
+    const td = el('nbTextDot'); if(td) td.style.background = tc;
+    const bgPick = el('nbBgPick'); if(bgPick && /^#[0-9a-f]{6}$/i.test(bg)) bgPick.value = bg;
+    const tcPick = el('nbTcPick'); if(tcPick && /^#[0-9a-f]{6}$/i.test(tc)) tcPick.value = tc;
+    document.querySelectorAll('#noteBoardEditor .beBg[data-nb-bg]').forEach(b=>{
+      b.classList.toggle('active', b.getAttribute('data-nb-bg').toLowerCase() === bg.toLowerCase());
+    });
+    document.querySelectorAll('#noteBoardEditor .beBgType[data-nb-type]').forEach(b=>{
+      b.classList.toggle('active', b.getAttribute('data-nb-type') === bgType);
+    });
+  }
+
+  function applyZoom(){
+    const wrap = el('nbSheetScaleWrap'), lbl = el('nbZoomLabel');
+    if(wrap){
+      wrap.style.transform = `scale(${zoom})`;
+      const sheet = el('nbSheet');
+      if(sheet){
+        wrap.style.width = Math.round(CW * zoom) + 'px';
+        wrap.style.height = Math.round(sheet.offsetHeight * zoom) + 'px';
+      }
+    }
+    if(lbl) lbl.textContent = Math.round(zoom * 100) + '%';
+  }
+
+  function renderQuickSwatches(){
+    const pVal = (el('nbPenColor')?.value || '').toLowerCase();
+    const hVal = (el('nbHighColor')?.value || '').toLowerCase();
+    const tVal = (el('nbTcPick')?.value || '').toLowerCase();
+
+    const make = (wrapId, list, cur, onPick)=>{
+      const w = el(wrapId); if(!w) return;
+      w.innerHTML = '';
+      list.forEach(c=>{
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'nbQuickColor' + (c.toLowerCase() === cur ? ' active' : '');
+        b.style.background = c;
+        b.title = c;
+        b.addEventListener('click', ()=> onPick(c));
+        w.appendChild(b);
+      });
+    };
+    make('nbPenQuick', PEN_COLORS, pVal, c=>{
+      if(el('nbPenColor')) el('nbPenColor').value = c;
+      if(el('nbPenDot')) el('nbPenDot').style.background = c;
+      renderQuickSwatches();
+    });
+    make('nbHighQuick', HIGH_COLORS, hVal, c=>{
+      if(el('nbHighColor')) el('nbHighColor').value = c;
+      if(el('nbHighDot')) el('nbHighDot').style.background = c;
+      renderQuickSwatches();
+    });
+    make('nbTextQuick', TEXT_COLORS, tVal, c=>{
+      touchNote({ tc: c });
+      renderQuickSwatches();
+    });
+  }
+
+  function showPopupForTool(tool, forceOpen){
+    const pop = el('nbToolPopup'); if(!pop) return;
+    const map = { text:'nbPopupText', pen:'nbPopupPen', highlighter:'nbPopupHigh', eraser:'nbPopupEraser', move:'nbPopupMove' };
+    Object.values(map).forEach(id=>{ const d = el(id); if(d) d.style.display = 'none'; });
+    const target = el(map[tool]);
+    if(target) target.style.display = 'flex';
+    if(forceOpen === true) pop.classList.add('open');
+    else if(forceOpen === false) pop.classList.remove('open');
+    else pop.classList.toggle('open');
+  }
+
+  function setTool(tool, togglePopup){
+    const same = (tool === activeTool);
+    activeTool = tool;
+    const m = el('noteBoardEditor');
+    const scroll = el('nbSheetScroll');
+    if(m){
+      m.classList.toggle('mode-text', tool === 'text');
+      m.classList.toggle('mode-eraser', tool === 'eraser');
+      m.classList.toggle('mode-move', tool === 'move');
+      m.classList.toggle('draw-active', tool === 'pen' || tool === 'highlighter' || tool === 'eraser');
+    }
+    if(scroll) scroll.classList.toggle('mode-move', tool === 'move');
+    document.querySelectorAll('#nbSidebar .beTool[data-nb-tool]').forEach(b=>{
+      b.classList.toggle('active', b.getAttribute('data-nb-tool') === tool);
+    });
+    const labels = {
+      text:'وضع الكتابة', pen:'وضع القلم', highlighter:'وضع التظليل',
+      eraser:'وضع الممحاة', move:'وضع التحريك'
+    };
+    const badge = el('nbModeBadge');
+    if(badge) badge.textContent = labels[tool] || 'وضع الكتابة';
+    if(togglePopup){
+      showPopupForTool(tool, same ? undefined : true);
+    }
+    if(tool === 'text'){
+      setTimeout(()=> el('nbTextArea')?.focus(), 20);
+    }
+  }
+
+  function canvasPos(e, canvas){
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (canvas.width / r.width),
+      y: (e.clientY - r.top) * (canvas.height / r.height)
+    };
+  }
+
+  function drawLineSeg(ctx, a, b, size, color, alpha){
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = size;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawShapeOn(ctx, a, b, shape, size, color){
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = size;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    if(shape === 'line'){
+      ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+    }else if(shape === 'arrow'){
+      ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+      const ang = Math.atan2(b.y - a.y, b.x - a.x);
+      const head = Math.max(12, size * 3.5);
+      ctx.moveTo(b.x, b.y);
+      ctx.lineTo(b.x - head * Math.cos(ang - Math.PI/6), b.y - head * Math.sin(ang - Math.PI/6));
+      ctx.moveTo(b.x, b.y);
+      ctx.lineTo(b.x - head * Math.cos(ang + Math.PI/6), b.y - head * Math.sin(ang + Math.PI/6));
+    }else if(shape === 'rect'){
+      ctx.rect(a.x, a.y, b.x - a.x, b.y - a.y);
+    }else if(shape === 'ellipse'){
+      const rx = Math.abs(b.x - a.x) / 2, ry = Math.abs(b.y - a.y) / 2;
+      const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      ctx.ellipse(cx, cy, Math.max(1, rx), Math.max(1, ry), 0, 0, Math.PI * 2);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function eraseAt(a, b){
+    const sz = Number(el('nbEraserSize')?.value) || 24;
+    [el('nbPenCanvas'), el('nbHighCanvas')].forEach(cv=>{
+      if(!cv) return;
+      const ctx = cv.getContext('2d');
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = sz;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  window.miqatOpenNoteBoard = function(noteId){
+    const n = notes.find(x => sameId(x.id, noteId));
+    if(!n) return;
+    activeNoteId = n.id;
+    undoStack = []; redoStack = [];
+    zoom = 1;
+    const m = ensureBoard(); if(!m) return;
+    el('nbTitleInput').value = n.title || '';
+    el('nbTextArea').value = n.text || '';
+    el('nbFontSel').value = n.font || "'Cairo',sans-serif";
+    el('nbSizeSel').value = String(Number(n.fontSize) || 18);
+    applyNoteStyle(n);
+    updateStats(n);
+    renderQuickSwatches();
+    el('nbToolPopup')?.classList.remove('open');
+    m.classList.add('open');
+    m.setAttribute('aria-hidden','false');
+
+    // Reset canvases & load saved pen/highlighter layers
+    const hi = el('nbHighCanvas'), pn = el('nbPenCanvas'), tp = el('nbTempCanvas');
+    if(hi && pn && tp){
+      hi.height = BASE_CH; pn.height = BASE_CH; tp.height = BASE_CH;
+      tp.getContext('2d').clearRect(0,0,tp.width,tp.height);
+      drawDataUrlTo(hi, n.highImg || '');
+      drawDataUrlTo(pn, n.penImg || n.drawingData || '');
+    }
+    syncCanvasHeight();
+    applyZoom();
+    setTool('text', false);
+    setTimeout(()=> el('nbTextArea')?.focus(), 40);
+  };
+
+  function closeNoteBoard(){
+    if(saveTimer){ clearTimeout(saveTimer); saveTimer = null; persistLayersNow(); }
+    const m = el('noteBoardEditor');
+    if(m){ m.classList.remove('open'); m.setAttribute('aria-hidden','true'); }
+    el('nbToolPopup')?.classList.remove('open');
+    if(typeof saveJSON === 'function') saveJSON(STORAGE_KEYS.notes, notes);
+    if(typeof renderNotes === 'function') renderNotes();
+    if(typeof updateTiles === 'function') updateTiles();
+  }
+
+  function touchNote(patch){
+    const n = getActiveNote(); if(!n) return;
+    Object.assign(n, patch, { updatedAt: Date.now() });
+    applyNoteStyle(n);
+    updateStats(n);
+    if(typeof saveJSON === 'function') saveJSON(STORAGE_KEYS.notes, notes);
+  }
+
+  function wireNoteBoard(){
+    ensureBoard();
+    el('nbBackBtn')?.addEventListener('click', closeNoteBoard);
+    el('nbSaveBtn')?.addEventListener('click', ()=>{
+      persistLayersNow();
+      if(typeof toast === 'function') toast('تم حفظ الملاحظة ✅');
+    });
+    el('nbUndoBtn')?.addEventListener('click', ()=>{
+      if(!undoStack.length) return;
+      const cur = snapshotLayers();
+      if(cur) redoStack.push(cur);
+      restoreSnapshot(undoStack.pop());
+    });
+    el('nbRedoBtn')?.addEventListener('click', ()=>{
+      if(!redoStack.length) return;
+      const cur = snapshotLayers();
+      if(cur) undoStack.push(cur);
+      restoreSnapshot(redoStack.pop());
+    });
+    el('nbClearDrawBtn')?.addEventListener('click', ()=>{
+      if(!confirm('مسح الرسم والتظليل فقط مع إبقاء نص الملاحظة؟')) return;
+      pushUndo();
+      el('nbHighCanvas')?.getContext('2d').clearRect(0,0,CW,el('nbHighCanvas').height);
+      el('nbPenCanvas')?.getContext('2d').clearRect(0,0,CW,el('nbPenCanvas').height);
+      persistLayersNow();
+    });
+    el('nbDelBtn')?.addEventListener('click', ()=>{
+      if(!confirm('هل تريد حذف هذه الملاحظة؟')) return;
+      notes = notes.filter(n => !sameId(n.id, activeNoteId));
+      activeNoteId = null;
+      if(typeof persistAll === 'function') persistAll();
+      closeNoteBoard();
+    });
+    el('nbFullscreenBtn')?.addEventListener('click', ()=>{
+      const m = el('noteBoardEditor');
+      if(!document.fullscreenElement){ m?.requestFullscreen?.().catch(()=>{}); }
+      else{ document.exitFullscreen?.().catch(()=>{}); }
+    });
+    el('nbPopupClose')?.addEventListener('click', ()=> el('nbToolPopup')?.classList.remove('open'));
+    el('nbZoomReset')?.addEventListener('click', ()=>{ zoom = 1; applyZoom(); });
+
+    el('nbTitleInput')?.addEventListener('input', e=> touchNote({ title: e.target.value }));
+    el('nbTextArea')?.addEventListener('input', e=>{
+      touchNote({ text: e.target.value });
+      syncCanvasHeight();
+      applyZoom();
+    });
+    el('nbFontSel')?.addEventListener('change', e=>{ touchNote({ font: e.target.value }); syncCanvasHeight(); });
+    el('nbSizeSel')?.addEventListener('change', e=>{ touchNote({ fontSize: Number(e.target.value)||18 }); syncCanvasHeight(); });
+    el('nbBgPick')?.addEventListener('input', e=> touchNote({ bg: e.target.value }));
+    el('nbTcPick')?.addEventListener('input', e=>{ touchNote({ tc: e.target.value }); renderQuickSwatches(); });
+
+    document.querySelectorAll('#noteBoardEditor .beBg[data-nb-bg]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const bg = b.getAttribute('data-nb-bg');
+        const patch = { bg };
+        if(bg === '#0F172A' || bg === '#0F5132'){
+          const n = getActiveNote();
+          if(n && (!n.tc || n.tc.toLowerCase() === '#222222' || n.tc.toLowerCase() === '#0f172a')) patch.tc = '#F8FAFC';
+        }else{
+          const n = getActiveNote();
+          if(n && (n.tc || '').toLowerCase() === '#f8fafc') patch.tc = '#222222';
+        }
+        touchNote(patch);
+        renderQuickSwatches();
+      });
+    });
+    document.querySelectorAll('#noteBoardEditor .beBgType[data-nb-type]').forEach(b=>{
+      b.addEventListener('click', ()=> touchNote({ bgType: b.getAttribute('data-nb-type') }));
+    });
+    document.querySelectorAll('#nbSidebar .beTool[data-nb-tool]').forEach(b=>{
+      b.addEventListener('click', ()=> setTool(b.getAttribute('data-nb-tool'), true));
+    });
+    document.querySelectorAll('#noteBoardEditor .penShape[data-nb-shape]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        penShape = b.getAttribute('data-nb-shape');
+        document.querySelectorAll('#noteBoardEditor .penShape[data-nb-shape]').forEach(x=>{
+          x.classList.toggle('active', x.getAttribute('data-nb-shape') === penShape);
+        });
+      });
+    });
+
+    el('nbPenColor')?.addEventListener('input', e=>{
+      if(el('nbPenDot')) el('nbPenDot').style.background = e.target.value;
+      renderQuickSwatches();
+    });
+    el('nbHighColor')?.addEventListener('input', e=>{
+      if(el('nbHighDot')) el('nbHighDot').style.background = e.target.value;
+      renderQuickSwatches();
+    });
+    el('nbPenSize')?.addEventListener('input', e=>{ if(el('nbPenSizeLabel')) el('nbPenSizeLabel').textContent = e.target.value; });
+    el('nbHighSize')?.addEventListener('input', e=>{ if(el('nbHighSizeLabel')) el('nbHighSizeLabel').textContent = e.target.value; });
+    el('nbHighOpacity')?.addEventListener('input', e=>{ if(el('nbHighOpacityLabel')) el('nbHighOpacityLabel').textContent = e.target.value + '%'; });
+    el('nbEraserSize')?.addEventListener('input', e=>{ if(el('nbEraserSizeLabel')) el('nbEraserSizeLabel').textContent = e.target.value; });
+
+    // Shift + Wheel zoom
+    const scroll = el('nbSheetScroll');
+    scroll?.addEventListener('wheel', e=>{
+      if(!e.shiftKey) return;
+      e.preventDefault();
+      zoom = Math.max(0.5, Math.min(2.2, +(zoom + (e.deltaY < 0 ? 0.1 : -0.1)).toFixed(2)));
+      applyZoom();
+    }, { passive:false });
+
+    // Pointer drawing & panning on #nbTempCanvas
+    const tp = el('nbTempCanvas');
+    tp?.addEventListener('pointerdown', e=>{
+      if(activeTool === 'move'){
+        panning = true;
+        panStart = { x: e.clientX, y: e.clientY, sl: scroll.scrollLeft, st: scroll.scrollTop };
+        scroll?.classList.add('panning');
+        tp.setPointerCapture?.(e.pointerId);
+        return;
+      }
+      if(activeTool !== 'pen' && activeTool !== 'highlighter' && activeTool !== 'eraser') return;
+      e.preventDefault();
+      pushUndo();
+      drawing = true;
+      startPt = canvasPos(e, tp);
+      lastPt = startPt;
+      tp.setPointerCapture?.(e.pointerId);
+      if(activeTool === 'eraser') eraseAt(startPt, startPt);
+      else if(activeTool === 'pen' && penShape === 'free'){
+        drawLineSeg(el('nbPenCanvas').getContext('2d'), startPt, startPt, Number(el('nbPenSize').value)||4, el('nbPenColor').value, 1);
+      }else if(activeTool === 'highlighter'){
+        const alpha = (Number(el('nbHighOpacity').value)||38) / 100;
+        drawLineSeg(tp.getContext('2d'), startPt, startPt, Number(el('nbHighSize').value)||26, el('nbHighColor').value, alpha);
+      }
+    });
+    tp?.addEventListener('pointermove', e=>{
+      if(panning && panStart){
+        scroll.scrollLeft = panStart.sl - (e.clientX - panStart.x);
+        scroll.scrollTop  = panStart.st - (e.clientY - panStart.y);
+        return;
+      }
+      if(!drawing) return;
+      const np = canvasPos(e, tp);
+      const tCtx = tp.getContext('2d');
+      if(activeTool === 'eraser'){
+        eraseAt(lastPt, np);
+        lastPt = np;
+      }else if(activeTool === 'pen' && penShape === 'free'){
+        drawLineSeg(el('nbPenCanvas').getContext('2d'), lastPt, np, Number(el('nbPenSize').value)||4, el('nbPenColor').value, 1);
+        lastPt = np;
+      }else if(activeTool === 'pen'){
+        tCtx.clearRect(0, 0, tp.width, tp.height);
+        drawShapeOn(tCtx, startPt, np, penShape, Number(el('nbPenSize').value)||4, el('nbPenColor').value);
+      }else if(activeTool === 'highlighter'){
+        const alpha = (Number(el('nbHighOpacity').value)||38) / 100;
+        drawLineSeg(tCtx, lastPt, np, Number(el('nbHighSize').value)||26, el('nbHighColor').value, alpha);
+        lastPt = np;
+      }
+    });
+    const endPointer = e=>{
+      if(panning){
+        panning = false; panStart = null;
+        scroll?.classList.remove('panning');
+        return;
+      }
+      if(!drawing) return;
+      drawing = false;
+      const tCtx = tp.getContext('2d');
+      if(activeTool === 'pen' && penShape !== 'free'){
+        const endPt = canvasPos(e, tp);
+        drawShapeOn(el('nbPenCanvas').getContext('2d'), startPt, endPt, penShape, Number(el('nbPenSize').value)||4, el('nbPenColor').value);
+        tCtx.clearRect(0, 0, tp.width, tp.height);
+      }else if(activeTool === 'highlighter'){
+        // Composite temp stroke onto highlighter layer cleanly without double-alpha overlap
+        el('nbHighCanvas').getContext('2d').drawImage(tp, 0, 0);
+        tCtx.clearRect(0, 0, tp.width, tp.height);
+      }
+      scheduleSaveLayers();
+    };
+    tp?.addEventListener('pointerup', endPointer);
+    tp?.addEventListener('pointercancel', endPointer);
+
+    // Keyboard shortcuts when note editor is open
+    document.addEventListener('keydown', e=>{
+      const m = el('noteBoardEditor');
+      if(!m || !m.classList.contains('open')) return;
+      if(e.key === 'Escape'){
+        e.preventDefault();
+        const pop = el('nbToolPopup');
+        if(pop && pop.classList.contains('open')) pop.classList.remove('open');
+        else closeNoteBoard();
+      }else if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && activeTool !== 'text'){
+        e.preventDefault();
+        if(e.shiftKey) el('nbRedoBtn')?.click();
+        else el('nbUndoBtn')?.click();
+      }else if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){
+        e.preventDefault();
+        el('nbSaveBtn')?.click();
+      }
+    });
+
+    // When user clicks "+ ملاحظة", immediately open the newly created note in the full-screen Board-Style Editor!
+    const addBtn = el('addNoteBtn');
+    if(addBtn){
+      addBtn.addEventListener('click', ()=>{
+        setTimeout(()=>{
+          if(notes && notes.length){
+            const newest = notes[0];
+            if(newest && !newest.updatedAt) newest.updatedAt = newest.createdAt || Date.now();
+            window.miqatOpenNoteBoard(newest.id);
+          }
+        }, 60);
+      });
+    }
+  }
+
+  // ---- Header / Footer Divider Line Mode: 'below' vs 'inline' ----
+  function applyHfRuleMode(mode){
+    const isRs = mode === 'rs';
+    const item = isRs ? (typeof getActiveRs==='function'?getActiveRs():null) : (typeof getActiveBk==='function'?getActiveBk():null);
+    const sec = isRs ? (typeof getActiveRsSec==='function'?getActiveRsSec():null) : (typeof getActiveBkCh==='function'?getActiveBkCh():null);
+    if(!item || !sec) return;
+    const pages = (typeof ensureSecPages==='function') ? ensureSecPages(sec) : [];
+    const pg = pages[sec.activePageIdx || 0] || {};
+    const rm = pg.hfRuleMode || sec.hfRuleMode || item.hfRuleMode || 'below';
+    const selEl = document.getElementById(mode+'HfRuleMode');
+    if(selEl && document.activeElement !== selEl) selEl.value = rm;
+
+    const rThick = Number(pg.hfRuleThick ?? sec.hfRuleThick ?? item.hfRuleThick ?? 1);
+    const rW = Number(pg.hfRuleW ?? sec.hfRuleW ?? item.hfRuleW ?? 100);
+    const borderCss = rThick > 0 ? `${rThick}px solid #9ca3af` : 'none';
+
+    [document.getElementById(isRs?'rsRunHead':'bkRunHead'), document.getElementById(isRs?'rsRunFoot':'bkRunFoot')].forEach(bar=>{
+      if(!bar) return;
+      const rule = bar.querySelector('.hfRuleLine');
+      if(!rule) return;
+      rule.style.borderTop = borderCss;
+      if(rm === 'inline'){
+        bar.style.display = 'flex';
+        bar.style.flexWrap = 'nowrap';
+        bar.style.alignItems = 'center';
+        bar.style.gap = '10px';
+        rule.style.flex = '1';
+        rule.style.flexBasis = 'auto';
+        rule.style.width = 'auto';
+        rule.style.maxWidth = rW + '%';
+        rule.style.marginTop = '0';
+        rule.style.marginBottom = '0';
+        rule.style.order = '1';
+      } else {
+        bar.style.flexWrap = 'wrap';
+        bar.style.gap = '0';
+        rule.style.flex = 'none';
+        rule.style.flexBasis = '100%';
+        rule.style.maxWidth = '100%';
+        rule.style.width = rW + '%';
+        rule.style.order = bar.id.includes('Foot') ? '-1' : '2';
+      }
+    });
+  }
+
+  function wireHfModes(){
+    ['rs','bk'].forEach(mode=>{
+      const sel = document.getElementById(mode+'HfRuleMode');
+      if(sel){
+        sel.addEventListener('change', ()=>{
+          const item = mode==='rs' ? getActiveRs?.() : getActiveBk?.();
+          const sec = mode==='rs' ? getActiveRsSec?.() : getActiveBkCh?.();
+          const pg = (typeof ensureSecPages==='function' && sec) ? ensureSecPages(sec)[sec.activePageIdx||0] : null;
+          if(pg) pg.hfRuleMode = sel.value;
+          else if(item) item.hfRuleMode = sel.value;
+          applyHfRuleMode(mode);
+          if(typeof saveStudiosData==='function') saveStudiosData();
+        });
+      }
+      ['Page','Sec','All'].forEach(sc=>{
+        document.getElementById(mode+'HfApply'+sc)?.addEventListener('click', ()=>{
+          const val = document.getElementById(mode+'HfRuleMode')?.value || 'below';
+          const item = mode==='rs' ? getActiveRs?.() : getActiveBk?.();
+          const sec = mode==='rs' ? getActiveRsSec?.() : getActiveBkCh?.();
+          if(!item || !sec) return;
+          if(sc === 'Page'){
+            const pg = ensureSecPages(sec)[sec.activePageIdx||0]; if(pg) pg.hfRuleMode = val;
+          } else if(sc === 'Sec'){
+            sec.hfRuleMode = val; ensureSecPages(sec).forEach(pg=>pg.hfRuleMode = val);
+          } else {
+            item.hfRuleMode = val;
+            (mode==='rs' ? (item.sections||[]) : (item.chapters||[])).forEach(s=>{ s.hfRuleMode=val; ensureSecPages(s).forEach(pg=>pg.hfRuleMode=val); });
+          }
+          setTimeout(()=>applyHfRuleMode(mode), 35);
+          if(typeof saveStudiosData==='function') saveStudiosData();
+        });
+      });
+      const ind = document.getElementById(mode==='rs'?'rsPageIndicator':'bkPageIndicator');
+      if(ind && typeof MutationObserver !== 'undefined'){
+        new MutationObserver(()=> setTimeout(()=>applyHfRuleMode(mode), 45)).observe(ind, {childList:true,characterData:true,subtree:true});
+      }
+    });
+  }
+
+  function boot(){
+    wireNoteBoard();
+    wireHfModes();
+    setTimeout(()=>{ applyHfRuleMode('rs'); applyHfRuleMode('bk'); }, 700);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
