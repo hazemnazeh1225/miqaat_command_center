@@ -1,10 +1,11 @@
 {
+  "id": "./",
   "name": "مِيقات — مركز الإنتاجية والمعرفة",
   "short_name": "مِيقات",
   "description": "مساحة عمل عربية شاملة للمهام والأهداف والملاحظات والمصروفات والسبورة وملاذ الكاتب والبحث العلمي.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
@@ -39,22 +40,22 @@
     {
       "name": "المهام والروتين",
       "short_name": "المهام",
-      "url": "./index.html#tasks"
+      "url": "./#tasks"
     },
     {
       "name": "الملاحظات",
       "short_name": "الملاحظات",
-      "url": "./index.html#notes"
+      "url": "./#notes"
     },
     {
       "name": "المصاريف والأرباح",
       "short_name": "المصروفات",
-      "url": "./index.html#expenses"
+      "url": "./#expenses"
     },
     {
       "name": "البحث العلمي",
       "short_name": "الأبحاث",
-      "url": "./index.html#research"
+      "url": "./#research"
     }
   ]
 }

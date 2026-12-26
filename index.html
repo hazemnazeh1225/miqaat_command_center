@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="مِيقات">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%230B0D14%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2264%22%20r%3D%2240%22%20fill%3D%22none%22%20stroke%3D%22%23F43F6E%22%20stroke-width%3D%228%22/%3E%3Cpath%20d%3D%22M64%2038v28l20%2012%22%20fill%3D%22none%22%20stroke%3D%22%237C9CFF%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="manifest" href="./manifest.json">
@@ -2617,7 +2618,7 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
     </div>
   </div>
 </div>
-<div class="modal" id="settingsModal"><div class="modalBox"><div class="flex space"><h2>⚙️ تخصيص مِيقات</h2><div class="flex" style="gap:8px;align-items:center"><button type="button" class="miqatSyncHeaderBtn" id="settingsSyncBtn" title="مزامنة البيانات الآن">☁️ مزامنة</button><button type="button" id="closeSettingsBtn">✕</button></div></div><label id="langSettingLabel">🌍 اللغة (Language)</label><div class="langPickerBox"><input type="text" id="langSearchInput" placeholder="ابحث عن لغة... Search language..."><select id="setLang"></select><div class="langMetaHint" id="langMetaHint">يتغير اتجاه الموقع وكل النصوص تلقائياً — جاهز لقائمة الـ Tray أيضاً.</div></div><label>ثيم الموقع</label><div class="flex" style="gap:8px;align-items:center"><select id="themeSelect" style="flex:1"></select><div id="themeMiniSwatches" style="display:flex;gap:4px;align-items:center"></div></div><label>شكل أيقونات الشاشة الرئيسية</label><select id="setHomeIconShape"><option value="square">مربع ناعم</option><option value="circle">دائري</option></select><label>خلفية مخصصة — صورة من جهازك (اختياري)</label><div class="flex"><button type="button" id="pickBgBtn">🖼️ ارفع صورة خلفية</button><input type="file" id="bgImageInput" hidden accept="image/*"><button type="button" id="clearBgBtn">إزالة الصورة</button></div><label>الخط الرئيسي</label><select id="setFontSelect"></select><div class="flex" style="margin-top:14px"><button class="btnGold" style="flex:1" type="button" id="saveCloseSettingsBtn">حفظ وإغلاق</button><button style="flex:1" type="button" id="resetSettingsBtn">↺ إعادة ضبط المصنع</button></div></div></div>
+<div class="modal" id="settingsModal"><div class="modalBox"><div class="flex space"><h2>⚙️ تخصيص مِيقات</h2><div class="flex" style="gap:8px;align-items:center"><button type="button" class="miqatSyncHeaderBtn" id="pwaInstallBtn" title="تثبيت مِيقات كتطبيق على جهازك" style="background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.38);color:#7DD3FC">📲 تثبيت</button><button type="button" class="miqatSyncHeaderBtn" id="settingsSyncBtn" title="مزامنة البيانات الآن">☁️ مزامنة</button><button type="button" id="closeSettingsBtn">✕</button></div></div><div id="pwaDiagBanner" style="display:none;margin:8px 0 10px;padding:8px 11px;border-radius:10px;background:rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.22);font-size:12px;color:var(--muted);line-height:1.6"></div><label id="langSettingLabel">🌍 اللغة (Language)</label><div class="langPickerBox"><input type="text" id="langSearchInput" placeholder="ابحث عن لغة... Search language..."><select id="setLang"></select><div class="langMetaHint" id="langMetaHint">يتغير اتجاه الموقع وكل النصوص تلقائياً — جاهز لقائمة الـ Tray أيضاً.</div></div><label>ثيم الموقع</label><div class="flex" style="gap:8px;align-items:center"><select id="themeSelect" style="flex:1"></select><div id="themeMiniSwatches" style="display:flex;gap:4px;align-items:center"></div></div><label>شكل أيقونات الشاشة الرئيسية</label><select id="setHomeIconShape"><option value="square">مربع ناعم</option><option value="circle">دائري</option></select><label>خلفية مخصصة — صورة من جهازك (اختياري)</label><div class="flex"><button type="button" id="pickBgBtn">🖼️ ارفع صورة خلفية</button><input type="file" id="bgImageInput" hidden accept="image/*"><button type="button" id="clearBgBtn">إزالة الصورة</button></div><label>الخط الرئيسي</label><select id="setFontSelect"></select><div class="flex" style="margin-top:14px"><button class="btnGold" style="flex:1" type="button" id="saveCloseSettingsBtn">حفظ وإغلاق</button><button style="flex:1" type="button" id="resetSettingsBtn">↺ إعادة ضبط المصنع</button></div></div></div>
 
 <!-- ===== Research Paper Studio (البحث العلمي) ===== -->
 <div class="studioOverlay" id="researchStudio">
@@ -6194,12 +6195,69 @@ if(_pwaBtn)_pwaBtn.addEventListener('click',async()=>{
   } else if(isIOS){
     toast('على الآيفون: اضغط زر المشاركة (Share) ← إضافة إلى الشاشة الرئيسية');
   } else {
-    toast('من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو تأكد أن ملفات PWA مرفوعة بجانب index.html على HTTPS');
+    if(window.miqatCheckPwa)window.miqatCheckPwa();
+    toast('تم فحص حالة التثبيت — راجع الرسالة أسفل عنوان الإعدادات.');
   }
 });
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.protocol==='http:')){
-  try{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});}catch(err){}
+  try{
+    navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>{
+      window._miqatSwReg=reg;
+      window._miqatSwError=null;
+    }).catch(err=>{
+      window._miqatSwError=String(err&&err.message||err);
+      console.warn('Miqat SW registration failed:',err);
+    });
+  }catch(err){
+    window._miqatSwError=String(err&&err.message||err);
+  }
 }
+window.miqatCheckPwa=async function(){
+  const box=el('pwaDiagBanner');
+  if(!box)return;
+  const protoOk=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+  const lines=[];
+  if(!protoOk){
+    lines.push('⚠️ التثبيت يعمل فقط عبر HTTPS أو localhost.');
+  }
+  try{
+    const mr=await fetch('./manifest.json',{cache:'no-store'});
+    if(!mr.ok) lines.push('⚠️ ملف manifest.json غير موجود (HTTP '+mr.status+').');
+    else lines.push('✅ manifest.json متاح.');
+  }catch(e){
+    lines.push('⚠️ تعذر تحميل manifest.json.');
+  }
+  try{
+    const ir=await fetch('./icon-192.png',{cache:'no-store'});
+    if(!ir.ok) lines.push('⚠️ الأيقونة icon-192.png غير موجودة (HTTP '+ir.status+').');
+    else lines.push('✅ icon-192.png متاحة.');
+  }catch(e){
+    lines.push('⚠️ تعذر تحميل icon-192.png.');
+  }
+  try{
+    const ir2=await fetch('./icon-512.png',{cache:'no-store'});
+    if(!ir2.ok) lines.push('⚠️ الأيقونة icon-512.png غير موجودة (HTTP '+ir2.status+').');
+    else lines.push('✅ icon-512.png متاحة.');
+  }catch(e){
+    lines.push('⚠️ تعذر تحميل icon-512.png.');
+  }
+  if(window._miqatSwError){
+    lines.push('⚠️ خطأ Service Worker: '+window._miqatSwError);
+  }else if('serviceWorker' in navigator){
+    try{
+      const r=await navigator.serviceWorker.getRegistration('./');
+      if(r&&(r.active||r.installing||r.waiting)) lines.push('✅ Service Worker مسجّل ويعمل.');
+      else lines.push('⚠️ Service Worker لم يُسجّل بعد (تأكد من وجود sw.js جنب index.html).');
+    }catch(e){}
+  }
+  if(deferredInstallPrompt){
+    lines.push('✅ المتصفح جاهز — اضغط زر «📲 تثبيت» بالأعلى.');
+  }else if(protoOk){
+    lines.push('ℹ️ إذا لم تظهر أيقونة التثبيت بشريط العنوان، استخدم قائمة المتصفح (⋮ ← حفظ ومشاركة ← تثبيت الصفحة كتطبيق) أو اعمل Hard Refresh.');
+  }
+  box.innerHTML=lines.join('<br>');
+  box.style.display='block';
+};
 
 initHeavyStorage();
 
@@ -13358,6 +13416,12 @@ function buildBookExportHtml(b, isEbook){
   _syncExtraI18n();
 })();
 
+
+/* v34 PWA settings diagnostic trigger */
+document.addEventListener('DOMContentLoaded',()=>{
+  const sb=document.getElementById('homeBtnSettings');
+  if(sb)sb.addEventListener('click',()=>{setTimeout(()=>{if(window.miqatCheckPwa && location.protocol!=='file:')window.miqatCheckPwa();},180);});
+});
 </script>
 </div>
 </body>
