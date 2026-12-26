@@ -1,5 +1,5 @@
-/* Miqat PWA Service Worker (Offline-First App Shell) */
-const CACHE_NAME = 'miqat-pwa-v1';
+/* Miqat PWA Service Worker v2 (GitHub Pages & Offline-First Resilient) */
+const CACHE_NAME = 'miqat-pwa-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,9 +12,14 @@ const APP_SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) => Promise.allSettled(
+        APP_SHELL.map((url) =>
+          fetch(url, { cache: 'reload' })
+            .then((res) => (res && res.ok) ? cache.put(url, res) : null)
+            .catch(() => null)
+        )
+      ))
       .then(() => self.skipWaiting())
-      .catch(() => self.skipWaiting())
   );
 });
 
@@ -33,18 +38,16 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  // Never cache dynamic cloud sync endpoints (Firebase / Cloudflare APIs)
   if (url.hostname.includes('firebase') || url.hostname.includes('firestore') || url.pathname.startsWith('/api/')) {
     return;
   }
 
-  // HTML navigations: Network-first, fallback to cache -> offline.html
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
           return res;
         })
         .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html') || caches.match('./offline.html')))
@@ -52,14 +55,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets & Google Fonts: Cache-first with background refresh
   event.respondWith(
     caches.match(req).then((cached) => {
       const fetchPromise = fetch(req)
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
           }
           return res;
         })

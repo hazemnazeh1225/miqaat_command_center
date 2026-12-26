@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="مِيقات">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%230B0D14%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2264%22%20r%3D%2240%22%20fill%3D%22none%22%20stroke%3D%22%23F43F6E%22%20stroke-width%3D%228%22/%3E%3Cpath%20d%3D%22M64%2038v28l20%2012%22%20fill%3D%22none%22%20stroke%3D%22%237C9CFF%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="manifest" href="./manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@400;700&family=Reem+Kufi:wght@600&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
@@ -1601,6 +1602,34 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
 .studioPage.wysiwygPaper .spEditor{position:relative;z-index:2}
 /* ================================================= */
 
+
+/* ===== v33: Footnote Width Controls + Header/Footer Style + Editor Corner ===== */
+#fnLinePop{flex-direction:column!important;min-width:235px;gap:8px!important;padding:10px!important}
+.fnPopRow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fnPopRow button{flex:1;justify-content:center}
+.fnWidthBox{display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--line);padding-top:7px;font-size:11.5px;color:var(--muted)}
+.fnWidthBox input[type="range"]{width:100%;accent-color:var(--accent)}
+.fnQuickWidths{display:flex;gap:5px}
+.fnQuickWidths button{padding:3px 7px!important;font-size:11px!important;border-radius:6px!important}
+
+.studioHfGrid2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px;padding-top:8px;border-top:1px dashed var(--line)}
+@media(max-width:780px){.studioHfGrid2{grid-template-columns:1fr 1fr}}
+.studioHfField select,.studioHfField input[type="range"]{width:100%;padding:5px 7px;border-radius:8px;font-size:12px;background:var(--bg);border:1px solid var(--line);color:var(--text);accent-color:var(--accent)}
+
+.editorCornerGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:640px){.editorCornerGrid{grid-template-columns:1fr}}
+.ecTile{
+  background:var(--card2,rgba(128,128,128,.08));border:1px solid var(--line);
+  border-radius:16px;padding:24px 16px;text-align:center;cursor:pointer;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+  color:var(--text);display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.ecTile:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 26px rgba(0,0,0,.28)}
+.ecTile .big{font-size:40px;line-height:1}
+.ecTile h3{margin:0;font-size:17px;font-weight:900}
+.ecTile p{margin:0;font-size:12px;color:var(--muted)}
+/* ================================================================================= */
+
 </style>
 </head>
 <body data-theme="cyberpunk" data-icon-shape="square">
@@ -2273,6 +2302,12 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
         <path d="M16 12h5v4h-5a2 2 0 010-4z"/>
       </svg>
     </button>
+    <button type="button" class="miqatRailBtn" id="homeBtnEditor" title="ركن المحرر">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="3"/>
+        <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
   </nav>
 
   <!-- Quote of the Day (above bottom dock, outside theme-shape animation) -->
@@ -2680,7 +2715,7 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
             <span class="studioExtSizeBadge" id="rsPaperSizeBadge">A4 • 210×297 mm</span>
           </div>
           <div class="studioPageNav" id="rsPageNavBar"><div class="spnGroup"><button type="button" id="rsPrevPageBtn" title="الصفحة السابقة">▶ السابقة</button><span class="spnBadge" id="rsPageIndicator">صفحة 1 من 1</span><button type="button" id="rsNextPageBtn" title="الصفحة التالية">التالية ◀</button></div><div class="spnGroup"><button type="button" class="spnAddBtn" id="rsAddPageBtn" title="إضافة صفحة جديدة داخل هذا القسم">+ صفحة</button><button type="button" id="rsHfToggleBtn" title="إعدادات رأس وتذييل ورقم الصفحة">⚙ رأس/تذييل</button><button type="button" id="rsDelPageBtn" title="حذف هذه الصفحة">🗑 حذف</button></div></div>
-          <div class="studioHfDrawer" id="rsHfDrawer"><div class="studioHfGrid"><div class="studioHfField"><label>نص أعلى الصفحة (الترويسة)</label><input id="rsHfHead" placeholder="اتركه فارغاً للتلقائي أو اكتب نصاً..."></div><div class="studioHfField"><label>نص أسفل الصفحة (التذييل)</label><input id="rsHfFoot" placeholder="مثال: اسم البحث / حقوق النشر"></div><div class="studioHfField"><label>رقم خاص للصفحة</label><input id="rsHfNum" placeholder="تلقائي أو - لإخفاء"></div></div><div class="studioHfBtns"><button type="button" class="primary" id="rsHfApplyPage">تطبيق على هذه الصفحة</button><button type="button" id="rsHfApplySec">تطبيق على كل القسم</button><button type="button" id="rsHfApplyAll">تطبيق على كل البحث</button></div></div>
+          <div class="studioHfDrawer" id="rsHfDrawer"><div class="studioHfGrid"><div class="studioHfField"><label>نص أعلى الصفحة (الترويسة)</label><input id="rsHfHead" placeholder="اتركه فارغاً للتلقائي أو اكتب نصاً..."></div><div class="studioHfField"><label>نص أسفل الصفحة (التذييل)</label><input id="rsHfFoot" placeholder="مثال: اسم البحث / حقوق النشر"></div><div class="studioHfField"><label>رقم خاص للصفحة</label><input id="rsHfNum" placeholder="تلقائي أو - لإخفاء"></div></div><div class="studioHfGrid2"><div class="studioHfField"><label>محاذاة الترويسة والتذييل</label><select id="rsHfAlign"><option value="center">في المنتصف</option><option value="right">على اليمين</option><option value="left">على اليسار</option></select></div><div class="studioHfField"><label>المسافة/الارتفاع: <span id="rsHfGapLbl">10</span>px</label><input type="range" id="rsHfGap" min="2" max="46" value="10"></div><div class="studioHfField"><label>سمك الخط الفاصل</label><select id="rsHfRuleThick"><option value="1">رفيع (1px)</option><option value="2">متوسط (2px)</option><option value="3">سميك (3px)</option><option value="0">بدون خط</option></select></div><div class="studioHfField"><label>عرض الخط الفاصل: <span id="rsHfRuleWLbl">100</span>%</label><input type="range" id="rsHfRuleW" min="15" max="100" value="100"></div></div><div class="studioHfBtns"><button type="button" class="primary" id="rsHfApplyPage">تطبيق على هذه الصفحة</button><button type="button" id="rsHfApplySec">تطبيق على كل القسم</button><button type="button" id="rsHfApplyAll">تطبيق على كل البحث</button></div></div>
         </div>
         <div class="studioPage wysiwygPaper" id="rsPageBox">
           <div class="wysiwygRunHead" id="rsRunHead"></div>
@@ -2780,7 +2815,7 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
             <span class="studioExtSizeBadge" id="bkPaperSizeBadge">A5 • 148×210 mm</span>
           </div>
           <div class="studioPageNav" id="bkPageNavBar"><div class="spnGroup"><button type="button" id="bkPrevPageBtn" title="الصفحة السابقة">▶ السابقة</button><span class="spnBadge" id="bkPageIndicator">صفحة 1 من 1</span><button type="button" id="bkNextPageBtn" title="الصفحة التالية">التالية ◀</button></div><div class="spnGroup"><button type="button" class="spnAddBtn" id="bkAddPageBtn" title="إضافة صفحة جديدة داخل هذا الفصل">+ صفحة</button><button type="button" id="bkHfToggleBtn" title="إعدادات رأس وتذييل ورقم الصفحة">⚙ رأس/تذييل</button><button type="button" id="bkDelPageBtn" title="حذف هذه الصفحة">🗑 حذف</button></div></div>
-          <div class="studioHfDrawer" id="bkHfDrawer"><div class="studioHfGrid"><div class="studioHfField"><label>نص أعلى الصفحة (الترويسة)</label><input id="bkHfHead" placeholder="اتركه فارغاً للتلقائي أو اكتب نصاً..."></div><div class="studioHfField"><label>نص أسفل الصفحة (التذييل)</label><input id="bkHfFoot" placeholder="مثال: اسم الكتاب / المؤلف"></div><div class="studioHfField"><label>رقم خاص للصفحة</label><input id="bkHfNum" placeholder="تلقائي أو - لإخفاء"></div></div><div class="studioHfBtns"><button type="button" class="primary" id="bkHfApplyPage">تطبيق على هذه الصفحة</button><button type="button" id="bkHfApplySec">تطبيق على كل الفصل</button><button type="button" id="bkHfApplyAll">تطبيق على كل الكتاب</button></div></div>
+          <div class="studioHfDrawer" id="bkHfDrawer"><div class="studioHfGrid"><div class="studioHfField"><label>نص أعلى الصفحة (الترويسة)</label><input id="bkHfHead" placeholder="اتركه فارغاً للتلقائي أو اكتب نصاً..."></div><div class="studioHfField"><label>نص أسفل الصفحة (التذييل)</label><input id="bkHfFoot" placeholder="مثال: اسم الكتاب / المؤلف"></div><div class="studioHfField"><label>رقم خاص للصفحة</label><input id="bkHfNum" placeholder="تلقائي أو - لإخفاء"></div></div><div class="studioHfGrid2"><div class="studioHfField"><label>محاذاة الترويسة والتذييل</label><select id="bkHfAlign"><option value="center">في المنتصف</option><option value="right">على اليمين</option><option value="left">على اليسار</option></select></div><div class="studioHfField"><label>المسافة/الارتفاع: <span id="bkHfGapLbl">10</span>px</label><input type="range" id="bkHfGap" min="2" max="46" value="10"></div><div class="studioHfField"><label>سمك الخط الفاصل</label><select id="bkHfRuleThick"><option value="1">رفيع (1px)</option><option value="2">متوسط (2px)</option><option value="3">سميك (3px)</option><option value="0">بدون خط</option></select></div><div class="studioHfField"><label>عرض الخط الفاصل: <span id="bkHfRuleWLbl">100</span>%</label><input type="range" id="bkHfRuleW" min="15" max="100" value="100"></div></div><div class="studioHfBtns"><button type="button" class="primary" id="bkHfApplyPage">تطبيق على هذه الصفحة</button><button type="button" id="bkHfApplySec">تطبيق على كل الفصل</button><button type="button" id="bkHfApplyAll">تطبيق على كل الكتاب</button></div></div>
         </div>
         <div class="studioPage wysiwygPaper" id="bkPageBox">
           <div class="wysiwygRunHead" id="bkRunHead"></div>
@@ -3393,9 +3428,20 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
 
 
 <div id="miqatSyncPrompt" role="status" aria-live="polite"><span class="mspText">☁️ قمت بعمل تغيير، هل تريد المزامنة الآن؟</span><span id="syncPromptTimer" title="يختفي تلقائياً">10</span><span class="mspBtns"><button type="button" id="syncPromptYes" title="مزامنة الآن">✓ نعم</button><button type="button" id="syncPromptNo" title="لاحقاً">✕ لا</button></span><div id="syncPromptProg"><div id="syncPromptProgFill"></div></div>
-<div id="fnLinePop" role="menu" aria-label="اختيار سمك فاصل الحاشية">
-  <button type="button" data-fnline="thin"><span class="fnDemoThin"></span> رفيع</button>
-  <button type="button" data-fnline="thick"><span class="fnDemoThick"></span> سميك</button>
+<div id="fnLinePop" role="menu" aria-label="اختيار سمك وعرض فاصل الحاشية">
+  <div class="fnWidthBox" style="border-top:none;padding-top:0">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span>عرض خط الحاشية</span><b id="fnWidthLbl" style="color:var(--accent)">40%</b></div>
+    <input type="range" id="fnWidthRange" min="10" max="100" value="40">
+    <div class="fnQuickWidths">
+      <button type="button" data-fnw="30">30%</button>
+      <button type="button" data-fnw="50">50%</button>
+      <button type="button" data-fnw="100">عرض كامل</button>
+    </div>
+  </div>
+  <div class="fnPopRow">
+    <button type="button" data-fnline="thin"><span class="fnDemoThin"></span> رفيع</button>
+    <button type="button" data-fnline="thick"><span class="fnDemoThick"></span> سميك</button>
+  </div>
 </div>
 <div id="studioImgBar" role="toolbar" aria-label="أدوات الصورة">
   <div class="sibRow">
@@ -3423,6 +3469,43 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
     <div style="grid-column:1/-1;display:flex;justify-content:flex-end">
       <button type="button" id="sibCropReset" style="font-size:11px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer">↺ إلغاء القص</button>
     </div>
+  </div>
+</div>
+
+
+<div class="modal" id="editorCornerModal">
+  <div class="modalBox wide" style="max-width:740px">
+    <div class="flex space">
+      <h2 id="ecModalTitle">🎞️ ركن المحرر</h2>
+      <button type="button" id="closeEditorCornerBtn">✕ إغلاق</button>
+    </div>
+    <p id="ecModalSub" style="font-size:13px;color:var(--muted);margin-top:6px">اختر نوع الاستوديو الذي تريد العمل عليه:</p>
+    <div class="editorCornerGrid">
+      <button type="button" class="ecTile" data-ec-item="فيديو">
+        <span class="big">🎬</span>
+        <h3 id="ecTitleVideo">فيديو</h3>
+        <p id="ecDescVideo">مونتاج وتعديل المقاطع</p>
+      </button>
+      <button type="button" class="ecTile" data-ec-item="صورة">
+        <span class="big">🖼️</span>
+        <h3 id="ecTitleImage">صورة</h3>
+        <p id="ecDescImage">تحرير وتنسيق الصور</p>
+      </button>
+      <button type="button" class="ecTile" data-ec-item="صوت">
+        <span class="big">🎧</span>
+        <h3 id="ecTitleAudio">صوت</h3>
+        <p id="ecDescAudio">تعديل وتسجيل الصوتيات</p>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="comingSoonModal">
+  <div class="modalBox" style="max-width:440px;text-align:center;padding:34px 24px">
+    <div style="font-size:48px;margin-bottom:10px">⏳</div>
+    <h2 id="csModalTitle" style="margin-bottom:8px">يُضاف محتوى قريباً</h2>
+    <p id="csModalSub" style="font-size:13.5px;color:var(--muted);line-height:1.9;margin-bottom:18px">هذا القسم قيد التجهيز وسيتم تفعيله في التحديث القادم.</p>
+    <button type="button" class="btnGold" id="closeComingSoonBtn">حسناً</button>
   </div>
 </div>
 
@@ -13076,6 +13159,203 @@ function buildBookExportHtml(b, isEbook){
     _wrapped._freeImgWrapped = true;
     window.beRenderAllPages = _wrapped;
   }
+})();
+
+
+/* ===== v33 Controller: Footnote Width, Header/Footer Style, Editor Corner & i18n Sync ===== */
+(function(){
+  // 1. Footnote divider width slider & presets
+  const fnRange = document.getElementById('fnWidthRange');
+  const fnLbl = document.getElementById('fnWidthLbl');
+  if(fnRange && fnLbl){
+    fnRange.addEventListener('input', ()=>{ fnLbl.textContent = fnRange.value + '%'; });
+  }
+  document.querySelectorAll('[data-fnw]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const v = btn.getAttribute('data-fnw');
+      if(fnRange) fnRange.value = v;
+      if(fnLbl) fnLbl.textContent = v + '%';
+    });
+  });
+
+  // Override footnote divider insert so it applies the user's chosen width (%) cleanly!
+  const fnPop = document.getElementById('fnLinePop');
+  if(fnPop){
+    fnPop.querySelectorAll('[data-fnline]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const pct = Number(document.getElementById('fnWidthRange')?.value) || 40;
+        setTimeout(()=>{
+          ['rsEditor', 'bkEditor'].forEach(id=>{
+            const ed = document.getElementById(id);
+            if(!ed) return;
+            const hrs = ed.querySelectorAll('hr.fnDivider');
+            const last = hrs[hrs.length - 1];
+            if(last && !last.getAttribute('data-wset')){
+              last.style.width = pct + '%';
+              last.setAttribute('data-wset', String(pct));
+            }
+          });
+        }, 12);
+      });
+    });
+  }
+
+  // 2. Header/Footer alignment, vertical gap/height, divider thickness & width live sync
+  function _applyHfStyleVisual(mode){
+    const isRs = mode === 'rs';
+    const item = isRs ? (typeof getActiveRs==='function'?getActiveRs():null) : (typeof getActiveBk==='function'?getActiveBk():null);
+    const sec = isRs ? (typeof getActiveRsSec==='function'?getActiveRsSec():null) : (typeof getActiveBkCh==='function'?getActiveBkCh():null);
+    if(!item || !sec) return;
+    const pages = (typeof ensureSecPages==='function') ? ensureSecPages(sec) : [{html:sec.html||''}];
+    const pg = pages[sec.activePageIdx || 0] || {};
+
+    const align = pg.hfAlign || item.hfAlign || 'center';
+    const gap = (pg.hfGap !== undefined ? Number(pg.hfGap) : (item.hfGap !== undefined ? Number(item.hfGap) : 10));
+    const rThick = (pg.hfRuleThick !== undefined ? Number(pg.hfRuleThick) : (item.hfRuleThick !== undefined ? Number(item.hfRuleThick) : 1));
+    const rW = (pg.hfRuleW !== undefined ? Number(pg.hfRuleW) : (item.hfRuleW !== undefined ? Number(item.hfRuleW) : 100));
+
+    const elA = document.getElementById(isRs?'rsHfAlign':'bkHfAlign');
+    const elG = document.getElementById(isRs?'rsHfGap':'bkHfGap');
+    const elGL = document.getElementById(isRs?'rsHfGapLbl':'bkHfGapLbl');
+    const elT = document.getElementById(isRs?'rsHfRuleThick':'bkHfRuleThick');
+    const elW = document.getElementById(isRs?'rsHfRuleW':'bkHfRuleW');
+    const elWL = document.getElementById(isRs?'rsHfRuleWLbl':'bkHfRuleWLbl');
+    if(elA && document.activeElement !== elA) elA.value = align;
+    if(elG && document.activeElement !== elG) elG.value = gap;
+    if(elGL) elGL.textContent = gap;
+    if(elT && document.activeElement !== elT) elT.value = rThick;
+    if(elW && document.activeElement !== elW) elW.value = rW;
+    if(elWL) elWL.textContent = rW;
+
+    const rHead = document.getElementById(isRs?'rsRunHead':'bkRunHead');
+    const rFoot = document.getElementById(isRs?'rsRunFoot':'bkRunFoot');
+    const textAlignCss = align === 'right' ? 'right' : (align === 'left' ? 'left' : 'center');
+    const borderCss = rThick > 0 ? `${rThick}px solid #9ca3af` : 'none';
+    if(rHead){
+      rHead.style.paddingBottom = gap + 'px';
+      rHead.style.marginBottom = Math.max(6, Math.round(gap * 0.8)) + 'px';
+      rHead.style.textAlign = textAlignCss;
+      rHead.style.borderBottom = 'none';
+      const wr = rHead.querySelector('.wrText');
+      if(wr){ wr.style.textAlign = textAlignCss; }
+      let rule = rHead.querySelector('.hfRuleLine');
+      if(!rule){ rule = document.createElement('div'); rule.className='hfRuleLine'; rule.style.cssText='height:0;margin-top:4px;pointer-events:none;flex-basis:100%'; rHead.style.flexWrap='wrap'; rHead.appendChild(rule); }
+      rule.style.borderTop = borderCss;
+      rule.style.width = rW + '%';
+      rule.style.marginLeft = (align === 'left') ? '0' : (align === 'center' ? 'auto' : 'auto');
+      rule.style.marginRight = (align === 'right') ? '0' : (align === 'center' ? 'auto' : 'auto');
+    }
+    if(rFoot){
+      rFoot.style.paddingTop = gap + 'px';
+      rFoot.style.marginTop = Math.max(6, Math.round(gap * 0.8)) + 'px';
+      rFoot.style.textAlign = textAlignCss;
+      rFoot.style.borderTop = 'none';
+      const wr = rFoot.querySelector('.wrText');
+      if(wr){ wr.style.textAlign = textAlignCss; }
+      let rule = rFoot.querySelector('.hfRuleLine');
+      if(!rule){ rule = document.createElement('div'); rule.className='hfRuleLine'; rule.style.cssText='height:0;margin-bottom:4px;pointer-events:none;flex-basis:100%;order:-1'; rFoot.style.flexWrap='wrap'; rFoot.appendChild(rule); }
+      rule.style.borderTop = borderCss;
+      rule.style.width = rW + '%';
+      rule.style.marginLeft = (align === 'left') ? '0' : (align === 'center' ? 'auto' : 'auto');
+      rule.style.marginRight = (align === 'right') ? '0' : (align === 'center' ? 'auto' : 'auto');
+    }
+  }
+
+  ['rs','bk'].forEach(mode=>{
+    const isRs = mode === 'rs';
+    const getItem = ()=> isRs ? (typeof getActiveRs==='function'?getActiveRs():null) : (typeof getActiveBk==='function'?getActiveBk():null);
+    const getSec = ()=> isRs ? (typeof getActiveRsSec==='function'?getActiveRsSec():null) : (typeof getActiveBkCh==='function'?getActiveBkCh():null);
+
+    const bindHfProp = (id, prop, isNum)=>{
+      const node = document.getElementById(id);
+      if(!node) return;
+      ['input','change'].forEach(ev=>node.addEventListener(ev, ()=>{
+        const it = getItem(), sec = getSec(); if(!it || !sec) return;
+        const val = isNum ? Number(node.value) : node.value;
+        it[prop] = val;
+        const pages = (typeof ensureSecPages==='function') ? ensureSecPages(sec) : [];
+        const pg = pages[sec.activePageIdx || 0];
+        if(pg) pg[prop] = val;
+        _applyHfStyleVisual(mode);
+        if(typeof saveStudiosData==='function') saveStudiosData();
+      }));
+    };
+    bindHfProp(isRs?'rsHfAlign':'bkHfAlign', 'hfAlign', false);
+    bindHfProp(isRs?'rsHfGap':'bkHfGap', 'hfGap', true);
+    bindHfProp(isRs?'rsHfRuleThick':'bkHfRuleThick', 'hfRuleThick', true);
+    bindHfProp(isRs?'rsHfRuleW':'bkHfRuleW', 'hfRuleW', true);
+
+    const ind = document.getElementById(isRs?'rsPageIndicator':'bkPageIndicator');
+    if(ind && typeof MutationObserver !== 'undefined'){
+      new MutationObserver(()=> setTimeout(()=> _applyHfStyleVisual(mode), 25)).observe(ind, { childList:true, characterData:true, subtree:true });
+    }
+    document.getElementById(isRs?'rsHfToggleBtn':'bkHfToggleBtn')?.addEventListener('click', ()=> setTimeout(()=> _applyHfStyleVisual(mode), 20));
+  });
+  setTimeout(()=>{ _applyHfStyleVisual('rs'); _applyHfStyleVisual('bk'); }, 520);
+
+  // 3. Editor Corner ("ركن المحرر") & Coming Soon modal
+  document.getElementById('homeBtnEditor')?.addEventListener('click', ()=>{
+    document.getElementById('editorCornerModal')?.classList.add('open');
+  });
+  document.getElementById('closeEditorCornerBtn')?.addEventListener('click', ()=>{
+    document.getElementById('editorCornerModal')?.classList.remove('open');
+  });
+  document.getElementById('closeComingSoonBtn')?.addEventListener('click', ()=>{
+    document.getElementById('comingSoonModal')?.classList.remove('open');
+  });
+  document.querySelectorAll('[data-ec-item]').forEach(tile=>{
+    tile.addEventListener('click', ()=>{
+      const nm = tile.getAttribute('data-ec-item') || '';
+      document.getElementById('editorCornerModal')?.classList.remove('open');
+      const tEl = document.getElementById('csModalTitle');
+      if(tEl){
+        const isAr = (typeof getCurrentLang==='function' ? getCurrentLang() : 'ar') === 'ar';
+        tEl.textContent = isAr ? `${nm} — يُضاف محتوى قريباً` : `${nm} — Coming Soon`;
+      }
+      document.getElementById('comingSoonModal')?.classList.add('open');
+    });
+  });
+
+  // 4. Extra Translation Sync (rail buttons, dock, sync bar, Editor Corner) across ALL languages!
+  const EXTRA_I18N = {
+    ar: { class:'ركن المعلم', writer:'ركن الكاتب', exp:'المصروفات', editor:'ركن المحرر', notes:'الملاحظات', tasks:'المهام', goals:'الأهداف', focus:'التركيز', search:'بحث شامل', settings:'الإعدادات', stats:'الإحصاءات', syncBtn:'☁️ مزامنة', syncMsg:'☁️ قمت بعمل تغيير، هل تريد المزامنة الآن؟', yes:'✓ نعم', no:'✕ لا', vid:'فيديو', img:'صورة', aud:'صوت', cs:'يُضاف محتوى قريباً' },
+    en: { class:'Teacher Corner', writer:'Writer Corner', exp:'Expenses', editor:'Editor Corner', notes:'Notes', tasks:'Tasks', goals:'Goals', focus:'Focus', search:'Global Search', settings:'Settings', stats:'Stats', syncBtn:'☁️ Sync', syncMsg:'☁️ You made a change — sync now?', yes:'✓ Yes', no:'✕ No', vid:'Video', img:'Image', aud:'Audio', cs:'Content Coming Soon' },
+    fr: { class:'Coin Enseignant', writer:'Coin Écrivain', exp:'Dépenses', editor:'Coin Éditeur', notes:'Notes', tasks:'Tâches', goals:'Objectifs', focus:'Concentration', search:'Recherche', settings:'Paramètres', stats:'Statistiques', syncBtn:'☁️ Sync', syncMsg:'☁️ Modification effectuée — synchroniser ?', yes:'✓ Oui', no:'✕ Non', vid:'Vidéo', img:'Image', aud:'Audio', cs:'Bientôt disponible' },
+    es: { class:'Rincón Docente', writer:'Rincón Escritor', exp:'Gastos', editor:'Rincón Editor', notes:'Notas', tasks:'Tareas', goals:'Metas', focus:'Enfoque', search:'Buscar', settings:'Ajustes', stats:'Estadísticas', syncBtn:'☁️ Sincronizar', syncMsg:'☁️ Hay cambios — ¿sincronizar ahora?', yes:'✓ Sí', no:'✕ No', vid:'Video', img:'Imagen', aud:'Audio', cs:'Próximamente' },
+    de: { class:'Lehrer-Ecke', writer:'Autoren-Ecke', exp:'Ausgaben', editor:'Editor-Ecke', notes:'Notizen', tasks:'Aufgaben', goals:'Ziele', focus:'Fokus', search:'Suche', settings:'Einstellungen', stats:'Statistik', syncBtn:'☁️ Sync', syncMsg:'☁️ Änderung vorgenommen — jetzt synchronisieren?', yes:'✓ Ja', no:'✕ Nein', vid:'Video', img:'Bild', aud:'Audio', cs:'Bald verfügbar' },
+    tr: { class:'Öğretmen Köşesi', writer:'Yazar Köşesi', exp:'Giderler', editor:'Editör Köşesi', notes:'Notlar', tasks:'Görevler', goals:'Hedefler', focus:'Odak', search:'Ara', settings:'Ayarlar', stats:'İstatistik', syncBtn:'☁️ Eşitle', syncMsg:'☁️ Değişiklik yaptınız — şimdi eşitlensin mi?', yes:'✓ Evet', no:'✕ Hayır', vid:'Video', img:'Görsel', aud:'Ses', cs:'Yakında' },
+    ru: { class:'Уголок учителя', writer:'Уголок писателя', exp:'Расходы', editor:'Уголок редактора', notes:'Заметки', tasks:'Задачи', goals:'Цели', focus:'Фокус', search:'Поиск', settings:'Настройки', stats:'Статистика', syncBtn:'☁️ Синхр.', syncMsg:'☁️ Есть изменения — синхронизировать?', yes:'✓ Да', no:'✕ Нет', vid:'Видео', img:'Изображение', aud:'Аудио', cs:'Скоро' },
+    zh: { class:'教师角', writer:'作家角', exp:'收支', editor:'编辑角', notes:'笔记', tasks:'任务', goals:'目标', focus:'专注', search:'全局搜索', settings:'设置', stats:'统计', syncBtn:'☁️ 同步', syncMsg:'☁️ 您已更改内容 — 是否立即同步？', yes:'✓ 是', no:'✕ 否', vid:'视频', img:'图片', aud:'音频', cs:'即将推出' }
+  };
+  function _syncExtraI18n(){
+    const lang = (typeof getCurrentLang==='function' ? getCurrentLang() : (typeof settings!=='undefined' && settings.lang) || 'ar');
+    const d = EXTRA_I18N[lang] || EXTRA_I18N.en;
+    const setTip = (id, v)=>{ const n=document.getElementById(id); if(n) n.title = v; };
+    setTip('homeBtnClass', d.class);
+    setTip('homeBtnWriter', d.writer);
+    setTip('homeBtnExpenses', d.exp);
+    setTip('homeBtnEditor', d.editor);
+    setTip('dockBtnNotes', d.notes);
+    setTip('dockBtnTasks', d.tasks);
+    setTip('dockBtnGoals', d.goals);
+    setTip('dockBtnFocus', d.focus);
+    setTip('dockBtnSearch', d.search);
+    setTip('homeBtnSettings', d.settings);
+    setTip('homeBtnStats', d.stats);
+    const sb1 = document.getElementById('statsSyncBtn'); if(sb1) sb1.textContent = d.syncBtn;
+    const sb2 = document.getElementById('settingsSyncBtn'); if(sb2) sb2.textContent = d.syncBtn;
+    const msp = document.querySelector('#miqatSyncPrompt .mspText'); if(msp) msp.textContent = d.syncMsg;
+    const sy = document.getElementById('syncPromptYes'); if(sy) sy.textContent = d.yes;
+    const sn = document.getElementById('syncPromptNo'); if(sn) sn.textContent = d.no;
+    const ecT = document.getElementById('ecModalTitle'); if(ecT) ecT.textContent = '🎞️ ' + d.editor;
+    const vT = document.getElementById('ecTitleVideo'); if(vT) vT.textContent = d.vid;
+    const iT = document.getElementById('ecTitleImage'); if(iT) iT.textContent = d.img;
+    const aT = document.getElementById('ecTitleAudio'); if(aT) aT.textContent = d.aud;
+    const csT = document.getElementById('csModalTitle'); if(csT && !document.getElementById('comingSoonModal')?.classList.contains('open')) csT.textContent = d.cs;
+  }
+  document.getElementById('setLang')?.addEventListener('change', ()=> setTimeout(_syncExtraI18n, 60));
+  _syncExtraI18n();
 })();
 
 </script>
