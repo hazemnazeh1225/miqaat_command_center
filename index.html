@@ -1197,8 +1197,9 @@ body{
 }
 .miqatQuoteMain{
   direction:rtl;
-  font-size:clamp(28px, 3.8vw, 50px);font-weight:900;
-  line-height:1.24;
+  white-space:pre-line;
+  font-size:clamp(24px, 3.3vw, 44px);font-weight:900;
+  line-height:1.32;
   opacity:.96;
   letter-spacing:.2px;
   text-shadow:0 4px 24px rgba(0,0,0,.32);
@@ -2501,6 +2502,421 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
 
 /* ============================================================================== */
 
+
+/* ===== v49 Top Dhikr Toast (Every 30m, 15s, animated bottom bar, NO countdown) ===== */
+#miqatDhikrToast{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-130px);
+  z-index:2147483350;display:flex;align-items:center;gap:12px;
+  padding:11px 16px 14px;border-radius:16px;max-width:min(680px, calc(100vw - 24px));
+  background:var(--card,#131722);color:var(--text,#f8fafc);
+  border:1px solid color-mix(in srgb, var(--accent,#38bdf8) 55%, transparent);
+  box-shadow:0 16px 44px rgba(0,0,0,.52);
+  font-size:14px;font-weight:800;line-height:1.55;direction:rtl;text-align:right;
+  overflow:hidden;opacity:0;pointer-events:none;
+  transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .26s ease;
+}
+#miqatDhikrToast.show{
+  transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto;
+}
+#miqatDhikrToast .mdtIcon{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(56,189,248,.16);color:var(--accent,#38bdf8);font-size:15px;
+}
+#miqatDhikrToast .mdtText{flex:1;min-width:0}
+#miqatDhikrToast .mdtClose{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  border:1px solid rgba(148,163,184,.28);background:rgba(148,163,184,.10);
+  color:var(--text,#f8fafc);font-size:12px;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0;
+}
+#miqatDhikrToast .mdtClose:hover{background:#F43F5E;border-color:#F43F5E;color:#fff}
+#miqatDhikrToast .mdtBar{
+  position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:rgba(148,163,184,.18);
+}
+#miqatDhikrToast .mdtBarFill{
+  height:100%;width:100%;transform-origin:right center;
+  background:linear-gradient(90deg, var(--accent,#38bdf8), #10B981);
+}
+#miqatDhikrToast.show .mdtBarFill.run{
+  animation:miqatDhikrShrink 15s linear forwards;
+}
+@keyframes miqatDhikrShrink{
+  from{transform:scaleX(1)}
+  to{transform:scaleX(0)}
+}
+
+/* ===== v49 Artist Corner Modal ===== */
+#artistCornerModal .artistBox{
+  text-align:center;padding:42px 28px;max-width:460px;
+}
+#artistCornerModal .artistBadge{
+  width:72px;height:72px;margin:0 auto 18px;border-radius:22px;
+  display:flex;align-items:center;justify-content:center;font-size:36px;
+  background:linear-gradient(135deg, rgba(168,85,247,.24), rgba(56,189,248,.22));
+  border:1px solid rgba(168,85,247,.42);
+  box-shadow:0 12px 30px rgba(168,85,247,.22);
+}
+
+/* ===== v49 Pro Lasso Selection Bar & Right-Click Paste Menu ===== */
+.miqatPasteMenu{
+  position:fixed;z-index:2147483400;display:none;flex-direction:column;gap:2px;
+  min-width:160px;padding:6px;border-radius:12px;
+  background:#151B28;color:#F8FAFC;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 16px 40px rgba(0,0,0,.55);direction:rtl;
+}
+.miqatPasteMenu.open{display:flex}
+.miqatPasteMenu button{
+  display:flex;align-items:center;gap:8px;width:100%;text-align:right;
+  padding:8px 11px;border-radius:8px;border:none;background:transparent;
+  color:#F8FAFC;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+.miqatPasteMenu button:hover{background:rgba(56,189,248,.2);color:#7DD3FC}
+.miqatPasteMenu button:disabled{opacity:.42;cursor:not-allowed}
+
+.miqatRecolorPop{
+  position:fixed;z-index:2147483410;display:none;flex-wrap:wrap;gap:6px;
+  padding:9px;border-radius:12px;max-width:210px;
+  background:#151B28;border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 14px 36px rgba(0,0,0,.55);align-items:center;
+}
+.miqatRecolorPop.open{display:flex}
+.miqatRecolorPop .rcSw{
+  width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.28);
+  cursor:pointer;padding:0;
+}
+.miqatRecolorPop .rcSw:hover{transform:scale(1.12);border-color:#fff}
+.miqatRecolorPop input[type="color"]{width:28px;height:28px;border:none;background:none;cursor:pointer;padding:0}
+
+#noteBoardEditor .nbSelOverlay{
+  position:absolute;inset:0;pointer-events:none;z-index:8;display:none;
+}
+#noteBoardEditor .nbSelOverlay.show{display:block}
+#noteBoardEditor .nbSelFrame{
+  position:absolute;border:2px dashed #38BDF8;background:rgba(56,189,248,.09);
+  border-radius:6px;pointer-events:auto;cursor:move;
+  box-shadow:0 0 0 1px rgba(0,0,0,.35);
+}
+#noteBoardEditor .nbSelBar{
+  position:absolute;display:flex;align-items:center;gap:4px;
+  background:#151B28;border:1px solid rgba(255,255,255,.18);
+  border-radius:11px;padding:5px;box-shadow:0 12px 32px rgba(0,0,0,.52);
+  pointer-events:auto;direction:rtl;white-space:nowrap;
+}
+#noteBoardEditor .nbSelBar button{
+  background:#1F293D;border:1px solid rgba(255,255,255,.08);color:#F8FAFC;
+  border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;
+  font-family:inherit;display:inline-flex;align-items:center;gap:3px;
+}
+#noteBoardEditor .nbSelBar button:hover{background:#2B3954;border-color:#38BDF8}
+#noteBoardEditor .nbSelBar button.danger:hover{background:#9F1239;border-color:#F43F5E}
+#noteBoardEditor .nbLassoSvg{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7;
+}
+#noteBoardEditor.mode-select #nbTempCanvas{pointer-events:auto;cursor:crosshair}
+#noteBoardEditor.mode-select #nbTextArea{pointer-events:none;user-select:none}
+/* Enhanced Classroom Board selBar polish */
+.beSelOverlay .selBar{flex-wrap:nowrap;align-items:center;white-space:nowrap;direction:rtl}
+.beSelOverlay .selBar button{font-weight:800;cursor:pointer;font-family:inherit}
+.beSelOverlay .selBar button:hover{filter:brightness(1.18)}
+/* ===== End v49 CSS ===== */
+
+
+/* ===== v50 Pro PowerPoint-Grade Slides Studio ===== */
+#slidesStudio{
+  position:fixed;inset:0;z-index:2147483260;display:none;flex-direction:column;
+  background:#0B0F19;color:#F8FAFC;direction:rtl;font-family:'Cairo',sans-serif;
+}
+#slidesStudio.open{display:flex}
+#slidesStudio .slsTop{
+  height:54px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;padding:0 14px;background:#111827;border-bottom:1px solid rgba(255,255,255,.10);
+  overflow-x:auto;scrollbar-width:thin;
+}
+#slidesStudio .slsTopGrp{display:flex;align-items:center;gap:6px;flex-shrink:0}
+#slidesStudio .slsBtn{
+  height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.14);
+  background:#1E293B;color:#E2E8F0;font-size:12px;font-weight:700;cursor:pointer;
+  font-family:inherit;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+#slidesStudio .slsBtn:hover{background:#2B3B55;border-color:#38BDF8}
+#slidesStudio .slsBtn.primary{background:linear-gradient(135deg,#0EA5E9,#2563EB);border-color:#38BDF8;color:#fff}
+#slidesStudio .slsBtn.primary:hover{filter:brightness(1.1)}
+#slidesStudio .slsBtn.gold{background:linear-gradient(135deg,#F59E0B,#D97706);border-color:#FBBF24;color:#fff}
+#slidesStudio .slsBtn.danger:hover{background:#9F1239;border-color:#F43F5E}
+#slidesStudio .slsBtn.icon{width:32px;padding:0;justify-content:center;font-size:14px}
+#slidesStudio .slsTitleInput{
+  height:32px;width:clamp(120px,15vw,210px);padding:0 10px;border-radius:8px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+  color:#F8FAFC;font-size:13px;font-weight:900;font-family:inherit;outline:none;
+}
+#slidesStudio .slsTitleInput:focus{border-color:#38BDF8}
+#slidesStudio .slsSep{width:1px;height:22px;background:rgba(255,255,255,.12);margin:0 2px}
+
+#slidesStudio .slsBody{flex:1;min-height:0;display:flex;overflow:hidden}
+#slidesStudio .slsThumbs{
+  width:196px;flex-shrink:0;background:#0F1523;border-left:1px solid rgba(255,255,255,.08);
+  display:flex;flex-direction:column;min-height:0;
+}
+#slidesStudio .slsThumbsList{
+  flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:10px;
+  scrollbar-width:thin;
+}
+#slidesStudio .slsThumb{
+  position:relative;border-radius:9px;border:2px solid rgba(255,255,255,.12);
+  background:#111827;cursor:pointer;overflow:hidden;padding:0;transition:border-color .15s,transform .15s;
+}
+#slidesStudio .slsThumb:hover{border-color:rgba(56,189,248,.6)}
+#slidesStudio .slsThumb.active{border-color:#38BDF8;box-shadow:0 0 0 2px rgba(56,189,248,.28)}
+#slidesStudio .slsThumbCanvas{
+  position:relative;width:168px;height:94.5px;overflow:hidden;pointer-events:none;
+}
+#slidesStudio .slsThumbInner{
+  position:absolute;top:0;right:0;width:960px;height:540px;transform-origin:top right;
+  transform:scale(0.175);pointer-events:none;
+}
+#slidesStudio .slsThumbMeta{
+  display:flex;align-items:center;justify-content:space-between;padding:4px 7px;
+  font-size:10.5px;font-weight:800;color:#94A3B8;background:#0C111D;
+}
+#slidesStudio .slsThumbActs{display:flex;gap:3px}
+#slidesStudio .slsThumbActs button{
+  border:none;background:rgba(255,255,255,.08);color:#CBD5E1;border-radius:4px;
+  width:18px;height:18px;font-size:9px;cursor:pointer;padding:0;
+}
+#slidesStudio .slsThumbActs button:hover{background:#38BDF8;color:#0F172A}
+
+#slidesStudio .slsCenter{
+  flex:1;min-width:0;display:flex;flex-direction:column;background:#090D16;overflow:hidden;
+}
+#slidesStudio .slsStageWrap{
+  flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  padding:22px;overflow:auto;position:relative;
+}
+#slidesStudio .slsStageBox{
+  position:relative;flex-shrink:0;box-shadow:0 24px 70px rgba(0,0,0,.62);
+  border-radius:6px;overflow:visible;
+}
+#slidesStudio .slsStage{
+  position:relative;width:960px;height:540px;overflow:hidden;border-radius:6px;
+  transform-origin:top left;background:#0F172A;user-select:none;
+}
+#slidesStudio .slsSnapX,#slidesStudio .slsSnapY{
+  position:absolute;pointer-events:none;z-index:80;display:none;
+}
+#slidesStudio .slsSnapX{top:0;bottom:0;width:1px;background:#EC4899;left:50%}
+#slidesStudio .slsSnapY{left:0;right:0;height:1px;background:#EC4899;top:50%}
+#slidesStudio .slsEl{
+  position:absolute;box-sizing:border-box;cursor:move;outline:none;
+}
+#slidesStudio .slsEl.selected{
+  box-shadow:0 0 0 2px #38BDF8;z-index:40 !important;
+}
+#slidesStudio .slsElContent{
+  width:100%;height:100%;overflow:hidden;display:flex;align-items:center;
+  word-break:break-word;white-space:pre-wrap;padding:6px 10px;box-sizing:border-box;
+  outline:none;
+}
+#slidesStudio .slsEl.editing{cursor:text;box-shadow:0 0 0 2px #F59E0B}
+#slidesStudio .slsEl.editing .slsElContent{user-select:text}
+#slidesStudio .slsEl img{width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
+#slidesStudio .slsHandle{
+  position:absolute;width:10px;height:10px;background:#fff;border:2px solid #0EA5E9;
+  border-radius:2px;z-index:45;display:none;
+}
+#slidesStudio .slsEl.selected:not(.editing) .slsHandle{display:block}
+#slidesStudio .slsHandle.nw{top:-6px;left:-6px;cursor:nwse-resize}
+#slidesStudio .slsHandle.n{top:-6px;left:50%;transform:translateX(-50%);cursor:ns-resize}
+#slidesStudio .slsHandle.ne{top:-6px;right:-6px;cursor:nesw-resize}
+#slidesStudio .slsHandle.e{top:50%;right:-6px;transform:translateY(-50%);cursor:ew-resize}
+#slidesStudio .slsHandle.se{bottom:-6px;right:-6px;cursor:nwse-resize}
+#slidesStudio .slsHandle.s{bottom:-6px;left:50%;transform:translateX(-50%);cursor:ns-resize}
+#slidesStudio .slsHandle.sw{bottom:-6px;left:-6px;cursor:nesw-resize}
+#slidesStudio .slsHandle.w{top:50%;left:-6px;transform:translateY(-50%);cursor:ew-resize}
+
+#slidesStudio .slsNotesDrawer{
+  height:76px;flex-shrink:0;background:#101624;border-top:1px solid rgba(255,255,255,.08);
+  padding:6px 14px;display:flex;flex-direction:column;gap:4px;
+}
+#slidesStudio .slsNotesDrawer label{font-size:11px;font-weight:800;color:#94A3B8}
+#slidesStudio .slsNotesDrawer textarea{
+  flex:1;width:100%;border:none;border-radius:6px;background:rgba(255,255,255,.04);
+  color:#E2E8F0;font-size:12.5px;font-family:inherit;padding:6px 10px;resize:none;outline:none;
+}
+
+#slidesStudio .slsInsp{
+  width:270px;flex-shrink:0;background:#0F1523;border-right:1px solid rgba(255,255,255,.08);
+  overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;
+}
+#slidesStudio .slsInspSec{
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);
+  border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:8px;
+}
+#slidesStudio .slsInspSec h4{
+  margin:0;font-size:12px;font-weight:900;color:#7DD3FC;display:flex;justify-content:space-between;
+}
+#slidesStudio .slsRow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:#CBD5E1}
+#slidesStudio .slsRow input[type="number"],#slidesStudio .slsRow select{
+  height:28px;border-radius:7px;border:1px solid rgba(255,255,255,.15);
+  background:#1E293B;color:#F8FAFC;font-size:11.5px;font-family:inherit;padding:0 6px;outline:none;
+}
+#slidesStudio .slsRow input[type="color"]{
+  width:30px;height:26px;padding:1px;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:none;cursor:pointer;
+}
+#slidesStudio .slsGrid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#slidesStudio .slsGrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#slidesStudio .slsChipBtn{
+  padding:6px 5px;border-radius:7px;border:1px solid rgba(255,255,255,.12);
+  background:#1A2336;color:#E2E8F0;font-size:11px;font-weight:800;cursor:pointer;
+  font-family:inherit;text-align:center;
+}
+#slidesStudio .slsChipBtn:hover{border-color:#38BDF8;background:#23314D}
+#slidesStudio .slsChipBtn.active{border-color:#38BDF8;background:rgba(56,189,248,.22);color:#fff}
+#slidesStudio .slsFoot{
+  height:26px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+  padding:0 14px;background:#0D121F;border-top:1px solid rgba(255,255,255,.07);
+  font-size:11px;color:#94A3B8;font-variant-numeric:tabular-nums;
+}
+
+/* Fullscreen Presenter Mode */
+#slsPresenter{
+  position:fixed;inset:0;z-index:2147483450;display:none;flex-direction:column;
+  align-items:center;justify-content:center;background:#000;overflow:hidden;
+}
+#slsPresenter.open{display:flex}
+#slsPresenter .slsPresStage{
+  position:relative;width:960px;height:540px;transform-origin:center center;
+  overflow:hidden;border-radius:4px;box-shadow:0 0 80px rgba(0,0,0,.85);
+}
+#slsPresenter .slsPresStage.tr-fade{animation:slsFadeIn .42s ease}
+#slsPresenter .slsPresStage.tr-slide{animation:slsSlideIn .38s cubic-bezier(.22,1,.36,1)}
+#slsPresenter .slsPresStage.tr-zoom{animation:slsZoomIn .38s cubic-bezier(.22,1,.36,1)}
+@keyframes slsFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slsSlideIn{from{opacity:0;transform:translateX(-60px) scale(var(--ps,1))}to{opacity:1;transform:translateX(0) scale(var(--ps,1))}}
+@keyframes slsZoomIn{from{opacity:0;transform:scale(calc(var(--ps,1)*.9))}to{opacity:1;transform:scale(var(--ps,1))}}
+#slsPresenter .slsPresBar{
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;
+  background:rgba(15,23,42,.86);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(10px);color:#F8FAFC;font-size:12.5px;font-weight:800;z-index:5;
+}
+#slsPresenter .slsPresBar button{
+  border:none;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;
+  padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;
+}
+#slsPresenter .slsPresBar button:hover{background:#38BDF8;color:#0F172A}
+#slsPresenter .slsPresNotes{
+  position:fixed;bottom:68px;left:50%;transform:translateX(-50%);
+  max-width:min(760px,92vw);padding:10px 16px;border-radius:12px;
+  background:rgba(15,23,42,.92);border:1px solid rgba(56,189,248,.4);
+  color:#E2E8F0;font-size:13px;direction:rtl;display:none;z-index:5;
+}
+#slsPresenter .slsPresNotes.show{display:block}
+#slsPresenter .slsPresProg{
+  position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#38BDF8,#10B981);
+  transition:width .25s ease;z-index:6;
+}
+/* ===== End v50 Slides Studio CSS ===== */
+
+
+/* ===== v51 Decluttered Slides Studio + Unified Classroom Board Lasso ===== */
+#slidesStudio .slsThumbs{width:166px}
+#slidesStudio .slsThumbCanvas{width:142px;height:79.8px}
+#slidesStudio .slsThumbInner{transform:scale(0.148)}
+#slidesStudio .slsInsp{width:248px;display:none}
+#slidesStudio .slsInsp.open{display:flex}
+#slidesStudio .slsNotesDrawer{display:none}
+#slidesStudio .slsNotesDrawer.open{display:flex}
+#slidesStudio .slsAddMenu{
+  position:fixed;display:none;flex-direction:column;gap:2px;min-width:160px;padding:6px;
+  border-radius:11px;background:#151B28;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 16px 40px rgba(0,0,0,.58);z-index:2147483420;direction:rtl;
+}
+#slidesStudio .slsAddMenu.open{display:flex}
+#slidesStudio .slsAddMenu button{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;
+  border:none;background:transparent;color:#F8FAFC;font-size:12.5px;font-weight:700;
+  cursor:pointer;font-family:inherit;text-align:right;
+}
+#slidesStudio .slsAddMenu button:hover{background:rgba(56,189,248,.22);color:#7DD3FC}
+
+/* Classroom Studio (#recordStudio) Native Lasso Selection */
+#recPagesViewport.rec-lasso-active .penLayer,
+#recPagesViewport.rec-lasso-active .highLayer{pointer-events:none !important}
+.recLassoOverlay{
+  position:fixed;inset:0;pointer-events:none;z-index:2147483320;display:none;
+}
+.recLassoOverlay.show{display:block}
+.recLassoSvg{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483318}
+.recLassoFrame{
+  position:fixed;border:2px dashed #38BDF8;background:rgba(56,189,248,.10);
+  border-radius:6px;pointer-events:auto;cursor:move;box-shadow:0 0 0 1px rgba(0,0,0,.4);
+}
+.recLassoBar{
+  position:fixed;display:flex;align-items:center;gap:4px;padding:5px;border-radius:11px;
+  background:#151B28;border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 14px 36px rgba(0,0,0,.58);pointer-events:auto;direction:rtl;white-space:nowrap;
+  z-index:2147483325;
+}
+.recLassoBar button{
+  background:#1F293D;border:1px solid rgba(255,255,255,.10);color:#F8FAFC;
+  border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;
+  font-family:inherit;display:inline-flex;align-items:center;gap:3px;
+}
+.recLassoBar button:hover{background:#2B3954;border-color:#38BDF8}
+.recLassoBar button.paste{background:#0F5132;border-color:#10B981;color:#A7F3D0}
+.recLassoBar button.danger:hover{background:#9F1239;border-color:#F43F5E}
+/* ===== End v51 CSS ===== */
+
+
+/* ===== v52 Embedded Pro Slides Studio (No Hijack, Replaces Old Slides UI!) ===== */
+#slidesStudio.is-embedded{
+  position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;
+  z-index:25 !important;display:flex !important;border-radius:0;
+}
+#slidesStudio.is-embedded #slsCloseBtn,
+#slidesStudio.is-embedded #slsDeckTitle{
+  display:none !important;
+}
+#recSlidesModeWrap.has-pro-slides > *:not(#slidesStudio){
+  display:none !important;
+}
+/* ===== End v52 ===== */
+
+
+/* ===== v53 Mode-Aware Classroom Toolbar + Live Ink on Pro Slides ===== */
+#recToolPill.mode-video #recPageOnlyWrap,
+#recToolPill.mode-video #recAttachBtn,
+#recToolPill.mode-slides #recPageOnlyWrap,
+#recToolPill.mode-slides #recAttachBtn,
+#recToolPill.mode-slides .rec-tool[data-rtool="text"]{
+  display:none !important;
+}
+#recToolPill.mode-video .recPageOnly,
+#recToolPill.mode-slides .recPageOnly{
+  display:none !important;
+}
+/* Hide trailing separator when page-only wrap is hidden */
+#recToolPill.mode-video .tpSep:last-of-type,
+#recToolPill.mode-slides .tpSep:last-of-type{
+  display:none !important;
+}
+/* Pro Slides live annotation canvases (overlay on top of slide elements) */
+#slsStage .slsInkCv{
+  position:absolute;inset:0;width:960px;height:540px;
+  pointer-events:none;touch-action:none;
+}
+#slsStage #slsInkHighCv{z-index:60}
+#slsStage #slsInkPenCv{z-index:61}
+#slsStage #slsInkTempCv{z-index:62}
+#slsStage.ink-active #slsInkTempCv{pointer-events:auto;cursor:crosshair}
+#slsStage.ink-eraser #slsInkTempCv{pointer-events:auto;cursor:cell}
+#slsPresenter .slsPresInk{
+  position:absolute;inset:0;width:960px;height:540px;pointer-events:none;
+}
+/* ===== End v53 CSS ===== */
+
 </style>
 </head>
 <body data-theme="cyberpunk" data-icon-shape="square">
@@ -3173,6 +3589,14 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
         <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/>
       </svg>
     </button>
+    <button type="button" class="miqatRailBtn" id="homeBtnArtist" title="ركن الفنان">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22a10 10 0 1 1 10-10c0 2.76-2.24 4-5 4h-2a2 2 0 0 0-2 2c0 .6.2 1.2.6 1.7.4.5.4 1.3 0 1.8-.4.4-1 .5-1.6.5z"/>
+        <circle cx="7.5" cy="11.5" r="1.2" fill="currentColor"/>
+        <circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/>
+        <circle cx="15" cy="8" r="1.2" fill="currentColor"/>
+      </svg>
+    </button>
   </nav>
 
   <!-- Quote of the Day (above bottom dock, outside theme-shape animation) -->
@@ -3788,7 +4212,7 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
           <!-- Type 3: Slides Presentation Board -->
           <div class="recSlidesModeWrap" id="recSlidesModeWrap">
             <aside class="recSlidesSidebar" id="recSlidesSidebar">
-              <div class="recSlidesSideHead"><span>خطوات الشريحة</span><button type="button" id="recSlideAddBlankBtn" title="شريحة جديدة" style="padding:2px 7px;font-size:11px;border-radius:6px">+ شريحة</button></div>
+              <div class="recSlidesSideHead" style="gap:4px;flex-wrap:wrap"><span>خطوات الشريحة</span><div style="display:flex;gap:4px"><button type="button" id="recOpenProSlidesBtn" title="فتح استوديو الشرائح الاحترافي" style="padding:2px 7px;font-size:10.5px;border-radius:6px;background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.45);color:#7DD3FC;cursor:pointer;font-weight:800">📊 استوديو</button><button type="button" id="recSlideAddBlankBtn" title="شريحة جديدة" style="padding:2px 7px;font-size:11px;border-radius:6px">+ شريحة</button></div></div>
               <div class="recSlidesAddRow">
                 <button type="button" data-sladd="text">+ نص</button>
                 <button type="button" data-sladd="image">+ صورة</button>
@@ -3937,6 +4361,9 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
         </button>
         <button type="button" class="rec-tool" data-rtool="eraser" title="ممحاة">
           <svg viewBox="0 0 24 24"><path d="M20 20H7L3 16c-.6-.6-.6-1.5 0-2.1l10-10c.6-.6 1.5-.6 2.1 0l5.9 5.9c.6.6.6 1.5 0 2.1L13 20"/></svg>
+        </button>
+        <button type="button" class="rec-tool" data-rtool="select" title="تحديد يدوي (تحريك / نسخ / قص / لصق / تلوين)">
+          <svg viewBox="0 0 24 24"><path d="M7 22a5 5 0 0 1-2-4"/><path d="M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1"/><circle cx="7" cy="18" r="2"/><path d="M12 22v-4"/></svg>
         </button>
         <button type="button" class="rec-tool" data-rtool="text" title="كتابة نص منسق">
           <svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
@@ -4752,6 +5179,7 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
         <button type="button" class="beToolBig beTool" data-nb-tool="pen"><span class="ic">✏️</span><span>قلم</span><i class="dotHint" id="nbPenDot" style="background:#FF3B5C"></i></button>
         <button type="button" class="beToolBig beTool" data-nb-tool="highlighter"><span class="ic">🖍️</span><span>تظليل</span><i class="dotHint" id="nbHighDot" style="background:#FFE600"></i></button>
         <button type="button" class="beToolBig beTool" data-nb-tool="eraser"><span class="ic">🧹</span><span>ممحاة</span></button>
+        <button type="button" class="beToolBig beTool" data-nb-tool="select"><span class="ic">🪢</span><span>تحديد</span></button>
         <button type="button" class="beToolBig beTool" data-nb-tool="move"><span class="ic">✋</span><span>تحريك</span></button>
       </div>
     </div>
@@ -4814,6 +5242,11 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
         <div class="popupRow"><span style="font-size:11px;color:var(--muted)">تمسح القلم والتظليل فقط، ويبقى النص والمسطر كما هما.</span></div>
       </div>
 
+      <div id="nbPopupSelect" style="display:none;flex-direction:column;gap:10px">
+        <h4>🪢 التحديد اليدوي <small>قص، نسخ، تحريك، تلوين</small></h4>
+        <div class="popupRow"><span style="font-size:12px;color:var(--muted)">ارسم دائرة/مسار حول أي رسم قلم أو تظليل، ثم اسحبه أو انسخه أو قصه أو غيّر لونه. اضغط كليك يمين في أي مكان للصق. (لا يشمل كتابة الكيبورد.)</span></div>
+      </div>
+
       <div id="nbPopupMove" style="display:none;flex-direction:column;gap:10px">
         <h4>✋ تحريك <small>تمرير الورقة</small></h4>
         <div class="popupRow"><span style="font-size:12px;color:var(--muted)">اسحب داخل الورقة للتمرير بحرية في جميع الاتجاهات.</span></div>
@@ -4828,6 +5261,21 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
             <canvas class="nbLayerCanvas" id="nbHighCanvas" width="794" height="1020"></canvas>
             <canvas class="nbLayerCanvas" id="nbPenCanvas" width="794" height="1020"></canvas>
             <canvas class="nbLayerCanvas" id="nbTempCanvas" width="794" height="1020"></canvas>
+            <svg class="nbLassoSvg" id="nbLassoSvg" viewBox="0 0 794 1020" preserveAspectRatio="none">
+              <polyline id="nbLassoPoly" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="6 4" points=""></polyline>
+            </svg>
+            <div class="nbSelOverlay" id="nbSelOverlay">
+              <div class="nbSelFrame" id="nbSelFrame"></div>
+              <div class="nbSelBar" id="nbSelBar">
+                <button type="button" id="nbSelMoveBtn" title="تحريك (اسحب الإطار)">✥ تحريك</button>
+                <button type="button" id="nbSelCopyBtn" title="نسخ">📋 نسخ</button>
+                <button type="button" id="nbSelCutBtn" title="قص">✂️ قص</button>
+                <button type="button" id="nbSelPasteBtn" title="لصق فوق هذا المكان بدون مسح الكتابة" style="display:none;background:#0F5132;border-color:#10B981;color:#A7F3D0">📥 لصق</button>
+                <button type="button" id="nbSelColorBtn" title="تغيير اللون">🎨 لون</button>
+                <button type="button" id="nbSelDelBtn" class="danger" title="حذف">🗑 حذف</button>
+                <button type="button" id="nbSelCloseBtn" title="إغلاق التحديد">✕</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -4840,6 +5288,210 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
       <span id="nbCountLabel">0 كلمة</span>
     </div>
     <span class="nbFootDates" id="nbDatesLabel"></span>
+  </div>
+</div>
+
+
+<div id="miqatDhikrToast" role="status" aria-live="polite">
+  <span class="mdtIcon">✨</span>
+  <span class="mdtText" id="mdtText"></span>
+  <button type="button" class="mdtClose" id="mdtCloseBtn" aria-label="إغلاق">✕</button>
+  <div class="mdtBar"><div class="mdtBarFill" id="mdtBarFill"></div></div>
+</div>
+
+<div class="modal" id="artistCornerModal">
+  <div class="modalBox artistBox">
+    <div class="artistBadge">🎨</div>
+    <h2 style="margin:0 0 10px;font-size:24px;font-weight:900">ركن الفنان</h2>
+    <p style="margin:0 0 24px;color:var(--muted);font-size:15px;font-weight:700">قريباً يُضاف محتوى</p>
+    <button type="button" class="btnGold" id="closeArtistCornerBtn" style="padding:9px 26px;font-weight:800">حسناً</button>
+  </div>
+</div>
+
+<div class="miqatPasteMenu" id="miqatPasteMenu" role="menu">
+  <button type="button" id="miqatPasteHereBtn">📋 لصق هنا</button>
+  <button type="button" id="miqatPasteCancelBtn" style="color:#94A3B8;font-size:12px">إلغاء</button>
+</div>
+
+<div class="miqatRecolorPop" id="miqatRecolorPop">
+  <button type="button" class="rcSw" data-rc="#FF3B5C" style="background:#FF3B5C"></button>
+  <button type="button" class="rcSw" data-rc="#38BDF8" style="background:#38BDF8"></button>
+  <button type="button" class="rcSw" data-rc="#10B981" style="background:#10B981"></button>
+  <button type="button" class="rcSw" data-rc="#F59E0B" style="background:#F59E0B"></button>
+  <button type="button" class="rcSw" data-rc="#A855F7" style="background:#A855F7"></button>
+  <button type="button" class="rcSw" data-rc="#111827" style="background:#111827"></button>
+  <button type="button" class="rcSw" data-rc="#FFFFFF" style="background:#FFFFFF"></button>
+  <input type="color" id="miqatRecolorInput" value="#38BDF8" title="لون مخصص">
+</div>
+
+
+<div id="slidesStudio" aria-hidden="true">
+  <div class="slsTop">
+    <div class="slsTopGrp">
+      <button type="button" class="slsBtn icon" id="slsCloseBtn" title="إغلاق">✕</button>
+      <input type="text" class="slsTitleInput" id="slsDeckTitle" placeholder="عنوان العرض التقديمي...">
+      <span class="slsSep"></span>
+      <button type="button" class="slsBtn icon" id="slsUndoBtn" title="تراجع (Ctrl+Z)">↩</button>
+      <button type="button" class="slsBtn icon" id="slsRedoBtn" title="إعادة (Ctrl+Y)">↪</button>
+      <button type="button" class="slsBtn" id="slsSaveBtn" title="حفظ (Ctrl+S)">💾 حفظ</button>
+    </div>
+    <div class="slsTopGrp">
+      <div class="slsAddWrap" style="position:relative">
+        <button type="button" class="slsBtn primary" id="slsAddMenuBtn">+ إضافة عنصر ▾</button>
+        <div class="slsAddMenu" id="slsAddMenu">
+          <button type="button" id="slsAddTextBtn">T نص جديد</button>
+          <button type="button" id="slsAddRectBtn">▭ مستطيل</button>
+          <button type="button" id="slsAddCircleBtn">◯ دائرة</button>
+          <button type="button" id="slsAddBadgeBtn">🏷 شارة مميزة</button>
+          <button type="button" id="slsAddImgBtn">🖼 إدراج صورة</button>
+        </div>
+      </div>
+      <input type="file" id="slsImgInput" accept="image/*" hidden>
+      <button type="button" class="slsBtn" id="slsAddSlideBtn">+ شريحة</button>
+      <button type="button" class="slsBtn icon" id="slsDupSlideBtn" title="تكرار الشريحة">⧉</button>
+      <button type="button" class="slsBtn icon danger" id="slsDelSlideBtn" title="حذف الشريحة">🗑</button>
+      <span class="slsSep"></span>
+      <button type="button" class="slsBtn" id="slsToggleInspBtn" title="إظهار / إخفاء لوحة الخصائص">⚙ خصائص</button>
+    </div>
+    <div class="slsTopGrp">
+      <button type="button" class="slsBtn icon" id="slsExportBtn" title="تصدير كملف عرض HTML مستقل">📤</button>
+      <button type="button" class="slsBtn gold" id="slsPresentBtn" title="تشغيل العرض (F5)">▶ عرض</button>
+    </div>
+  </div>
+
+  <div class="slsBody">
+    <aside class="slsThumbs">
+      <div class="slsThumbsList" id="slsThumbsList"></div>
+      <div style="padding:8px;border-top:1px solid rgba(255,255,255,.08)">
+        <button type="button" class="slsBtn primary" id="slsAddSlideSideBtn" style="width:100%;justify-content:center">+ شريحة جديدة</button>
+      </div>
+    </aside>
+
+    <main class="slsCenter">
+      <div class="slsStageWrap" id="slsStageWrap">
+        <div class="slsStageBox" id="slsStageBox">
+          <div class="slsStage" id="slsStage">
+            <div class="slsSnapX" id="slsSnapX"></div>
+            <div class="slsSnapY" id="slsSnapY"></div>
+            <canvas class="slsInkCv" id="slsInkHighCv" width="960" height="540"></canvas>
+            <canvas class="slsInkCv" id="slsInkPenCv" width="960" height="540"></canvas>
+            <canvas class="slsInkCv" id="slsInkTempCv" width="960" height="540"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="slsNotesDrawer">
+        <label for="slsNotesInput">📝 ملاحظات المتحدث لهذه الشريحة</label>
+        <textarea id="slsNotesInput" placeholder="اكتب ملاحظاتك أو النقاط التي ستشرحها أثناء العرض (لا تظهر للجمهور إلا إذا فعّلتها)..."></textarea>
+      </div>
+    </main>
+
+    <aside class="slsInsp" id="slsInsp">
+      <div class="slsInspSec" id="slsSlideProps">
+        <h4>🎨 إعدادات الشريحة</h4>
+        <div style="font-size:11px;color:#94A3B8;font-weight:800">قوالب جاهزة</div>
+        <div class="slsGrid2" id="slsLayoutGrid">
+          <button type="button" class="slsChipBtn" data-layout="title">عنوان رئيسي</button>
+          <button type="button" class="slsChipBtn" data-layout="body">عنوان ومحتوى</button>
+          <button type="button" class="slsChipBtn" data-layout="cols">عمودان</button>
+          <button type="button" class="slsChipBtn" data-layout="quote">اقتباس</button>
+          <button type="button" class="slsChipBtn" data-layout="kpi">إحصائية بارزة</button>
+          <button type="button" class="slsChipBtn" data-layout="blank">شريحة فارغة</button>
+        </div>
+        <div style="font-size:11px;color:#94A3B8;font-weight:800;margin-top:4px">سمات الألوان (Theme)</div>
+        <div class="slsGrid2" id="slsThemeGrid">
+          <button type="button" class="slsChipBtn" data-theme="midnight">ليلي احترافي</button>
+          <button type="button" class="slsChipBtn" data-theme="daylight">نهاري نظيف</button>
+          <button type="button" class="slsChipBtn" data-theme="emerald">زمردي تنفيذي</button>
+          <button type="button" class="slsChipBtn" data-theme="royal">ملكي بنفسجي</button>
+          <button type="button" class="slsChipBtn" data-theme="sunset">غروب إبداعي</button>
+          <button type="button" class="slsChipBtn" data-theme="paper">ورق هادئ</button>
+        </div>
+        <div class="slsRow" style="margin-top:4px"><span>لون الخلفية</span><input type="color" id="slsBgColor" value="#0F172A"></div>
+        <div class="slsRow"><span>الانتقال</span>
+          <select id="slsTransitionSel">
+            <option value="fade">تلاشي (Fade)</option>
+            <option value="slide">انزلاق (Slide)</option>
+            <option value="zoom">تكبير (Zoom)</option>
+            <option value="none">بدون</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="slsInspSec" id="slsElProps" style="display:none">
+        <h4>🧩 خصائص العنصر <button type="button" class="slsBtn danger" id="slsDelElBtn" style="height:22px;padding:0 6px;font-size:10px">حذف</button></h4>
+        <div class="slsGrid2">
+          <div class="slsRow"><span>X</span><input type="number" id="slsElX" style="width:68px"></div>
+          <div class="slsRow"><span>Y</span><input type="number" id="slsElY" style="width:68px"></div>
+          <div class="slsRow"><span>W</span><input type="number" id="slsElW" style="width:68px"></div>
+          <div class="slsRow"><span>H</span><input type="number" id="slsElH" style="width:68px"></div>
+        </div>
+        <div id="slsTextPropsGroup" style="display:flex;flex-direction:column;gap:8px">
+          <div class="slsRow"><span>الخط</span>
+            <select id="slsElFont" style="width:128px">
+              <option value="'Cairo',sans-serif">القاهرة</option>
+              <option value="'Amiri',serif">أميري</option>
+              <option value="'Tajawal',sans-serif">تجوال</option>
+              <option value="'Reem Kufi',sans-serif">كوفي</option>
+            </select>
+          </div>
+          <div class="slsRow"><span>الحجم</span><input type="number" id="slsElSize" min="10" max="160" style="width:72px"></div>
+          <div class="slsGrid3">
+            <button type="button" class="slsChipBtn" id="slsElBold">B</button>
+            <button type="button" class="slsChipBtn" id="slsElItalic">I</button>
+            <button type="button" class="slsChipBtn" id="slsElUnderline">U</button>
+          </div>
+          <div class="slsGrid3">
+            <button type="button" class="slsChipBtn" data-align="right">يمين</button>
+            <button type="button" class="slsChipBtn" data-align="center">وسط</button>
+            <button type="button" class="slsChipBtn" data-align="left">يسار</button>
+          </div>
+          <div class="slsRow"><span>لون النص</span><input type="color" id="slsElColor"></div>
+        </div>
+        <div class="slsRow"><span>لون التعبئة</span><div style="display:flex;gap:5px;align-items:center"><input type="color" id="slsElFill"><button type="button" class="slsChipBtn" id="slsElFillClear" style="padding:3px 6px;font-size:10px">شفاف</button></div></div>
+        <div class="slsRow"><span>لون الإطار</span><input type="color" id="slsElBorderCol"></div>
+        <div class="slsRow"><span>سمك الإطار</span><input type="number" id="slsElBorderW" min="0" max="20" style="width:68px"></div>
+        <div class="slsRow"><span>انحناء الحواف</span><input type="number" id="slsElRadius" min="0" max="200" style="width:68px"></div>
+        <div class="slsRow"><span>الشفافية %</span><input type="range" id="slsElOpacity" min="10" max="100" value="100" style="width:110px"></div>
+        <div class="slsGrid3">
+          <button type="button" class="slsChipBtn" id="slsElFront">للأمام</button>
+          <button type="button" class="slsChipBtn" id="slsElBack">للخلف</button>
+          <button type="button" class="slsChipBtn" id="slsElDup">نسخ</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="slsFoot">
+    <div style="display:flex;align-items:center;gap:10px"><span id="slsStatusLeft">الشريحة 1 / 1</span><button type="button" id="slsToggleNotesBtn" style="border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#CBD5E1;border-radius:6px;padding:1px 8px;font-size:10.5px;cursor:pointer;font-family:inherit;font-weight:700">📝 ملاحظات</button></div>
+    <span>دبل-كليك لتعديل النص • Delete للحذف • Ctrl+D للتكرار • F5 للعرض</span>
+  </div>
+</div>
+
+<div id="slsPresenter" aria-hidden="true">
+  <div class="slsPresProg" id="slsPresProg"></div>
+  <div class="slsPresStage" id="slsPresStage"></div>
+  <div class="slsPresNotes" id="slsPresNotes"></div>
+  <div class="slsPresBar">
+    <button type="button" id="slsPresPrev">→ السابق</button>
+    <span id="slsPresCounter">1 / 1</span>
+    <button type="button" id="slsPresNext">التالي ←</button>
+    <button type="button" id="slsPresNotesToggle">📝 ملاحظات</button>
+    <button type="button" id="slsPresExit" style="background:rgba(244,63,94,.28)">✕ خروج</button>
+  </div>
+</div>
+
+
+<svg class="recLassoSvg" id="recLassoSvg"><polyline id="recLassoPoly" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="6 4" points=""></polyline></svg>
+<div class="recLassoOverlay" id="recLassoOverlay">
+  <div class="recLassoFrame" id="recLassoFrame"></div>
+  <div class="recLassoBar" id="recLassoBar">
+    <button type="button" id="rlMoveBtn" title="تحريك (اسحب الإطار)">✥ تحريك</button>
+    <button type="button" id="rlCopyBtn" title="نسخ وإغلاق التحديد">📋 نسخ</button>
+    <button type="button" id="rlCutBtn" title="قص وإغلاق التحديد">✂️ قص</button>
+    <button type="button" id="rlPasteBtn" class="paste" title="لصق فوق هذا المكان بدون مسح ما تحته" style="display:none">📥 لصق</button>
+    <button type="button" id="rlColorBtn" data-recolor-trigger="1" title="تغيير اللون">🎨 لون</button>
+    <button type="button" id="rlDelBtn" class="danger" title="حذف">🗑 حذف</button>
+    <button type="button" id="rlCloseBtn" title="إغلاق التحديد">✕</button>
   </div>
 </div>
 
@@ -12046,6 +12698,7 @@ function buildBookExportHtml(b, isEbook){
     pagesViewport.style.display = (p1Content==='board' && isBoard) ? 'flex' : 'none';
     el('recVideoModeWrap').classList.toggle('active', p1Content==='board' && isVideo);
     el('recSlidesModeWrap').classList.toggle('active', p1Content==='board' && isSlides);
+    if(typeof window.miqatSyncEmbeddedSlides === 'function') window.miqatSyncEmbeddedSlides(p1Content==='board' && isSlides);
     el('recPageOnlyWrap').classList.toggle('hide', !isBoard);
     el('recVidCtrlGroup').classList.toggle('show', isVideo);
     el('recSlidesCtrlGroup').classList.toggle('show', isSlides);
@@ -13269,6 +13922,26 @@ function buildBookExportHtml(b, isEbook){
       tr: 'Yardım dilediğin zaman Allah’tan yardım dile',
       ru: 'А если просишь о помощи, то проси помощи у Аллаха',
       zh: '当你求助时，向真主求助'
+    },
+    {
+      ar: 'قد وزع الله بين الخلق رزقهم\nلم يخلق الله من خلق يضيعه',
+      en: 'Allah has distributed provision among all creation; He never creates a soul only to leave it lost',
+      fr: 'Allah a réparti la subsistance parmi la création ; Il ne crée aucune âme pour la laisser perdue',
+      es: 'Allah ha repartido el sustento entre la creación; jamás crea un alma para abandonarla',
+      de: 'Allah hat die Versorgung unter den Geschöpfen verteilt; Er erschafft niemanden, um ihn zu vernachlässigen',
+      tr: 'Allah rızkı kulları arasında paylaştırmıştır; hiçbir canlıyı zayi etmek için yaratmamıştır',
+      ru: 'Аллах распределил удел между творениями; Он не создаёт ни одного существа, чтобы оставить его без заботы',
+      zh: '真主已在众生之间分配了给养；祂从未创造任何生灵而置之不顾'
+    },
+    {
+      ar: 'والحرص في الرزق والأرزاق قد قسمت\nبغي ألا إن بغي المرء يصرعه',
+      en: 'Excessive greed over provision already apportioned is transgression — and transgression brings a person down',
+      fr: 'L’avidité excessive pour un bien déjà réparti est un excès qui finit par perdre son auteur',
+      es: 'La codicia desmedida por el sustento ya repartido es un exceso que termina derribando a la persona',
+      de: 'Übermäßige Gier nach bereits verteilter Versorgung ist Übermaß — und es bringt den Menschen zu Fall',
+      tr: 'Taksim edilmiş rızık için aşırı hırs taşkınlıktır; şüphesiz kişinin taşkınlığı onu helak eder',
+      ru: 'Чрезмерная жадность к уже распределённому уделу — это несправедливость, которая губит человека',
+      zh: '对已定给养的过度贪婪是越界，而越界终将令人覆灭'
     }
   ];
   const _sessionQuote = MIQAT_RANDOM_QUOTES[Math.floor(Math.random() * MIQAT_RANDOM_QUOTES.length)];
@@ -18330,6 +19003,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     sheet.style.height = targetH + 'px';
     const hi = el('nbHighCanvas'), pn = el('nbPenCanvas'), tp = el('nbTempCanvas');
     if(!hi || !pn || !tp) return;
+    const lsvg = el('nbLassoSvg');
+    if(lsvg) lsvg.setAttribute('viewBox', `0 0 ${CW} ${targetH}`);
     if(hi.height !== targetH){
       const prevHi = hi.toDataURL('image/png');
       const prevPn = pn.toDataURL('image/png');
@@ -18467,7 +19142,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   function showPopupForTool(tool, forceOpen){
     const pop = el('nbToolPopup'); if(!pop) return;
-    const map = { text:'nbPopupText', pen:'nbPopupPen', highlighter:'nbPopupHigh', eraser:'nbPopupEraser', move:'nbPopupMove' };
+    const map = { text:'nbPopupText', pen:'nbPopupPen', highlighter:'nbPopupHigh', eraser:'nbPopupEraser', select:'nbPopupSelect', move:'nbPopupMove' };
     Object.values(map).forEach(id=>{ const d = el(id); if(d) d.style.display = 'none'; });
     const target = el(map[tool]);
     if(target) target.style.display = 'flex';
@@ -18484,16 +19159,18 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(m){
       m.classList.toggle('mode-text', tool === 'text');
       m.classList.toggle('mode-eraser', tool === 'eraser');
+      m.classList.toggle('mode-select', tool === 'select');
       m.classList.toggle('mode-move', tool === 'move');
       m.classList.toggle('draw-active', tool === 'pen' || tool === 'highlighter' || tool === 'eraser');
     }
+    if(tool !== 'select' && typeof window._nbCommitSelection === 'function') window._nbCommitSelection();
     if(scroll) scroll.classList.toggle('mode-move', tool === 'move');
     document.querySelectorAll('#nbSidebar .beTool[data-nb-tool]').forEach(b=>{
       b.classList.toggle('active', b.getAttribute('data-nb-tool') === tool);
     });
     const labels = {
       text:'وضع الكتابة', pen:'وضع القلم', highlighter:'وضع التظليل',
-      eraser:'وضع الممحاة', move:'وضع التحريك'
+      eraser:'وضع الممحاة', select:'وضع التحديد اليدوي', move:'وضع التحريك'
     };
     const badge = el('nbModeBadge');
     if(badge) badge.textContent = labels[tool] || 'وضع الكتابة';
@@ -18925,6 +19602,1787 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+
+
+
+/* ===== v49: Dhikr 30m Toast, Artist Corner, Pro Lasso & Recolor + Right-Click Paste, Editor Polish ===== */
+(function(){
+  // ---- Shared Drawing Clipboard (Pen + Highlighter ONLY) ----
+  window.miqatDrawClipboard = window.miqatDrawClipboard || null; // { penUrl, highUrl, w, h }
+
+  function cropLayerToClip(offCanvas, bbox){
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(bbox.w));
+    c.height = Math.max(1, Math.round(bbox.h));
+    const ctx = c.getContext('2d');
+    ctx.drawImage(offCanvas, bbox.x, bbox.y, bbox.w, bbox.h, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  }
+
+  function tintOffscreenCanvas(offCanvas, color){
+    if(!offCanvas) return;
+    const w = offCanvas.width, h = offCanvas.height;
+    const tmp = document.createElement('canvas');
+    tmp.width = w; tmp.height = h;
+    const tctx = tmp.getContext('2d');
+    tctx.drawImage(offCanvas, 0, 0);
+    tctx.globalCompositeOperation = 'source-in';
+    tctx.fillStyle = color;
+    tctx.fillRect(0, 0, w, h);
+    const octx = offCanvas.getContext('2d');
+    octx.clearRect(0, 0, w, h);
+    octx.drawImage(tmp, 0, 0);
+  }
+
+  // ---- Global Floating Recolor Popover ----
+  let _recolorCb = null;
+  function openRecolorPop(anchorEl, cb){
+    const pop = document.getElementById('miqatRecolorPop');
+    if(!pop) return;
+    _recolorCb = cb;
+    const r = anchorEl.getBoundingClientRect();
+    pop.style.left = Math.min(window.innerWidth - 220, Math.max(8, r.left)) + 'px';
+    pop.style.top = Math.min(window.innerHeight - 90, Math.max(8, r.bottom + 8)) + 'px';
+    pop.classList.add('open');
+  }
+  function closeRecolorPop(){
+    document.getElementById('miqatRecolorPop')?.classList.remove('open');
+    _recolorCb = null;
+  }
+  document.addEventListener('click', e=>{
+    const pop = document.getElementById('miqatRecolorPop');
+    if(pop && pop.classList.contains('open') && !pop.contains(e.target) && !e.target.closest('[data-recolor-trigger],#nbSelColorBtn,#beSelColorBtn')){
+      closeRecolorPop();
+    }
+  });
+  document.querySelectorAll('#miqatRecolorPop .rcSw').forEach(sw=>{
+    sw.addEventListener('click', ()=>{
+      if(_recolorCb) _recolorCb(sw.getAttribute('data-rc'));
+      closeRecolorPop();
+    });
+  });
+  document.getElementById('miqatRecolorInput')?.addEventListener('input', e=>{
+    if(_recolorCb) _recolorCb(e.target.value);
+  });
+
+  // ---- Global Floating Right-Click Paste Menu ----
+  let _pasteHandler = null;
+  function openPasteMenu(clientX, clientY, handler){
+    const pm = document.getElementById('miqatPasteMenu');
+    if(!pm) return;
+    _pasteHandler = handler;
+    const btn = document.getElementById('miqatPasteHereBtn');
+    if(btn) btn.disabled = !window.miqatDrawClipboard;
+    pm.style.left = Math.min(window.innerWidth - 175, Math.max(8, clientX)) + 'px';
+    pm.style.top = Math.min(window.innerHeight - 95, Math.max(8, clientY)) + 'px';
+    pm.classList.add('open');
+  }
+  function closePasteMenu(){
+    document.getElementById('miqatPasteMenu')?.classList.remove('open');
+    _pasteHandler = null;
+  }
+  document.getElementById('miqatPasteHereBtn')?.addEventListener('click', ()=>{
+    if(_pasteHandler && window.miqatDrawClipboard) _pasteHandler(window.miqatDrawClipboard);
+    closePasteMenu();
+  });
+  document.getElementById('miqatPasteCancelBtn')?.addEventListener('click', closePasteMenu);
+  document.addEventListener('click', e=>{
+    const pm = document.getElementById('miqatPasteMenu');
+    if(pm && pm.classList.contains('open') && !pm.contains(e.target)) closePasteMenu();
+  });
+
+  function pasteClipIntoCanvases(clip, targetPenCv, targetHighCv, cx, cy, onDone){
+    if(!clip || !targetPenCv || !targetHighCv) return;
+    const x = Math.round(cx - clip.w / 2);
+    const y = Math.round(cy - clip.h / 2);
+    let left = 2;
+    const done = ()=>{ if(--left <= 0 && onDone) onDone(); };
+    const loadTo = (cv, url)=>{
+      if(!url){ done(); return; }
+      const img = new Image();
+      img.onload = ()=>{ cv.getContext('2d').drawImage(img, x, y); done(); };
+      img.onerror = done;
+      img.src = url;
+    };
+    loadTo(targetHighCv, clip.highUrl);
+    loadTo(targetPenCv, clip.penUrl);
+  }
+
+  // ---- Top Dhikr Toast (Every 30 min, 15s animated bottom bar, NO countdown) ----
+  const DHIKR_LIST = [
+    'صل على النبي ﷺ',
+    'إن الله وملائكته يصلون على النبي، يا أيها الذين آمنوا صلوا عليه وسلموا تسليما',
+    'لا تنس الاستغفار',
+    'سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر',
+    'لا إله إلا الله، وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير',
+    'واستغفر الله، إن الله كان غفورا رحيما'
+  ];
+  let _dhikrHideTimer = null;
+  let _dhikrInterval = null;
+  window.miqatShowDhikr = function(customMsg){
+    const toastEl = document.getElementById('miqatDhikrToast');
+    const txtEl = document.getElementById('mdtText');
+    const fillEl = document.getElementById('mdtBarFill');
+    if(!toastEl || !txtEl || !fillEl) return;
+    if(toastEl.parentElement !== document.body) document.body.appendChild(toastEl);
+    const msg = customMsg || DHIKR_LIST[Math.floor(Math.random() * DHIKR_LIST.length)];
+    txtEl.textContent = msg;
+    if(_dhikrHideTimer) clearTimeout(_dhikrHideTimer);
+    fillEl.classList.remove('run');
+    void fillEl.offsetWidth; // restart CSS animation cleanly
+    toastEl.classList.add('show');
+    fillEl.classList.add('run');
+    _dhikrHideTimer = setTimeout(()=> hideDhikr(), 15000);
+  };
+  function hideDhikr(){
+    if(_dhikrHideTimer){ clearTimeout(_dhikrHideTimer); _dhikrHideTimer = null; }
+    const toastEl = document.getElementById('miqatDhikrToast');
+    const fillEl = document.getElementById('mdtBarFill');
+    toastEl?.classList.remove('show');
+    fillEl?.classList.remove('run');
+  }
+  document.getElementById('mdtCloseBtn')?.addEventListener('click', hideDhikr);
+  // Start 30-minute interval (first automatic popup after 30 minutes of use)
+  if(!_dhikrInterval){
+    _dhikrInterval = setInterval(()=> window.miqatShowDhikr(), 30 * 60 * 1000);
+  }
+
+  // ---- Artist Corner Modal («ركن الفنان») ----
+  function wireArtistCorner(){
+    const modal = document.getElementById('artistCornerModal');
+    if(modal && modal.parentElement !== document.body) document.body.appendChild(modal);
+    document.getElementById('homeBtnArtist')?.addEventListener('click', ()=>{
+      if(modal) modal.classList.add('open');
+    });
+    document.getElementById('closeArtistCornerBtn')?.addEventListener('click', ()=>{
+      if(modal) modal.classList.remove('open');
+    });
+    modal?.addEventListener('click', e=>{
+      if(e.target === modal) modal.classList.remove('open');
+    });
+  }
+
+  // ---- Pro Lasso Selection Engine for #noteBoardEditor (Pen + Highlighter ONLY) ----
+  function wireNoteBoardLasso(){
+    const nb = document.getElementById('noteBoardEditor');
+    const tp = document.getElementById('nbTempCanvas');
+    const penCv = document.getElementById('nbPenCanvas');
+    const highCv = document.getElementById('nbHighCanvas');
+    const sheet = document.getElementById('nbSheet');
+    const poly = document.getElementById('nbLassoPoly');
+    const ov = document.getElementById('nbSelOverlay');
+    const frame = document.getElementById('nbSelFrame');
+    const bar = document.getElementById('nbSelBar');
+    if(!nb || !tp || !penCv || !highCv || !sheet || !ov || !frame || !bar) return;
+
+    let nbSel = null; // { points, bbox, penOff, highOff, floatPen, floatHigh, floatDiv, dx, dy }
+    let lassoDown = false;
+    let frameDrag = false, dragLast = null;
+
+    function posInCanvas(e){
+      const r = tp.getBoundingClientRect();
+      return { x:(e.clientX - r.left) * (tp.width / r.width), y:(e.clientY - r.top) * (tp.height / r.height) };
+    }
+
+    function updateSelUI(){
+      if(!nbSel) return;
+      const r = sheet.getBoundingClientRect();
+      const sx = r.width / tp.width, sy = r.height / tp.height;
+      const bx = nbSel.bbox.x + nbSel.dx, by = nbSel.bbox.y + nbSel.dy;
+      frame.style.left = (bx * sx) + 'px';
+      frame.style.top = (by * sy) + 'px';
+      frame.style.width = (nbSel.bbox.w * sx) + 'px';
+      frame.style.height = (nbSel.bbox.h * sy) + 'px';
+      const barW = bar.offsetWidth || 300, barH = bar.offsetHeight || 38;
+      let lx = (bx + nbSel.bbox.w / 2) * sx - barW / 2;
+      let ly = by * sy - barH - 10;
+      if(ly < 6) ly = (by + nbSel.bbox.h) * sy + 10;
+      lx = Math.max(4, Math.min(r.width - barW - 4, lx));
+      ly = Math.max(4, Math.min(r.height - barH - 4, ly));
+      bar.style.left = lx + 'px';
+      bar.style.top = ly + 'px';
+      ov.classList.add('show');
+    }
+
+    function drawFloat(){
+      if(!nbSel) return;
+      const w = tp.width, h = tp.height;
+      const hc = nbSel.floatHigh.getContext('2d'), pc = nbSel.floatPen.getContext('2d');
+      hc.clearRect(0,0,w,h); pc.clearRect(0,0,w,h);
+      hc.save(); hc.translate(nbSel.dx, nbSel.dy); hc.drawImage(nbSel.highOff, 0, 0); hc.restore();
+      pc.save(); pc.translate(nbSel.dx, nbSel.dy); pc.drawImage(nbSel.penOff, 0, 0); pc.restore();
+      updateSelUI();
+    }
+
+    function commitSel(){
+      if(!nbSel) return;
+      const s = nbSel; nbSel = null;
+      penCv.getContext('2d').save();
+      penCv.getContext('2d').translate(s.dx, s.dy);
+      penCv.getContext('2d').drawImage(s.penOff, 0, 0);
+      penCv.getContext('2d').restore();
+      highCv.getContext('2d').save();
+      highCv.getContext('2d').translate(s.dx, s.dy);
+      highCv.getContext('2d').drawImage(s.highOff, 0, 0);
+      highCv.getContext('2d').restore();
+      s.floatDiv?.remove();
+      ov.classList.remove('show');
+      if(poly) poly.setAttribute('points', '');
+      document.getElementById('nbSaveBtn')?.click();
+    }
+    window._nbCommitSelection = commitSel;
+
+    function dropSelWithoutCommit(){
+      if(!nbSel) return;
+      const s = nbSel; nbSel = null;
+      s.floatDiv?.remove();
+      ov.classList.remove('show');
+      if(poly) poly.setAttribute('points', '');
+    }
+
+    // Lasso pointer events (only when mode-select active)
+    tp.addEventListener('pointerdown', e=>{
+      if(!nb.classList.contains('mode-select')) return;
+      if(e.button !== 0) return;
+      e.preventDefault(); e.stopPropagation();
+      if(nbSel) commitSel();
+      lassoDown = true;
+      const p = posInCanvas(e);
+      nbSel = { points:[p], dx:0, dy:0, bbox:null, penOff:null, highOff:null, floatDiv:null, floatPen:null, floatHigh:null };
+      if(poly) poly.setAttribute('points', `${p.x},${p.y}`);
+      tp.setPointerCapture?.(e.pointerId);
+    });
+    tp.addEventListener('pointermove', e=>{
+      if(!lassoDown || !nbSel) return;
+      const p = posInCanvas(e);
+      const last = nbSel.points[nbSel.points.length - 1];
+      if(last && Math.hypot(last.x - p.x, last.y - p.y) < 3) return;
+      nbSel.points.push(p);
+      if(poly) poly.setAttribute('points', nbSel.points.map(q=>`${q.x},${q.y}`).join(' '));
+    });
+    tp.addEventListener('pointerup', e=>{
+      if(!lassoDown) return;
+      lassoDown = false;
+      if(poly) poly.setAttribute('points', '');
+      if(!nbSel || nbSel.points.length < 6){ nbSel = null; return; }
+      let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+      nbSel.points.forEach(q=>{ minX=Math.min(minX,q.x); minY=Math.min(minY,q.y); maxX=Math.max(maxX,q.x); maxY=Math.max(maxY,q.y); });
+      nbSel.bbox = { x:minX, y:minY, w:Math.max(20, maxX - minX), h:Math.max(20, maxY - minY) };
+      const w = tp.width, h = tp.height;
+      const mkOff = (src)=>{
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.save(); ctx.beginPath(); ctx.moveTo(nbSel.points[0].x, nbSel.points[0].y);
+        nbSel.points.forEach(q=> ctx.lineTo(q.x, q.y)); ctx.closePath(); ctx.clip();
+        ctx.drawImage(src, 0, 0); ctx.restore();
+        return c;
+      };
+      nbSel.penOff = mkOff(penCv);
+      nbSel.highOff = mkOff(highCv);
+      const eraseIn = (cv)=>{
+        const ctx = cv.getContext('2d');
+        ctx.save(); ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath(); ctx.moveTo(nbSel.points[0].x, nbSel.points[0].y);
+        nbSel.points.forEach(q=> ctx.lineTo(q.x, q.y)); ctx.closePath(); ctx.fill(); ctx.restore();
+      };
+      eraseIn(penCv); eraseIn(highCv);
+      const floatDiv = document.createElement('div');
+      floatDiv.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:6';
+      sheet.appendChild(floatDiv);
+      nbSel.floatDiv = floatDiv;
+      nbSel.floatHigh = document.createElement('canvas'); nbSel.floatHigh.width = w; nbSel.floatHigh.height = h;
+      nbSel.floatHigh.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
+      nbSel.floatPen = document.createElement('canvas'); nbSel.floatPen.width = w; nbSel.floatPen.height = h;
+      nbSel.floatPen.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
+      floatDiv.appendChild(nbSel.floatHigh); floatDiv.appendChild(nbSel.floatPen);
+      drawFloat();
+    });
+
+    // Drag selection frame to move
+    frame.addEventListener('pointerdown', e=>{
+      if(!nbSel || !nbSel.bbox) return;
+      e.preventDefault(); e.stopPropagation();
+      frameDrag = true; dragLast = posInCanvas(e);
+      frame.setPointerCapture?.(e.pointerId);
+    });
+    window.addEventListener('pointermove', e=>{
+      if(!frameDrag || !nbSel) return;
+      const np = posInCanvas(e);
+      nbSel.dx += np.x - dragLast.x;
+      nbSel.dy += np.y - dragLast.y;
+      dragLast = np;
+      drawFloat();
+    });
+    window.addEventListener('pointerup', ()=>{ frameDrag = false; dragLast = null; });
+
+    // Action Bar buttons
+    document.getElementById('nbSelMoveBtn')?.addEventListener('click', ()=>{
+      if(typeof toast === 'function') toast('اسحب الإطار لتحريك التحديد ✥');
+    });
+    document.getElementById('nbSelCopyBtn')?.addEventListener('click', ()=>{
+      if(!nbSel || !nbSel.bbox) return;
+      window.miqatDrawClipboard = {
+        penUrl: cropLayerToClip(nbSel.penOff, nbSel.bbox),
+        highUrl: cropLayerToClip(nbSel.highOff, nbSel.bbox),
+        w: nbSel.bbox.w, h: nbSel.bbox.h
+      };
+      if(typeof toast === 'function') toast('تم النسخ 📋 اضغط كليك يمين في أي مكان للصق');
+    });
+    document.getElementById('nbSelCutBtn')?.addEventListener('click', ()=>{
+      if(!nbSel || !nbSel.bbox) return;
+      window.miqatDrawClipboard = {
+        penUrl: cropLayerToClip(nbSel.penOff, nbSel.bbox),
+        highUrl: cropLayerToClip(nbSel.highOff, nbSel.bbox),
+        w: nbSel.bbox.w, h: nbSel.bbox.h
+      };
+      dropSelWithoutCommit();
+      document.getElementById('nbSaveBtn')?.click();
+      if(typeof toast === 'function') toast('تم القص ✂️ اضغط كليك يمين في أي مكان للصق');
+    });
+    document.getElementById('nbSelColorBtn')?.addEventListener('click', e=>{
+      if(!nbSel) return;
+      openRecolorPop(e.currentTarget, color=>{
+        tintOffscreenCanvas(nbSel.penOff, color);
+        tintOffscreenCanvas(nbSel.highOff, color);
+        drawFloat();
+      });
+    });
+    document.getElementById('nbSelDelBtn')?.addEventListener('click', ()=>{
+      dropSelWithoutCommit();
+      document.getElementById('nbSaveBtn')?.click();
+      if(typeof toast === 'function') toast('تم حذف التحديد 🗑');
+    });
+    document.getElementById('nbSelCloseBtn')?.addEventListener('click', ()=> commitSel());
+
+    // Right-click paste anywhere on Note sheet
+    sheet.addEventListener('contextmenu', e=>{
+      if(!window.miqatDrawClipboard) return;
+      e.preventDefault();
+      const pt = posInCanvas(e);
+      openPasteMenu(e.clientX, e.clientY, clip=>{
+        pasteClipIntoCanvases(clip, penCv, highCv, pt.x, pt.y, ()=>{
+          document.getElementById('nbSaveBtn')?.click();
+          if(typeof toast === 'function') toast('تم اللصق ✅');
+        });
+      });
+    });
+  }
+
+  // ---- Enhance Classroom Board (#boardEditor) Lasso Bar: Cut, Copy to Clipboard, Recolor, Safe Close & Right-Click Paste ----
+  function enhanceClassroomBoardLasso(){
+    const be = document.getElementById('boardEditor');
+    if(!be) return;
+
+    // Override beSelCopy & beSelCancel globally so they work reliably with clipboard & never lose drawings
+    window.beSelCopy = function(){
+      if(typeof beSel === 'undefined' || !beSel || !beSel.bbox) return;
+      window.miqatDrawClipboard = {
+        penUrl: cropLayerToClip(beSel.penOff, beSel.bbox),
+        highUrl: cropLayerToClip(beSel.highOff, beSel.bbox),
+        w: beSel.bbox.w, h: beSel.bbox.h
+      };
+      if(typeof toast === 'function') toast('تم النسخ 📋 اضغط كليك يمين في أي مكان بالسبورة للصق');
+    };
+    window.beSelCut = function(){
+      if(typeof beSel === 'undefined' || !beSel || !beSel.bbox) return;
+      window.miqatDrawClipboard = {
+        penUrl: cropLayerToClip(beSel.penOff, beSel.bbox),
+        highUrl: cropLayerToClip(beSel.highOff, beSel.bbox),
+        w: beSel.bbox.w, h: beSel.bbox.h
+      };
+      if(typeof beSelDelete === 'function') beSelDelete();
+      if(typeof toast === 'function') toast('تم القص ✂️ اضغط كليك يمين في أي مكان للصق');
+    };
+    window.beSelCancel = function(silent){
+      if(typeof beSel === 'undefined' || !beSel) return;
+      const s = beSel;
+      if(!silent && s.pageEl){
+        const penCv = s.pageEl.querySelector('.penCanvas');
+        const highCv = s.pageEl.querySelector('.highCanvas');
+        if(penCv && s.penOff){ const c = penCv.getContext('2d'); c.save(); c.translate(s.dx, s.dy); c.drawImage(s.penOff, 0, 0); c.restore(); }
+        if(highCv && s.highOff){ const c = highCv.getContext('2d'); c.save(); c.translate(s.dx, s.dy); c.drawImage(s.highOff, 0, 0); c.restore(); }
+      }
+      if(s.floatDiv) s.floatDiv.remove();
+      if(s.pageEl && typeof beSelHideOverlay === 'function') beSelHideOverlay(s.pageEl);
+      if(!silent && s.pageIdx !== undefined && typeof beSavePageLayers === 'function'){
+        beSavePageLayers(s.pageEl, s.pageIdx);
+        if(typeof persistClassroom === 'function') persistClassroom();
+      }
+      beSel = null;
+    };
+
+    // Upgrade any dynamically rendered .beSelOverlay .selBar inside Classroom Board
+    const obs = new MutationObserver(()=>{
+      document.querySelectorAll('#boardEditor .beSelOverlay .selBar').forEach(bar=>{
+        if(bar.dataset.v49Upgraded) return;
+        bar.dataset.v49Upgraded = '1';
+        bar.innerHTML = `
+          <button type="button" data-be-sel="move" title="تحريك (اسحب الإطار)">✥ تحريك</button>
+          <button type="button" data-be-sel="copy" title="نسخ">📋 نسخ</button>
+          <button type="button" data-be-sel="cut" title="قص">✂️ قص</button>
+          <button type="button" data-be-sel="color" id="beSelColorBtn" data-recolor-trigger="1" title="تغيير اللون">🎨 لون</button>
+          <button type="button" data-be-sel="del" title="حذف">🗑 حذف</button>
+          <button type="button" data-be-sel="close" title="إغلاق التحديد">✕</button>
+        `;
+        bar.querySelector('[data-be-sel="move"]')?.addEventListener('click', ()=>{ if(typeof toast==='function') toast('اسحب الإطار لتحريك التحديد ✥'); });
+        bar.querySelector('[data-be-sel="copy"]')?.addEventListener('click', ()=> window.beSelCopy());
+        bar.querySelector('[data-be-sel="cut"]')?.addEventListener('click', ()=> window.beSelCut());
+        bar.querySelector('[data-be-sel="del"]')?.addEventListener('click', ()=>{ if(typeof beSelDelete==='function') beSelDelete(); });
+        bar.querySelector('[data-be-sel="close"]')?.addEventListener('click', ()=>{ if(typeof beSelCommit==='function') beSelCommit(); });
+        bar.querySelector('[data-be-sel="color"]')?.addEventListener('click', e=>{
+          if(typeof beSel === 'undefined' || !beSel) return;
+          openRecolorPop(e.currentTarget, color=>{
+            tintOffscreenCanvas(beSel.penOff, color);
+            tintOffscreenCanvas(beSel.highOff, color);
+            if(typeof beSelDrawFloat === 'function') beSelDrawFloat();
+          });
+        });
+      });
+    });
+    obs.observe(be, { childList:true, subtree:true });
+
+    // Right-click paste anywhere on Classroom Board pages
+    be.addEventListener('contextmenu', e=>{
+      const pageEl = e.target.closest('[data-page-idx]');
+      if(!pageEl || !window.miqatDrawClipboard) return;
+      const penCv = pageEl.querySelector('.penCanvas');
+      const highCv = pageEl.querySelector('.highCanvas');
+      if(!penCv || !highCv) return;
+      e.preventDefault();
+      const r = penCv.getBoundingClientRect();
+      const cx = (e.clientX - r.left) * (penCv.width / r.width);
+      const cy = (e.clientY - r.top) * (penCv.height / r.height);
+      const idx = Number(pageEl.getAttribute('data-page-idx'));
+      openPasteMenu(e.clientX, e.clientY, clip=>{
+        if(typeof beSaveState === 'function') beSaveState();
+        pasteClipIntoCanvases(clip, penCv, highCv, cx, cy, ()=>{
+          if(typeof beSavePageLayers === 'function') beSavePageLayers(pageEl, idx);
+          if(typeof persistClassroom === 'function') persistClassroom();
+          if(typeof toast === 'function') toast('تم اللصق في السبورة ✅');
+        });
+      });
+    });
+  }
+
+  // ---- Editor Corner Polish & Bug Guard ----
+  function polishEditorCorner(){
+    ['editorCornerModal','imgShelfModal','vidShelfModal','audShelfModal','imageStudio','videoStudio','audioStudio'].forEach(id=>{
+      const node = document.getElementById(id);
+      if(node && node.parentElement !== document.body) document.body.appendChild(node);
+    });
+    // Ensure Escape closes top-most open shelf/editor modal cleanly
+    document.addEventListener('keydown', e=>{
+      if(e.key !== 'Escape') return;
+      const ac = document.getElementById('artistCornerModal');
+      if(ac?.classList.contains('open')){ ac.classList.remove('open'); e.stopPropagation(); }
+    }, true);
+  }
+
+  function bootV49(){
+    wireArtistCorner();
+    wireNoteBoardLasso();
+    enhanceClassroomBoardLasso();
+    polishEditorCorner();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootV49);
+  else bootV49();
+})();
+
+
+
+/* ===== v50 Pro PowerPoint-Grade Slides Studio Engine ===== */
+(function(){
+  const W = 960, H = 540;
+  const SLIDES_STORE_KEY = 'miqat_slides_pro_v1';
+
+  const THEMES = {
+    midnight: { bg:'linear-gradient(135deg,#0F172A 0%,#1E293B 100%)', bgSolid:'#0F172A', text:'#F8FAFC', muted:'#94A3B8', accent:'#38BDF8', card:'rgba(255,255,255,.07)' },
+    daylight: { bg:'linear-gradient(135deg,#F8FAFC 0%,#E2E8F0 100%)', bgSolid:'#F8FAFC', text:'#0F172A', muted:'#475569', accent:'#2563EB', card:'rgba(15,23,42,.06)' },
+    emerald:  { bg:'linear-gradient(135deg,#064E3B 0%,#0F172A 100%)', bgSolid:'#064E3B', text:'#ECFDF5', muted:'#A7F3D0', accent:'#34D399', card:'rgba(255,255,255,.08)' },
+    royal:    { bg:'linear-gradient(135deg,#2E1065 0%,#0F172A 100%)', bgSolid:'#2E1065', text:'#F5F3FF', muted:'#C4B5FD', accent:'#A78BFA', card:'rgba(255,255,255,.08)' },
+    sunset:   { bg:'linear-gradient(135deg,#7C2D12 0%,#1E1B4B 100%)', bgSolid:'#7C2D12', text:'#FFF7ED', muted:'#FED7AA', accent:'#FB923C', card:'rgba(255,255,255,.09)' },
+    paper:    { bg:'linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%)', bgSolid:'#FFFBEB', text:'#1C1917', muted:'#57534E', accent:'#D97706', card:'rgba(28,25,23,.06)' }
+  };
+
+  let deckId = null;
+  let deck = null; // { id, title, theme, slides: [ { id, bg, transition, notes, elements: [] } ] }
+  let activeSlideIdx = 0;
+  let selectedElId = null;
+  let undoStack = [], redoStack = [];
+  let stageScale = 1;
+  let presIdx = 0;
+
+  const uid = () => 'sl_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+  const el = id => document.getElementById(id);
+  const clone = o => JSON.parse(JSON.stringify(o));
+
+  function makeLayoutSlide(layout, themeKey){
+    const th = THEMES[themeKey] || THEMES.midnight;
+    const base = { id:uid(), bg:th.bg, transition:'fade', notes:'', elements:[] };
+    const mkText = (text, x, y, w, h, size, bold, color, align, fill, radius) => ({
+      id:uid(), type:'text', x, y, w, h, text,
+      font:"'Cairo',sans-serif", size, bold:!!bold, italic:false, underline:false,
+      align:align||'right', color:color||th.text, fill:fill||'transparent',
+      borderCol:'#38BDF8', borderW:0, radius:radius||0, opacity:100
+    });
+    if(layout === 'title'){
+      base.elements = [
+        mkText('عنوان العرض الرئيسي', 100, 155, 760, 120, 56, true, th.text, 'center'),
+        mkText('وصف مختصر أو اسم المتحدث والتاريخ', 160, 295, 640, 64, 24, false, th.muted, 'center'),
+        { id:uid(), type:'shape', shape:'rect', x:390, y:278, w:180, h:6, text:'', font:"'Cairo',sans-serif", size:18, bold:false, italic:false, underline:false, align:'center', color:'#fff', fill:th.accent, borderCol:th.accent, borderW:0, radius:99, opacity:100 }
+      ];
+    }else if(layout === 'body'){
+      base.elements = [
+        mkText('عنوان الشريحة', 64, 42, 832, 68, 36, true, th.text, 'right'),
+        { id:uid(), type:'shape', shape:'rect', x:756, y:112, w:140, h:4, text:'', font:"'Cairo',sans-serif", size:16, bold:false, italic:false, underline:false, align:'center', color:'#fff', fill:th.accent, borderCol:th.accent, borderW:0, radius:99, opacity:100 },
+        mkText('• النقطة الرئيسية الأولى\n• النقطة الرئيسية الثانية\n• النقطة الرئيسية الثالثة', 64, 140, 832, 320, 26, false, th.text, 'right', th.card, 16)
+      ];
+    }else if(layout === 'cols'){
+      base.elements = [
+        mkText('مقارنة بين عنصرين', 64, 40, 832, 64, 34, true, th.text, 'center'),
+        mkText('العنوان الأول\n\n• فكرة رئيسية\n• تفصيلة داعمة\n• نتيجة متوقعة', 494, 130, 402, 340, 22, false, th.text, 'right', th.card, 16),
+        mkText('العنوان الثاني\n\n• فكرة رئيسية\n• تفصيلة داعمة\n• نتيجة متوقعة', 64, 130, 402, 340, 22, false, th.text, 'right', th.card, 16)
+      ];
+    }else if(layout === 'quote'){
+      base.elements = [
+        mkText('“', 430, 65, 100, 80, 96, true, th.accent, 'center'),
+        mkText('اكتب هنا الاقتباس الملهم أو الفكرة المحورية التي تريد ترسيخها في ذهن الجمهور', 110, 175, 740, 190, 32, true, th.text, 'center'),
+        mkText('— اسم القائل أو المصدر', 200, 385, 560, 48, 20, false, th.muted, 'center')
+      ];
+    }else if(layout === 'kpi'){
+      base.elements = [
+        mkText('النتيجة الرئيسية', 120, 70, 720, 56, 30, true, th.muted, 'center'),
+        mkText('98%', 180, 155, 600, 180, 128, true, th.accent, 'center'),
+        mkText('شرح مختصر لما يعنيه هذا الرقم وتأثيره المباشر على المشروع', 160, 355, 640, 84, 22, false, th.text, 'center')
+      ];
+    }
+    return base;
+  }
+
+  function loadAllDecks(){
+    try{ return JSON.parse(localStorage.getItem(SLIDES_STORE_KEY) || '{}') || {}; }
+    catch{ return {}; }
+  }
+  function saveDeckToStorage(){
+    if(!deck) return;
+    const all = loadAllDecks();
+    all[deck.id] = deck;
+    try{ localStorage.setItem(SLIDES_STORE_KEY, JSON.stringify(all)); }catch{}
+    // Mirror title & slides onto boards array if matching board exists
+    if(typeof boards !== 'undefined' && Array.isArray(boards)){
+      const b = boards.find(x => sameId(x.id, deck.id));
+      if(b){
+        b.name = deck.title || b.name;
+        b.proDeck = clone(deck);
+        if(typeof persistClassroom === 'function') persistClassroom();
+      }
+    }
+  }
+
+  function pushUndo(){
+    if(!deck) return;
+    undoStack.push(clone(deck));
+    if(undoStack.length > 30) undoStack.shift();
+    redoStack = [];
+  }
+
+  function curSlide(){ return deck?.slides?.[activeSlideIdx] || null; }
+  function curEl(){ const s = curSlide(); return s ? s.elements.find(x => x.id === selectedElId) || null : null; }
+
+  function renderElStyle(node, item){
+    node.style.left = item.x + 'px';
+    node.style.top = item.y + 'px';
+    node.style.width = item.w + 'px';
+    node.style.height = item.h + 'px';
+    node.style.opacity = (item.opacity ?? 100) / 100;
+    node.style.borderRadius = (item.type === 'shape' && item.shape === 'circle') ? '50%' : (item.radius || 0) + 'px';
+    node.style.background = item.fill || 'transparent';
+    node.style.border = (item.borderW > 0) ? `${item.borderW}px solid ${item.borderCol || '#38BDF8'}` : 'none';
+  }
+
+  function buildElInner(item){
+    if(item.type === 'image'){
+      const img = document.createElement('img');
+      img.src = item.src || '';
+      img.alt = '';
+      return img;
+    }
+    const c = document.createElement('div');
+    c.className = 'slsElContent';
+    c.style.fontFamily = item.font || "'Cairo',sans-serif";
+    c.style.fontSize = (item.size || 24) + 'px';
+    c.style.fontWeight = item.bold ? '900' : '600';
+    c.style.fontStyle = item.italic ? 'italic' : 'normal';
+    c.style.textDecoration = item.underline ? 'underline' : 'none';
+    c.style.color = item.color || '#F8FAFC';
+    c.style.justifyContent = item.align === 'center' ? 'center' : (item.align === 'left' ? 'flex-end' : 'flex-start');
+    c.style.textAlign = item.align || 'right';
+    c.textContent = item.text || '';
+    return c;
+  }
+
+  function renderStage(){
+    const stage = el('slsStage');
+    if(!stage || !deck) return;
+    const s = curSlide(); if(!s) return;
+    stage.style.background = s.bg || '#0F172A';
+    stage.querySelectorAll('.slsEl').forEach(n => n.remove());
+
+    s.elements.forEach((item, idx)=>{
+      const node = document.createElement('div');
+      node.className = 'slsEl' + (item.id === selectedElId ? ' selected' : '');
+      node.dataset.elId = item.id;
+      node.style.zIndex = 10 + idx;
+      renderElStyle(node, item);
+      node.appendChild(buildElInner(item));
+      ['nw','n','ne','e','se','s','sw','w'].forEach(dir=>{
+        const h = document.createElement('div');
+        h.className = 'slsHandle ' + dir;
+        h.dataset.handle = dir;
+        node.appendChild(h);
+      });
+      stage.appendChild(node);
+    });
+
+    el('slsDeckTitle').value = deck.title || '';
+    el('slsNotesInput').value = s.notes || '';
+    el('slsStatusLeft').textContent = `الشريحة ${activeSlideIdx + 1} / ${deck.slides.length}`;
+    if(typeof window.miqatLoadSlideInk === 'function') window.miqatLoadSlideInk(s);
+    updateInspector();
+    renderThumbs();
+    fitStage();
+  }
+
+  function renderThumbs(){
+    const list = el('slsThumbsList');
+    if(!list || !deck) return;
+    list.innerHTML = '';
+    deck.slides.forEach((s, i)=>{
+      const card = document.createElement('div');
+      card.className = 'slsThumb' + (i === activeSlideIdx ? ' active' : '');
+      const cv = document.createElement('div');
+      cv.className = 'slsThumbCanvas';
+      const inner = document.createElement('div');
+      inner.className = 'slsThumbInner';
+      inner.style.background = s.bg || '#0F172A';
+      s.elements.forEach(item=>{
+        const d = document.createElement('div');
+        d.style.position = 'absolute';
+        renderElStyle(d, item);
+        d.appendChild(buildElInner(item));
+        inner.appendChild(d);
+      });
+      cv.appendChild(inner);
+      const meta = document.createElement('div');
+      meta.className = 'slsThumbMeta';
+      meta.innerHTML = `<span>${i + 1}</span><div class="slsThumbActs"><button type="button" data-up="${i}" title="لأعلى">▲</button><button type="button" data-dn="${i}" title="لأسفل">▼</button></div>`;
+      card.appendChild(cv);
+      card.appendChild(meta);
+      card.addEventListener('click', e=>{
+        const up = e.target.closest('[data-up]');
+        const dn = e.target.closest('[data-dn]');
+        if(up){
+          e.stopPropagation();
+          if(i > 0){ pushUndo(); [deck.slides[i-1], deck.slides[i]] = [deck.slides[i], deck.slides[i-1]]; activeSlideIdx = i-1; saveDeckToStorage(); renderStage(); }
+          return;
+        }
+        if(dn){
+          e.stopPropagation();
+          if(i < deck.slides.length - 1){ pushUndo(); [deck.slides[i+1], deck.slides[i]] = [deck.slides[i], deck.slides[i+1]]; activeSlideIdx = i+1; saveDeckToStorage(); renderStage(); }
+          return;
+        }
+        activeSlideIdx = i;
+        selectedElId = null;
+        renderStage();
+      });
+      list.appendChild(card);
+    });
+  }
+
+  function updateInspector(){
+    const s = curSlide(), it = curEl();
+    if(s){
+      el('slsTransitionSel').value = s.transition || 'fade';
+      const bgm = (s.bg || '').match(/#[0-9a-f]{6}/i);
+      if(bgm) el('slsBgColor').value = bgm[0];
+    }
+    const ep = el('slsElProps');
+    if(!it){ ep.style.display = 'none'; return; }
+    ep.style.display = 'flex';
+    el('slsElX').value = Math.round(it.x);
+    el('slsElY').value = Math.round(it.y);
+    el('slsElW').value = Math.round(it.w);
+    el('slsElH').value = Math.round(it.h);
+    const tp = el('slsTextPropsGroup');
+    if(it.type === 'image'){
+      tp.style.display = 'none';
+    }else{
+      tp.style.display = 'flex';
+      el('slsElFont').value = it.font || "'Cairo',sans-serif";
+      el('slsElSize').value = Math.round(it.size || 24);
+      el('slsElBold').classList.toggle('active', !!it.bold);
+      el('slsElItalic').classList.toggle('active', !!it.italic);
+      el('slsElUnderline').classList.toggle('active', !!it.underline);
+      document.querySelectorAll('#slidesStudio [data-align]').forEach(b=> b.classList.toggle('active', b.dataset.align === (it.align||'right')));
+      if(/^#[0-9a-f]{6}$/i.test(it.color||'')) el('slsElColor').value = it.color;
+    }
+    if(/^#[0-9a-f]{6}$/i.test(it.fill||'')) el('slsElFill').value = it.fill;
+    if(/^#[0-9a-f]{6}$/i.test(it.borderCol||'')) el('slsElBorderCol').value = it.borderCol;
+    el('slsElBorderW').value = it.borderW || 0;
+    el('slsElRadius').value = it.radius || 0;
+    el('slsElOpacity').value = it.opacity ?? 100;
+  }
+
+  function fitStage(){
+    const wrap = el('slsStageWrap'), box = el('slsStageBox'), stage = el('slsStage');
+    if(!wrap || !box || !stage) return;
+    const aw = Math.max(280, wrap.clientWidth - 48);
+    const ah = Math.max(180, wrap.clientHeight - 44);
+    stageScale = Math.min(1.18, Math.min(aw / W, ah / H));
+    box.style.width = Math.round(W * stageScale) + 'px';
+    box.style.height = Math.round(H * stageScale) + 'px';
+    stage.style.transform = `scale(${stageScale})`;
+  }
+
+  function ensureShell(){
+    const st = el('slidesStudio');
+    if(st && !st.classList.contains('is-embedded') && st.parentElement !== document.body) document.body.appendChild(st);
+    const pr = el('slsPresenter');
+    if(pr && pr.parentElement !== document.body) document.body.appendChild(pr);
+  }
+
+  window.miqatOpenSlidesStudio = function(id){
+    ensureShell();
+    deckId = id || 'default_slides_deck';
+    const all = loadAllDecks();
+    let existing = all[deckId];
+    let boardTitle = 'عرض تقديمي جديد';
+    if(typeof boards !== 'undefined' && Array.isArray(boards)){
+      const b = boards.find(x => sameId(x.id, deckId));
+      if(b){
+        boardTitle = b.name || boardTitle;
+        if(!existing && b.proDeck) existing = b.proDeck;
+      }
+    }
+    if(existing && existing.slides && existing.slides.length){
+      deck = clone(existing);
+    }else{
+      deck = {
+        id: deckId, title: boardTitle, theme: 'midnight',
+        slides: [
+          makeLayoutSlide('title', 'midnight'),
+          makeLayoutSlide('body', 'midnight')
+        ]
+      };
+    }
+    activeSlideIdx = 0; selectedElId = null;
+    undoStack = []; redoStack = [];
+    el('slidesStudio').classList.add('open');
+    el('slidesStudio').setAttribute('aria-hidden','false');
+    renderStage();
+  };
+
+  // Slides Studio is now launched explicitly (never hijacks openStudioForBoard — switch board types freely!)
+  document.getElementById('recOpenProSlidesBtn')?.addEventListener('click', ()=>{
+    const id = (typeof currentBoardId !== 'undefined' && currentBoardId) || (typeof activeBoardId !== 'undefined' && activeBoardId) || 'default_slides_deck';
+    window.miqatOpenSlidesStudio(id);
+  });
+
+  // Presenter mode
+  function renderPresSlide(){
+    const st = el('slsPresStage'), cnt = el('slsPresCounter'), prog = el('slsPresProg'), nt = el('slsPresNotes');
+    if(!st || !deck) return;
+    const s = deck.slides[presIdx]; if(!s) return;
+    const sc = Math.min((window.innerWidth - 20) / W, (window.innerHeight - 20) / H);
+    st.style.setProperty('--ps', String(sc));
+    st.style.transform = `scale(${sc})`;
+    st.style.background = s.bg || '#0F172A';
+    st.innerHTML = '';
+    s.elements.forEach((item, idx)=>{
+      const d = document.createElement('div');
+      d.style.position = 'absolute';
+      d.style.zIndex = 10 + idx;
+      renderElStyle(d, item);
+      d.appendChild(buildElInner(item));
+      st.appendChild(d);
+    });
+    st.className = 'slsPresStage';
+    void st.offsetWidth;
+    if(s.transition && s.transition !== 'none') st.classList.add('tr-' + s.transition);
+    if(s.inkHigh){ const im=document.createElement('img'); im.src=s.inkHigh; im.className='slsPresInk'; im.style.zIndex=60; st.appendChild(im); }
+    if(s.inkPen){ const im=document.createElement('img'); im.src=s.inkPen; im.className='slsPresInk'; im.style.zIndex=61; st.appendChild(im); }
+    if(cnt) cnt.textContent = `${presIdx + 1} / ${deck.slides.length}`;
+    if(prog) prog.style.width = (((presIdx + 1) / deck.slides.length) * 100) + '%';
+    if(nt) nt.textContent = s.notes || 'لا توجد ملاحظات لهذه الشريحة';
+  }
+  function openPresenter(){
+    if(!deck || !deck.slides.length) return;
+    presIdx = activeSlideIdx;
+    el('slsPresenter').classList.add('open');
+    el('slsPresenter').setAttribute('aria-hidden','false');
+    el('slsPresenter').requestFullscreen?.().catch(()=>{});
+    renderPresSlide();
+  }
+  function closePresenter(){
+    el('slsPresenter').classList.remove('open');
+    el('slsPresenter').setAttribute('aria-hidden','true');
+    if(document.fullscreenElement) document.exitFullscreen?.().catch(()=>{});
+  }
+
+  function exportHtmlDeck(){
+    if(!deck) return;
+    const json = JSON.stringify(deck).replace(/</g,'\\u003c');
+    const doc = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${(deck.title||'Presentation').replace(/</g,'')}</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#000;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden;font-family:'Cairo',sans-serif}#st{position:relative;width:960px;height:540px;transform-origin:center center;overflow:hidden}.bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;background:rgba(15,23,42,.85);padding:6px 14px;border-radius:999px;color:#fff;font-size:13px;font-weight:800}.bar button{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;font-family:inherit}</style></head><body><div id="st"></div><div class="bar"><button onclick="go(-1)">→ السابق</button><span id="ct">1/1</span><button onclick="go(1)">التالي ←</button></div><script>const D=${json};let i=0;function r(){const s=D.slides[i],st=document.getElementById('st');const sc=Math.min((innerWidth-16)/960,(innerHeight-16)/540);st.style.transform='scale('+sc+')';st.style.background=s.bg||'#0F172A';st.innerHTML='';s.elements.forEach(it=>{const d=document.createElement('div');d.style.cssText='position:absolute;left:'+it.x+'px;top:'+it.y+'px;width:'+it.w+'px;height:'+it.h+'px;opacity:'+((it.opacity??100)/100)+';background:'+(it.fill||'transparent')+';border-radius:'+((it.type==='shape'&&it.shape==='circle')?'50%':(it.radius||0)+'px')+';border:'+(it.borderW>0?it.borderW+'px solid '+(it.borderCol||'#38BDF8'):'none')+';box-sizing:border-box;overflow:hidden';if(it.type==='image'){const im=document.createElement('img');im.src=it.src;im.style.cssText='width:100%;height:100%;object-fit:contain';d.appendChild(im)}else{const c=document.createElement('div');c.style.cssText='width:100%;height:100%;display:flex;align-items:center;padding:6px 10px;box-sizing:border-box;white-space:pre-wrap;font-size:'+(it.size||24)+'px;font-weight:'+(it.bold?900:600)+';color:'+(it.color||'#fff')+';justify-content:'+(it.align==='center'?'center':it.align==='left'?'flex-end':'flex-start')+';text-align:'+(it.align||'right');c.textContent=it.text||'';d.appendChild(c)}st.appendChild(d)});document.getElementById('ct').textContent=(i+1)+' / '+D.slides.length}function go(d){i=Math.max(0,Math.min(D.slides.length-1,i+d));r()}addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' ')go(1);if(e.key==='ArrowRight')go(-1)});addEventListener('resize',r);r();<\/script></body></html>`;
+    const blob = new Blob([doc], { type:'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = ((deck.title || 'miqat-slides').replace(/[^\w\u0600-\u06FF-]+/g,'_')) + '.html';
+    a.click();
+    setTimeout(()=> URL.revokeObjectURL(a.href), 1500);
+    if(typeof toast === 'function') toast('تم تصدير العرض التقديمي كملف HTML 📤');
+  }
+
+  function wireSlides(){
+    ensureShell();
+    el('slsCloseBtn')?.addEventListener('click', ()=>{
+      saveDeckToStorage();
+      el('slidesStudio').classList.remove('open');
+      el('slidesStudio').setAttribute('aria-hidden','true');
+    });
+    el('slsSaveBtn')?.addEventListener('click', ()=>{ saveDeckToStorage(); if(typeof toast==='function') toast('تم حفظ العرض ✅'); });
+    el('slsUndoBtn')?.addEventListener('click', ()=>{
+      if(!undoStack.length) return;
+      redoStack.push(clone(deck)); deck = undoStack.pop();
+      activeSlideIdx = Math.min(activeSlideIdx, deck.slides.length - 1);
+      selectedElId = null; saveDeckToStorage(); renderStage();
+    });
+    el('slsRedoBtn')?.addEventListener('click', ()=>{
+      if(!redoStack.length) return;
+      undoStack.push(clone(deck)); deck = redoStack.pop();
+      activeSlideIdx = Math.min(activeSlideIdx, deck.slides.length - 1);
+      selectedElId = null; saveDeckToStorage(); renderStage();
+    });
+    el('slsDeckTitle')?.addEventListener('input', e=>{ if(deck){ deck.title = e.target.value; saveDeckToStorage(); } });
+    el('slsNotesInput')?.addEventListener('input', e=>{ const s = curSlide(); if(s){ s.notes = e.target.value; saveDeckToStorage(); } });
+
+    const addSlide = ()=>{
+      if(!deck) return;
+      pushUndo();
+      deck.slides.splice(activeSlideIdx + 1, 0, makeLayoutSlide('body', deck.theme || 'midnight'));
+      activeSlideIdx++; selectedElId = null; saveDeckToStorage(); renderStage();
+    };
+    el('slsAddSlideBtn')?.addEventListener('click', addSlide);
+    el('slsAddSlideSideBtn')?.addEventListener('click', addSlide);
+    el('slsDupSlideBtn')?.addEventListener('click', ()=>{
+      const s = curSlide(); if(!s) return;
+      pushUndo();
+      const copy = clone(s); copy.id = uid(); copy.elements.forEach(x=> x.id = uid());
+      deck.slides.splice(activeSlideIdx + 1, 0, copy);
+      activeSlideIdx++; selectedElId = null; saveDeckToStorage(); renderStage();
+    });
+    el('slsDelSlideBtn')?.addEventListener('click', ()=>{
+      if(!deck || deck.slides.length <= 1){ if(typeof toast==='function') toast('يجب بقاء شريحة واحدة على الأقل'); return; }
+      pushUndo();
+      deck.slides.splice(activeSlideIdx, 1);
+      activeSlideIdx = Math.max(0, activeSlideIdx - 1);
+      selectedElId = null; saveDeckToStorage(); renderStage();
+    });
+
+    // Add elements
+    const addEl = (obj)=>{
+      const s = curSlide(); if(!s) return;
+      pushUndo();
+      const it = Object.assign({ id:uid(), font:"'Cairo',sans-serif", size:26, bold:false, italic:false, underline:false, align:'center', color:'#F8FAFC', fill:'transparent', borderCol:'#38BDF8', borderW:0, radius:0, opacity:100 }, obj);
+      s.elements.push(it);
+      selectedElId = it.id;
+      saveDeckToStorage(); renderStage();
+    };
+    el('slsAddTextBtn')?.addEventListener('click', ()=>{
+      const th = THEMES[deck?.theme||'midnight'] || THEMES.midnight;
+      addEl({ type:'text', x:260, y:210, w:440, h:80, text:'اكتب النص هنا', size:30, bold:true, color:th.text });
+    });
+    el('slsAddRectBtn')?.addEventListener('click', ()=>{
+      const th = THEMES[deck?.theme||'midnight'] || THEMES.midnight;
+      addEl({ type:'shape', shape:'rect', x:360, y:190, w:240, h:150, text:'', fill:th.accent, radius:14 });
+    });
+    el('slsAddCircleBtn')?.addEventListener('click', ()=>{
+      const th = THEMES[deck?.theme||'midnight'] || THEMES.midnight;
+      addEl({ type:'shape', shape:'circle', x:400, y:190, w:160, h:160, text:'', fill:th.accent });
+    });
+    el('slsAddBadgeBtn')?.addEventListener('click', ()=>{
+      const th = THEMES[deck?.theme||'midnight'] || THEMES.midnight;
+      addEl({ type:'text', x:360, y:220, w:240, h:54, text:'جديد ✨', size:22, bold:true, color:'#fff', fill:th.accent, radius:99 });
+    });
+    el('slsAddImgBtn')?.addEventListener('click', ()=> el('slsImgInput')?.click());
+    el('slsImgInput')?.addEventListener('change', e=>{
+      const f = e.target.files?.[0]; if(!f) return;
+      const fr = new FileReader();
+      fr.onload = ()=>{
+        addEl({ type:'image', x:280, y:140, w:400, h:260, src:fr.result, text:'' });
+      };
+      fr.readAsDataURL(f);
+      e.target.value = '';
+    });
+
+    // Layouts & Themes
+    document.querySelectorAll('#slsLayoutGrid [data-layout]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const s = curSlide(); if(!s) return;
+        pushUndo();
+        const fresh = makeLayoutSlide(b.dataset.layout, deck.theme || 'midnight');
+        fresh.id = s.id; fresh.notes = s.notes || ''; fresh.transition = s.transition || 'fade';
+        deck.slides[activeSlideIdx] = fresh;
+        selectedElId = null; saveDeckToStorage(); renderStage();
+      });
+    });
+    document.querySelectorAll('#slsThemeGrid [data-theme]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const tk = b.dataset.theme, th = THEMES[tk]; if(!th || !deck) return;
+        pushUndo();
+        deck.theme = tk;
+        const s = curSlide();
+        if(s){
+          s.bg = th.bg;
+          s.elements.forEach(it=>{
+            if(it.type === 'text') it.color = th.text;
+          });
+        }
+        saveDeckToStorage(); renderStage();
+      });
+    });
+    el('slsBgColor')?.addEventListener('input', e=>{ const s = curSlide(); if(s){ s.bg = e.target.value; el('slsStage').style.background = s.bg; saveDeckToStorage(); renderThumbs(); } });
+    el('slsTransitionSel')?.addEventListener('change', e=>{ const s = curSlide(); if(s){ s.transition = e.target.value; saveDeckToStorage(); } });
+
+    // Element Inspector bindings
+    const updEl = (patch, fullRender)=>{
+      const it = curEl(); if(!it) return;
+      Object.assign(it, patch);
+      saveDeckToStorage();
+      if(fullRender) renderStage();
+      else {
+        const node = el('slsStage')?.querySelector(`[data-el-id="${it.id}"]`);
+        if(node){
+          renderElStyle(node, it);
+          const oldC = node.querySelector('.slsElContent');
+          if(oldC && it.type !== 'image') oldC.replaceWith(buildElInner(it));
+        }
+        renderThumbs();
+      }
+    };
+    ['X','Y','W','H'].forEach(k=>{
+      el('slsEl'+k)?.addEventListener('input', e=>{
+        const map = { X:'x', Y:'y', W:'w', H:'h' };
+        const v = Number(e.target.value);
+        if(Number.isFinite(v)) updEl({ [map[k]]: k==='W'||k==='H' ? Math.max(20, v) : v });
+      });
+    });
+    el('slsElFont')?.addEventListener('change', e=> updEl({ font: e.target.value }));
+    el('slsElSize')?.addEventListener('input', e=> updEl({ size: Math.max(8, Number(e.target.value)||24) }));
+    el('slsElBold')?.addEventListener('click', ()=>{ const it=curEl(); if(it){ updEl({ bold:!it.bold }); updateInspector(); } });
+    el('slsElItalic')?.addEventListener('click', ()=>{ const it=curEl(); if(it){ updEl({ italic:!it.italic }); updateInspector(); } });
+    el('slsElUnderline')?.addEventListener('click', ()=>{ const it=curEl(); if(it){ updEl({ underline:!it.underline }); updateInspector(); } });
+    document.querySelectorAll('#slidesStudio [data-align]').forEach(b=>{
+      b.addEventListener('click', ()=>{ updEl({ align:b.dataset.align }); updateInspector(); });
+    });
+    el('slsElColor')?.addEventListener('input', e=> updEl({ color:e.target.value }));
+    el('slsElFill')?.addEventListener('input', e=> updEl({ fill:e.target.value }));
+    el('slsElFillClear')?.addEventListener('click', ()=> updEl({ fill:'transparent' }));
+    el('slsElBorderCol')?.addEventListener('input', e=> updEl({ borderCol:e.target.value }));
+    el('slsElBorderW')?.addEventListener('input', e=> updEl({ borderW:Math.max(0, Number(e.target.value)||0) }));
+    el('slsElRadius')?.addEventListener('input', e=> updEl({ radius:Math.max(0, Number(e.target.value)||0) }));
+    el('slsElOpacity')?.addEventListener('input', e=> updEl({ opacity:Number(e.target.value)||100 }));
+    el('slsDelElBtn')?.addEventListener('click', ()=>{
+      const s = curSlide(); if(!s || !selectedElId) return;
+      pushUndo();
+      s.elements = s.elements.filter(x => x.id !== selectedElId);
+      selectedElId = null; saveDeckToStorage(); renderStage();
+    });
+    el('slsElFront')?.addEventListener('click', ()=>{
+      const s = curSlide(); if(!s || !selectedElId) return;
+      const i = s.elements.findIndex(x=>x.id===selectedElId);
+      if(i >= 0 && i < s.elements.length - 1){ pushUndo(); const [m] = s.elements.splice(i,1); s.elements.push(m); saveDeckToStorage(); renderStage(); }
+    });
+    el('slsElBack')?.addEventListener('click', ()=>{
+      const s = curSlide(); if(!s || !selectedElId) return;
+      const i = s.elements.findIndex(x=>x.id===selectedElId);
+      if(i > 0){ pushUndo(); const [m] = s.elements.splice(i,1); s.elements.unshift(m); saveDeckToStorage(); renderStage(); }
+    });
+    el('slsElDup')?.addEventListener('click', ()=>{
+      const s = curSlide(), it = curEl(); if(!s || !it) return;
+      pushUndo();
+      const c = clone(it); c.id = uid(); c.x += 24; c.y += 24;
+      s.elements.push(c); selectedElId = c.id; saveDeckToStorage(); renderStage();
+    });
+
+    // Stage direct interaction: select, drag, snap, resize, double-click inline text edit
+    const stage = el('slsStage');
+    let dragMode = null, dragStart = null, origRect = null, activeNode = null;
+    stage?.addEventListener('pointerdown', e=>{
+      const elNode = e.target.closest('.slsEl');
+      if(!elNode){
+        selectedElId = null;
+        renderStage();
+        return;
+      }
+      if(elNode.classList.contains('editing')) return;
+      const id = elNode.dataset.elId;
+      selectedElId = id;
+      const it = curEl(); if(!it) return;
+      const hNode = e.target.closest('.slsHandle');
+      dragMode = hNode ? ('resize-' + hNode.dataset.handle) : 'move';
+      activeNode = elNode;
+      dragStart = { x:e.clientX, y:e.clientY };
+      origRect = { x:it.x, y:it.y, w:it.w, h:it.h };
+      stage.querySelectorAll('.slsEl').forEach(n=> n.classList.toggle('selected', n.dataset.elId === id));
+      updateInspector();
+      e.preventDefault();
+      elNode.setPointerCapture?.(e.pointerId);
+    });
+    window.addEventListener('pointermove', e=>{
+      if(!dragMode || !origRect) return;
+      const it = curEl(); if(!it) return;
+      const dx = (e.clientX - dragStart.x) / stageScale;
+      const dy = (e.clientY - dragStart.y) / stageScale;
+      const snapX = el('slsSnapX'), snapY = el('slsSnapY');
+      if(dragMode === 'move'){
+        let nx = origRect.x + dx, ny = origRect.y + dy;
+        const cx = nx + it.w / 2, cy = ny + it.h / 2;
+        if(Math.abs(cx - W/2) < 8){ nx = W/2 - it.w/2; if(snapX) snapX.style.display='block'; }
+        else if(snapX) snapX.style.display='none';
+        if(Math.abs(cy - H/2) < 8){ ny = H/2 - it.h/2; if(snapY) snapY.style.display='block'; }
+        else if(snapY) snapY.style.display='none';
+        it.x = nx; it.y = ny;
+      }else{
+        const dir = dragMode.replace('resize-','');
+        let { x, y, w, h } = origRect;
+        if(dir.includes('e')) w = Math.max(24, origRect.w + dx);
+        if(dir.includes('s')) h = Math.max(24, origRect.h + dy);
+        if(dir.includes('w')){ const nw = Math.max(24, origRect.w - dx); x = origRect.x + (origRect.w - nw); w = nw; }
+        if(dir.includes('n')){ const nh = Math.max(24, origRect.h - dy); y = origRect.y + (origRect.h - nh); h = nh; }
+        it.x = x; it.y = y; it.w = w; it.h = h;
+      }
+      if(activeNode) renderElStyle(activeNode, it);
+      updateInspector();
+    });
+    window.addEventListener('pointerup', ()=>{
+      if(!dragMode) return;
+      dragMode = null; activeNode = null;
+      if(el('slsSnapX')) el('slsSnapX').style.display='none';
+      if(el('slsSnapY')) el('slsSnapY').style.display='none';
+      saveDeckToStorage(); renderThumbs();
+    });
+    stage?.addEventListener('dblclick', e=>{
+      const elNode = e.target.closest('.slsEl'); if(!elNode) return;
+      const it = curEl(); if(!it || it.type === 'image') return;
+      const c = elNode.querySelector('.slsElContent'); if(!c) return;
+      elNode.classList.add('editing');
+      c.contentEditable = 'true';
+      c.focus();
+      const onBlur = ()=>{
+        elNode.classList.remove('editing');
+        c.contentEditable = 'false';
+        it.text = c.innerText;
+        c.removeEventListener('blur', onBlur);
+        saveDeckToStorage(); renderThumbs();
+      };
+      c.addEventListener('blur', onBlur);
+    });
+
+    // Presenter & Export
+    el('slsPresentBtn')?.addEventListener('click', openPresenter);
+    el('slsExportBtn')?.addEventListener('click', exportHtmlDeck);
+    el('slsPresPrev')?.addEventListener('click', ()=>{ if(presIdx>0){ presIdx--; renderPresSlide(); } });
+    el('slsPresNext')?.addEventListener('click', ()=>{ if(deck && presIdx<deck.slides.length-1){ presIdx++; renderPresSlide(); } });
+    el('slsPresNotesToggle')?.addEventListener('click', ()=> el('slsPresNotes')?.classList.toggle('show'));
+    el('slsPresExit')?.addEventListener('click', closePresenter);
+
+    window.addEventListener('resize', ()=>{
+      if(el('slidesStudio')?.classList.contains('open')) fitStage();
+      if(el('slsPresenter')?.classList.contains('open')) renderPresSlide();
+    });
+
+    document.addEventListener('keydown', e=>{
+      if(el('slsPresenter')?.classList.contains('open')){
+        if(e.key === 'Escape') closePresenter();
+        else if(e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'Enter'){ if(presIdx < deck.slides.length - 1){ presIdx++; renderPresSlide(); } }
+        else if(e.key === 'ArrowRight'){ if(presIdx > 0){ presIdx--; renderPresSlide(); } }
+        return;
+      }
+      if(!el('slidesStudio')?.classList.contains('open')) return;
+      const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
+      if(e.key === 'Escape'){
+        if(!typing){ saveDeckToStorage(); el('slidesStudio').classList.remove('open'); }
+      }else if(e.key === 'F5'){
+        e.preventDefault(); openPresenter();
+      }else if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){
+        e.preventDefault(); el('slsSaveBtn')?.click();
+      }else if(!typing && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){
+        e.preventDefault(); if(e.shiftKey) el('slsRedoBtn')?.click(); else el('slsUndoBtn')?.click();
+      }else if(!typing && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd'){
+        e.preventDefault(); el('slsElDup')?.click();
+      }else if(!typing && (e.key === 'Delete' || e.key === 'Backspace') && selectedElId){
+        e.preventDefault(); el('slsDelElBtn')?.click();
+      }else if(!typing && selectedElId && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+        e.preventDefault();
+        const step = e.shiftKey ? 10 : 2;
+        const it = curEl(); if(!it) return;
+        if(e.key === 'ArrowLeft') it.x -= step;
+        if(e.key === 'ArrowRight') it.x += step;
+        if(e.key === 'ArrowUp') it.y -= step;
+        if(e.key === 'ArrowDown') it.y += step;
+        renderStage(); saveDeckToStorage();
+      }
+    });
+  }
+
+  window.miqatSlidesInkApi = {
+    getCurrentSlide: ()=> curSlide(),
+    saveInk: (hiUrl, pnUrl)=>{
+      const s = curSlide(); if(!s) return;
+      s.inkHigh = hiUrl || '';
+      s.inkPen = pnUrl || '';
+      saveDeckToStorage();
+    }
+  };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireSlides);
+  else wireSlides();
+})();
+
+
+
+/* ===== v51: Classroom Board Native Lasso + In-Bar Additive Paste + Decluttered Slides ===== */
+(function(){
+  // ---- Shared safe helpers ----
+  function cropRect(offCanvas, bbox){
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(bbox.w));
+    c.height = Math.max(1, Math.round(bbox.h));
+    c.getContext('2d').drawImage(offCanvas, bbox.x, bbox.y, bbox.w, bbox.h, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  }
+  function tintCanvas(offCanvas, color){
+    if(!offCanvas) return;
+    const w = offCanvas.width, h = offCanvas.height;
+    const t = document.createElement('canvas'); t.width = w; t.height = h;
+    const tx = t.getContext('2d');
+    tx.drawImage(offCanvas, 0, 0);
+    tx.globalCompositeOperation = 'source-in';
+    tx.fillStyle = color;
+    tx.fillRect(0, 0, w, h);
+    const ox = offCanvas.getContext('2d');
+    ox.clearRect(0, 0, w, h);
+    ox.drawImage(t, 0, 0);
+  }
+  // Additive paste: strictly uses 'source-over' so existing ink/text underneath is NEVER erased!
+  function additivePaste(clip, penCv, highCv, cx, cy, onDone){
+    if(!clip || !penCv || !highCv) return;
+    const x = Math.round(cx - clip.w / 2);
+    const y = Math.round(cy - clip.h / 2);
+    let left = 2;
+    const done = ()=>{ if(--left <= 0 && onDone) onDone(); };
+    const stamp = (cv, url)=>{
+      if(!url){ done(); return; }
+      const img = new Image();
+      img.onload = ()=>{
+        const ctx = cv.getContext('2d');
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.drawImage(img, x, y);
+        ctx.restore();
+        done();
+      };
+      img.onerror = done;
+      img.src = url;
+    };
+    stamp(highCv, clip.highUrl);
+    stamp(penCv, clip.penUrl);
+  }
+
+  // ---- Decluttered Slides Studio UI toggles ----
+  function wireSlidesV51(){
+    const addBtn = document.getElementById('slsAddMenuBtn');
+    const addMenu = document.getElementById('slsAddMenu');
+    addBtn?.addEventListener('click', e=>{
+      e.stopPropagation();
+      if(!addMenu) return;
+      const r = addBtn.getBoundingClientRect();
+      addMenu.style.top = (r.bottom + 6) + 'px';
+      addMenu.style.left = Math.max(8, r.left) + 'px';
+      addMenu.classList.toggle('open');
+    });
+    addMenu?.querySelectorAll('button').forEach(b=> b.addEventListener('click', ()=> addMenu.classList.remove('open')));
+    document.addEventListener('click', e=>{
+      if(addMenu && addMenu.classList.contains('open') && !addMenu.contains(e.target) && e.target !== addBtn){
+        addMenu.classList.remove('open');
+      }
+    });
+    document.getElementById('slsToggleInspBtn')?.addEventListener('click', ()=>{
+      document.getElementById('slsInsp')?.classList.toggle('open');
+      setTimeout(()=> window.dispatchEvent(new Event('resize')), 40);
+    });
+    document.getElementById('slsToggleNotesBtn')?.addEventListener('click', ()=>{
+      document.getElementById('slsNotesDrawer')?.classList.toggle('open');
+      document.querySelector('#slidesStudio .slsNotesDrawer')?.classList.toggle('open');
+      setTimeout(()=> window.dispatchEvent(new Event('resize')), 40);
+    });
+  }
+
+  // ---- Native Lasso Selection inside #recordStudio (actual Classroom Board!) ----
+  function wireRecordStudioLasso(){
+    const vp = document.getElementById('recPagesViewport');
+    const svg = document.getElementById('recLassoSvg');
+    const poly = document.getElementById('recLassoPoly');
+    const ov = document.getElementById('recLassoOverlay');
+    const frame = document.getElementById('recLassoFrame');
+    const bar = document.getElementById('recLassoBar');
+    const pasteBtn = document.getElementById('rlPasteBtn');
+    if(!vp || !svg || !poly || !ov || !frame || !bar) return;
+
+    [svg, ov].forEach(n=>{ if(n.parentElement !== document.body) document.body.appendChild(n); });
+
+    let lassoOn = false;
+    let drawing = false;
+    let sel = null; // { penCv, highCv, pageHost, points, bbox, penOff, highOff, floatDiv, floatPen, floatHigh, dx, dy, extracted }
+    let draggingFrame = false, dragLast = null;
+
+    function syncLassoToolState(){
+      const activeBtn = document.querySelector('#recToolPill .rec-tool.active');
+      lassoOn = (activeBtn?.getAttribute('data-rtool') === 'select');
+      vp.classList.toggle('rec-lasso-active', lassoOn);
+      if(!lassoOn && sel) closeSel(true);
+    }
+
+    document.querySelectorAll('#recToolPill .rec-tool').forEach(btn=>{
+      btn.addEventListener('click', ()=> setTimeout(syncLassoToolState, 10));
+    });
+
+    function toCanvas(e, cv){
+      const r = cv.getBoundingClientRect();
+      return {
+        x: (e.clientX - r.left) * (cv.width / Math.max(1, r.width)),
+        y: (e.clientY - r.top) * (cv.height / Math.max(1, r.height))
+      };
+    }
+
+    function ensureExtracted(){
+      if(!sel || sel.extracted) return;
+      const { penCv, highCv, points, pageHost } = sel;
+      const w = penCv.width, h = penCv.height;
+      const mkOff = (src)=>{
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.save(); ctx.beginPath(); ctx.moveTo(points[0].x, points[0].y);
+        points.forEach(q=> ctx.lineTo(q.x, q.y)); ctx.closePath(); ctx.clip();
+        ctx.drawImage(src, 0, 0); ctx.restore();
+        return c;
+      };
+      sel.penOff = mkOff(penCv);
+      sel.highOff = mkOff(highCv);
+      // Erase from source only when actually moving/cutting/deleting/recoloring!
+      const eraseIn = (cv)=>{
+        const ctx = cv.getContext('2d');
+        ctx.save(); ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath(); ctx.moveTo(points[0].x, points[0].y);
+        points.forEach(q=> ctx.lineTo(q.x, q.y)); ctx.closePath(); ctx.fill(); ctx.restore();
+      };
+      eraseIn(penCv); eraseIn(highCv);
+      const fd = document.createElement('div');
+      fd.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:12';
+      pageHost.appendChild(fd);
+      const fh = document.createElement('canvas'); fh.width = w; fh.height = h; fh.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
+      const fp = document.createElement('canvas'); fp.width = w; fp.height = h; fp.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
+      fd.appendChild(fh); fd.appendChild(fp);
+      sel.floatDiv = fd; sel.floatHigh = fh; sel.floatPen = fp;
+      sel.extracted = true;
+    }
+
+    function drawFloat(){
+      if(!sel || !sel.extracted) return;
+      const w = sel.penCv.width, h = sel.penCv.height;
+      const hc = sel.floatHigh.getContext('2d'), pc = sel.floatPen.getContext('2d');
+      hc.clearRect(0,0,w,h); pc.clearRect(0,0,w,h);
+      hc.save(); hc.translate(sel.dx, sel.dy); hc.drawImage(sel.highOff, 0, 0); hc.restore();
+      pc.save(); pc.translate(sel.dx, sel.dy); pc.drawImage(sel.penOff, 0, 0); pc.restore();
+    }
+
+    function positionOverlay(){
+      if(!sel || !sel.bbox) return;
+      const r = sel.penCv.getBoundingClientRect();
+      const sx = r.width / sel.penCv.width, sy = r.height / sel.penCv.height;
+      const bx = r.left + (sel.bbox.x + sel.dx) * sx;
+      const by = r.top + (sel.bbox.y + sel.dy) * sy;
+      const bw = Math.max(24, sel.bbox.w * sx);
+      const bh = Math.max(24, sel.bbox.h * sy);
+      frame.style.left = bx + 'px'; frame.style.top = by + 'px';
+      frame.style.width = bw + 'px'; frame.style.height = bh + 'px';
+      if(pasteBtn) pasteBtn.style.display = window.miqatDrawClipboard ? 'inline-flex' : 'none';
+      const barW = bar.offsetWidth || 320, barH = bar.offsetHeight || 40;
+      let lx = bx + bw/2 - barW/2;
+      let ly = by - barH - 10;
+      if(ly < 10) ly = by + bh + 10;
+      lx = Math.max(8, Math.min(window.innerWidth - barW - 8, lx));
+      ly = Math.max(8, Math.min(window.innerHeight - barH - 8, ly));
+      bar.style.left = lx + 'px'; bar.style.top = ly + 'px';
+      ov.classList.add('show');
+    }
+
+    function closeSel(commit){
+      if(!sel) return;
+      const s = sel; sel = null;
+      if(s.extracted && commit){
+        const pctx = s.penCv.getContext('2d'), hctx = s.highCv.getContext('2d');
+        pctx.save(); pctx.globalCompositeOperation = 'source-over'; pctx.translate(s.dx, s.dy); pctx.drawImage(s.penOff, 0, 0); pctx.restore();
+        hctx.save(); hctx.globalCompositeOperation = 'source-over'; hctx.translate(s.dx, s.dy); hctx.drawImage(s.highOff, 0, 0); hctx.restore();
+      }
+      s.floatDiv?.remove();
+      ov.classList.remove('show');
+      poly.setAttribute('points', '');
+    }
+
+    function findPageFromEvent(e){
+      const els = document.elementsFromPoint(e.clientX, e.clientY);
+      for(const node of els){
+        if(node.classList?.contains('penLayer')){
+          const host = node.parentElement;
+          const highCv = host?.querySelector('.highLayer');
+          if(highCv) return { penCv: node, highCv, pageHost: host };
+        }
+        const p = node.querySelector?.('.penLayer');
+        const h = node.querySelector?.('.highLayer');
+        if(p && h && node.contains(vp.contains(node) ? node : null)) return { penCv: p, highCv: h, pageHost: p.parentElement };
+      }
+      return null;
+    }
+
+    vp.addEventListener('pointerdown', e=>{
+      if(!lassoOn || e.button !== 0) return;
+      const target = findPageFromEvent(e);
+      if(!target) return;
+      e.preventDefault(); e.stopPropagation();
+      if(sel) closeSel(true);
+      drawing = true;
+      const pt = toCanvas(e, target.penCv);
+      sel = {
+        penCv: target.penCv, highCv: target.highCv, pageHost: target.pageHost,
+        points: [pt], clientPts: [[e.clientX, e.clientY]],
+        bbox: null, penOff: null, highOff: null, floatDiv: null, floatPen: null, floatHigh: null,
+        dx: 0, dy: 0, extracted: false
+      };
+      poly.setAttribute('points', `${e.clientX},${e.clientY}`);
+    }, true);
+
+    window.addEventListener('pointermove', e=>{
+      if(draggingFrame && sel){
+        const np = toCanvas(e, sel.penCv);
+        sel.dx += np.x - dragLast.x;
+        sel.dy += np.y - dragLast.y;
+        dragLast = np;
+        drawFloat();
+        positionOverlay();
+        return;
+      }
+      if(!drawing || !sel) return;
+      const pt = toCanvas(e, sel.penCv);
+      const last = sel.points[sel.points.length - 1];
+      if(last && Math.hypot(last.x - pt.x, last.y - pt.y) < 3) return;
+      sel.points.push(pt);
+      sel.clientPts.push([e.clientX, e.clientY]);
+      poly.setAttribute('points', sel.clientPts.map(q=>`${q[0]},${q[1]}`).join(' '));
+    });
+
+    window.addEventListener('pointerup', e=>{
+      if(draggingFrame){ draggingFrame = false; dragLast = null; return; }
+      if(!drawing || !sel) return;
+      drawing = false;
+      poly.setAttribute('points', '');
+      if(sel.points.length < 4){
+        // Even a quick click/tiny drag with clipboard shows the Paste bar right there!
+        const p = sel.points[0];
+        sel.bbox = { x: p.x - 40, y: p.y - 30, w: 80, h: 60 };
+        if(window.miqatDrawClipboard){ positionOverlay(); }
+        else { sel = null; }
+        return;
+      }
+      let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+      sel.points.forEach(q=>{ minX=Math.min(minX,q.x); minY=Math.min(minY,q.y); maxX=Math.max(maxX,q.x); maxY=Math.max(maxY,q.y); });
+      sel.bbox = { x:minX, y:minY, w:Math.max(20, maxX - minX), h:Math.max(20, maxY - minY) };
+      positionOverlay();
+    });
+
+    frame.addEventListener('pointerdown', e=>{
+      if(!sel || !sel.bbox) return;
+      e.preventDefault(); e.stopPropagation();
+      ensureExtracted();
+      draggingFrame = true;
+      dragLast = toCanvas(e, sel.penCv);
+      frame.setPointerCapture?.(e.pointerId);
+    });
+
+    document.getElementById('rlMoveBtn')?.addEventListener('click', ()=>{
+      if(!sel) return;
+      ensureExtracted();
+      if(typeof toast === 'function') toast('اسحب الإطار لتحريك الشكل ✥');
+    });
+    document.getElementById('rlCopyBtn')?.addEventListener('click', ()=>{
+      if(!sel || !sel.bbox) return;
+      ensureExtracted();
+      window.miqatDrawClipboard = {
+        penUrl: cropRect(sel.penOff, sel.bbox),
+        highUrl: cropRect(sel.highOff, sel.bbox),
+        w: sel.bbox.w, h: sel.bbox.h
+      };
+      // Put back safely in original spot and hide selection immediately!
+      closeSel(true);
+      if(typeof toast === 'function') toast('تم النسخ 📋 ارسم تحديد في أي مكان واضغط لصق');
+    });
+    document.getElementById('rlCutBtn')?.addEventListener('click', ()=>{
+      if(!sel || !sel.bbox) return;
+      ensureExtracted();
+      window.miqatDrawClipboard = {
+        penUrl: cropRect(sel.penOff, sel.bbox),
+        highUrl: cropRect(sel.highOff, sel.bbox),
+        w: sel.bbox.w, h: sel.bbox.h
+      };
+      // Remove original & hide selection immediately!
+      closeSel(false);
+      if(typeof toast === 'function') toast('تم القص ✂️ ارسم تحديد في أي مكان واضغط لصق');
+    });
+    document.getElementById('rlPasteBtn')?.addEventListener('click', ()=>{
+      if(!sel || !window.miqatDrawClipboard) return;
+      const cx = sel.bbox.x + sel.bbox.w / 2;
+      const cy = sel.bbox.y + sel.bbox.h / 2;
+      const { penCv, highCv } = sel;
+      // Close selection safely (keeping any existing ink underneath 100% intact!)
+      closeSel(true);
+      additivePaste(window.miqatDrawClipboard, penCv, highCv, cx, cy, ()=>{
+        if(typeof toast === 'function') toast('تم اللصق بدون مسح ما تحته ✅');
+      });
+    });
+    document.getElementById('rlColorBtn')?.addEventListener('click', e=>{
+      if(!sel) return;
+      ensureExtracted();
+      const pop = document.getElementById('miqatRecolorPop');
+      if(!pop) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      pop.style.left = Math.min(window.innerWidth - 220, Math.max(8, r.left)) + 'px';
+      pop.style.top = Math.min(window.innerHeight - 90, Math.max(8, r.bottom + 8)) + 'px';
+      pop.classList.add('open');
+      const applyCol = (c)=>{
+        if(!sel) return;
+        tintCanvas(sel.penOff, c);
+        tintCanvas(sel.highOff, c);
+        drawFloat();
+      };
+      pop.querySelectorAll('.rcSw').forEach(sw=>{
+        sw.onclick = ()=>{ applyCol(sw.getAttribute('data-rc')); pop.classList.remove('open'); };
+      });
+      const inp = document.getElementById('miqatRecolorInput');
+      if(inp) inp.oninput = ev=> applyCol(ev.target.value);
+    });
+    document.getElementById('rlDelBtn')?.addEventListener('click', ()=>{
+      if(!sel) return;
+      ensureExtracted();
+      closeSel(false);
+      if(typeof toast === 'function') toast('تم حذف التحديد 🗑');
+    });
+    document.getElementById('rlCloseBtn')?.addEventListener('click', ()=> closeSel(true));
+  }
+
+  // ---- Wire In-Bar Paste in #noteBoardEditor (hides selection after Copy/Cut, additive Paste!) ----
+  function patchNoteBoardPaste(){
+    const copyBtn = document.getElementById('nbSelCopyBtn');
+    const cutBtn = document.getElementById('nbSelCutBtn');
+    const pasteBtn = document.getElementById('nbSelPasteBtn');
+    const ov = document.getElementById('nbSelOverlay');
+    const penCv = document.getElementById('nbPenCanvas');
+    const highCv = document.getElementById('nbHighCanvas');
+    const frame = document.getElementById('nbSelFrame');
+    if(!pasteBtn || !ov || !penCv || !highCv || !frame) return;
+
+    // Show Paste button inside nbSelBar whenever clipboard has content
+    const obs = new MutationObserver(()=>{
+      if(ov.classList.contains('show')){
+        pasteBtn.style.display = window.miqatDrawClipboard ? 'inline-flex' : 'none';
+      }
+    });
+    obs.observe(ov, { attributes:true, attributeFilter:['class'] });
+
+    // After Copy in Note Board, hide selection cleanly
+    copyBtn?.addEventListener('click', ()=>{
+      setTimeout(()=>{
+        if(typeof window._nbCommitSelection === 'function') window._nbCommitSelection();
+      }, 20);
+    });
+    // Paste directly inside nbSelBar (additive, NEVER erases underlying text or drawing!)
+    pasteBtn.addEventListener('click', ()=>{
+      if(!window.miqatDrawClipboard) return;
+      const fr = frame.getBoundingClientRect();
+      const pr = penCv.getBoundingClientRect();
+      const cx = (fr.left + fr.width/2 - pr.left) * (penCv.width / Math.max(1, pr.width));
+      const cy = (fr.top + fr.height/2 - pr.top) * (penCv.height / Math.max(1, pr.height));
+      if(typeof window._nbCommitSelection === 'function') window._nbCommitSelection();
+      additivePaste(window.miqatDrawClipboard, penCv, highCv, cx, cy, ()=>{
+        document.getElementById('nbSaveBtn')?.click();
+        if(typeof toast === 'function') toast('تم اللصق بدون مسح ما تحته ✅');
+      });
+    });
+  }
+
+  function bootV51(){
+    wireSlidesV51();
+    wireRecordStudioLasso();
+    patchNoteBoardPaste();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootV51);
+  else bootV51();
+})();
+
+
+
+/* ===== v52 Seamless Embedded Pro Slides Studio Sync ===== */
+(function(){
+  window.miqatSyncEmbeddedSlides = function(show){
+    const wrap = document.getElementById('recSlidesModeWrap');
+    const studio = document.getElementById('slidesStudio');
+    if(!wrap || !studio) return;
+    if(show){
+      // Move #slidesStudio INSIDE #recSlidesModeWrap so #recordStudio top tabs & board-type switcher stay 100% visible!
+      if(studio.parentElement !== wrap) wrap.appendChild(studio);
+      wrap.classList.add('has-pro-slides');
+      studio.classList.add('is-embedded');
+      const id = (typeof currentBoardId !== 'undefined' && currentBoardId) || (typeof activeBoardId !== 'undefined' && activeBoardId) || 'default_slides_deck';
+      if(typeof window.miqatOpenSlidesStudio === 'function'){
+        window.miqatOpenSlidesStudio(id);
+      }
+      // Make sure ensureShell doesn't yank it back to document.body while embedded
+      if(studio.parentElement !== wrap) wrap.appendChild(studio);
+      setTimeout(()=> window.dispatchEvent(new Event('resize')), 40);
+    }else{
+      wrap.classList.remove('has-pro-slides');
+      studio.classList.remove('is-embedded');
+      studio.classList.remove('open');
+      studio.setAttribute('aria-hidden','true');
+      if(studio.parentElement !== document.body) document.body.appendChild(studio);
+    }
+  };
+})();
+
+
+
+/* ===== v53 Adaptive #recToolPill Controller + Live Annotation on Pro Slides ===== */
+(function(){
+  const W = 960, H = 540;
+  let curMode = 'board'; // 'board' | 'video' | 'slides'
+  let drawing = false, startPt = null, lastPt = null;
+  let saveTimer = null;
+
+  const el = id => document.getElementById(id);
+
+  function detectMode(){
+    const slsWrap = el('recSlidesModeWrap');
+    const vidWrap = el('recVideoModeWrap');
+    if(slsWrap && slsWrap.classList.contains('active')) return 'slides';
+    if(vidWrap && vidWrap.classList.contains('active')) return 'video';
+    return 'board';
+  }
+
+  function applyToolbarMode(mode){
+    curMode = mode || detectMode();
+    const pill = el('recToolPill');
+    if(pill){
+      pill.classList.toggle('mode-board', curMode === 'board');
+      pill.classList.toggle('mode-video', curMode === 'video');
+      pill.classList.toggle('mode-slides', curMode === 'slides');
+    }
+    syncSlideInkTool();
+  }
+
+  function getActiveTool(){
+    return document.querySelector('#recToolPill .rec-tool.active')?.getAttribute('data-rtool') || 'pen';
+  }
+  function getActiveShape(){
+    return document.querySelector('#recToolPill .rec-shape.active')?.getAttribute('data-rshape') || 'free';
+  }
+  function getToolColor(){
+    const trg = el('recColorTrigger');
+    if(trg && trg.style.background) return trg.style.background;
+    return el('recToolColorInput')?.value || '#F43F6E';
+  }
+  function getToolSize(){
+    return Number(el('recPenSize')?.value) || 4;
+  }
+
+  function syncSlideInkTool(){
+    const stage = el('slsStage');
+    if(!stage) return;
+    if(curMode !== 'slides'){
+      stage.classList.remove('ink-active', 'ink-eraser');
+      return;
+    }
+    const t = getActiveTool();
+    stage.classList.toggle('ink-active', t === 'pen' || t === 'high' || t === 'eraser');
+    stage.classList.toggle('ink-eraser', t === 'eraser');
+  }
+
+  function drawUrl(cv, url){
+    if(!cv) return;
+    const ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    if(!url) return;
+    const img = new Image();
+    img.onload = ()=>{ ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(img, 0, 0); };
+    img.src = url;
+  }
+
+  function isBlank(cv){
+    if(!cv) return true;
+    const data = cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
+    for(let i = 3; i < data.length; i += 24){ if(data[i] !== 0) return false; }
+    return true;
+  }
+
+  function persistSlideInkNow(){
+    const hi = el('slsInkHighCv'), pn = el('slsInkPenCv');
+    if(!hi || !pn || !window.miqatSlidesInkApi) return;
+    window.miqatSlidesInkApi.saveInk(
+      isBlank(hi) ? '' : hi.toDataURL('image/png'),
+      isBlank(pn) ? '' : pn.toDataURL('image/png')
+    );
+  }
+  function scheduleSave(){
+    if(saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(persistSlideInkNow, 220);
+  }
+
+  window.miqatLoadSlideInk = function(slideObj){
+    drawUrl(el('slsInkHighCv'), slideObj?.inkHigh || '');
+    drawUrl(el('slsInkPenCv'), slideObj?.inkPen || '');
+    el('slsInkTempCv')?.getContext('2d').clearRect(0, 0, W, H);
+  };
+
+  function posOnSlide(e, cv){
+    const r = cv.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / Math.max(1, r.width)),
+      y: (e.clientY - r.top) * (H / Math.max(1, r.height))
+    };
+  }
+
+  function drawSeg(ctx, a, b, sz, col, alpha){
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = col;
+    ctx.lineWidth = sz;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawShape(ctx, a, b, shape, sz, col){
+    ctx.save();
+    ctx.strokeStyle = col; ctx.lineWidth = sz; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    if(shape === 'line'){ ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
+    else if(shape === 'arrow'){
+      ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+      const ang = Math.atan2(b.y-a.y, b.x-a.x), hd = Math.max(12, sz*3.2);
+      ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - hd*Math.cos(ang-Math.PI/6), b.y - hd*Math.sin(ang-Math.PI/6));
+      ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - hd*Math.cos(ang+Math.PI/6), b.y - hd*Math.sin(ang+Math.PI/6));
+    }else if(shape === 'rect'){
+      ctx.rect(a.x, a.y, b.x-a.x, b.y-a.y);
+    }else if(shape === 'ellipse'){
+      ctx.ellipse((a.x+b.x)/2, (a.y+b.y)/2, Math.max(1,Math.abs(b.x-a.x)/2), Math.max(1,Math.abs(b.y-a.y)/2), 0, 0, Math.PI*2);
+    }
+    ctx.stroke(); ctx.restore();
+  }
+
+  function eraseSlideAt(a, b){
+    const sz = Math.max(14, getToolSize() * 3);
+    [el('slsInkPenCv'), el('slsInkHighCv')].forEach(cv=>{
+      if(!cv) return;
+      const ctx = cv.getContext('2d');
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = '#000'; ctx.lineWidth = sz; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  function wireV53(){
+    // Watch mode switches on #recSlidesModeWrap and #recVideoModeWrap
+    const obs = new MutationObserver(()=> applyToolbarMode());
+    ['recSlidesModeWrap','recVideoModeWrap'].forEach(id=>{
+      const node = el(id);
+      if(node) obs.observe(node, { attributes:true, attributeFilter:['class'] });
+    });
+
+    // React whenever user picks a tool in #recToolPill
+    document.querySelectorAll('#recToolPill .rec-tool').forEach(btn=>{
+      btn.addEventListener('click', ()=> setTimeout(syncSlideInkTool, 15));
+    });
+
+    // Clear Board Ink button clears slide ink when in slides mode
+    el('recClearBoardBtn')?.addEventListener('click', e=>{
+      if(curMode !== 'slides') return;
+      el('slsInkHighCv')?.getContext('2d').clearRect(0, 0, W, H);
+      el('slsInkPenCv')?.getContext('2d').clearRect(0, 0, W, H);
+      el('slsInkTempCv')?.getContext('2d').clearRect(0, 0, W, H);
+      persistSlideInkNow();
+      e.stopImmediatePropagation();
+      if(typeof toast === 'function') toast('تم مسح حبر الشريحة الحالية 🧹');
+    }, true);
+
+    // Drawing pointer events on #slsInkTempCv
+    const tp = el('slsInkTempCv');
+    tp?.addEventListener('pointerdown', e=>{
+      if(curMode !== 'slides') return;
+      const t = getActiveTool();
+      if(t !== 'pen' && t !== 'high' && t !== 'eraser') return;
+      e.preventDefault(); e.stopPropagation();
+      drawing = true;
+      startPt = posOnSlide(e, tp);
+      lastPt = startPt;
+      tp.setPointerCapture?.(e.pointerId);
+      const sz = getToolSize(), col = getToolColor(), shp = getActiveShape();
+      if(t === 'eraser') eraseSlideAt(startPt, startPt);
+      else if(t === 'pen' && shp === 'free') drawSeg(el('slsInkPenCv').getContext('2d'), startPt, startPt, sz, col, 1);
+      else if(t === 'high') drawSeg(tp.getContext('2d'), startPt, startPt, Math.max(16, sz*3.2), col, 0.36);
+    });
+    tp?.addEventListener('pointermove', e=>{
+      if(!drawing) return;
+      const np = posOnSlide(e, tp);
+      const t = getActiveTool(), sz = getToolSize(), col = getToolColor(), shp = getActiveShape();
+      const tctx = tp.getContext('2d');
+      if(t === 'eraser'){ eraseSlideAt(lastPt, np); lastPt = np; }
+      else if(t === 'pen' && shp === 'free'){ drawSeg(el('slsInkPenCv').getContext('2d'), lastPt, np, sz, col, 1); lastPt = np; }
+      else if(t === 'pen'){ tctx.clearRect(0,0,W,H); drawShape(tctx, startPt, np, shp, sz, col); }
+      else if(t === 'high'){ drawSeg(tctx, lastPt, np, Math.max(16, sz*3.2), col, 0.36); lastPt = np; }
+    });
+    const finish = e=>{
+      if(!drawing) return;
+      drawing = false;
+      const t = getActiveTool(), sz = getToolSize(), col = getToolColor(), shp = getActiveShape();
+      const tctx = tp.getContext('2d');
+      if(t === 'pen' && shp !== 'free'){
+        drawShape(el('slsInkPenCv').getContext('2d'), startPt, posOnSlide(e, tp), shp, sz, col);
+        tctx.clearRect(0, 0, W, H);
+      }else if(t === 'high'){
+        el('slsInkHighCv').getContext('2d').drawImage(tp, 0, 0);
+        tctx.clearRect(0, 0, W, H);
+      }
+      scheduleSave();
+    };
+    tp?.addEventListener('pointerup', finish);
+    tp?.addEventListener('pointercancel', finish);
+
+    applyToolbarMode();
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireV53);
+  else wireV53();
 })();
 
 </script>
