@@ -3191,6 +3191,215 @@ body.sls-presenting #recPane2.shape-circle{
 .miqatFindBar button:hover{background:#38BDF8;color:#0F172A;border-color:#38BDF8}
 /* ===== End v58 CSS ===== */
 
+
+/* ===== v59 Miqaat Local Smart Assistant ===== */
+#homeBtnAssistant.is-active{
+  border-color:var(--accent);
+  color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+#miqatAssistantPanel{
+  position:fixed;
+  bottom:82px;
+  left:22px;
+  width:360px;
+  max-width:calc(100vw - 28px);
+  height:470px;
+  max-height:calc(100vh - 116px);
+  display:none;
+  flex-direction:column;
+  direction:rtl;
+  background:color-mix(in srgb, var(--card) 94%, #0B1220);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 18px 50px rgba(0,0,0,.38);
+  color:var(--text);
+  z-index:2147483200;
+  overflow:hidden;
+  transform:translateY(10px) scale(.98);
+  opacity:0;
+  transition:opacity .18s ease, transform .18s ease;
+  font-family:inherit;
+}
+#miqatAssistantPanel.open{
+  display:flex;
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+.maHead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:12px 14px;
+  border-bottom:1px solid var(--line);
+  background:color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.maTitleWrap{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+.maBadgeIcon{
+  width:30px;
+  height:30px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:color-mix(in srgb, var(--accent) 18%, transparent);
+  color:var(--accent);
+  flex-shrink:0;
+}
+.maTitle{
+  font-size:14px;
+  font-weight:700;
+  line-height:1.2;
+}
+.maSub{
+  font-size:10.5px;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.maSubDot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#10B981;
+  display:inline-block;
+}
+.maHeadBtns{
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.maIconBtn{
+  width:28px;
+  height:28px;
+  border-radius:8px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  transition:all .15s ease;
+}
+.maIconBtn:hover{
+  color:var(--text);
+  background:color-mix(in srgb, var(--line) 45%, transparent);
+}
+.maMessages{
+  flex:1;
+  overflow-y:auto;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  scroll-behavior:smooth;
+}
+.maMsg{
+  max-width:90%;
+  padding:9px 12px;
+  border-radius:13px;
+  font-size:12.6px;
+  line-height:1.65;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+.maMsg.bot{
+  align-self:flex-start;
+  background:color-mix(in srgb, var(--line) 34%, transparent);
+  border:1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  border-top-right-radius:4px;
+}
+.maMsg.user{
+  align-self:flex-end;
+  background:var(--accent);
+  color:#0B1220;
+  font-weight:600;
+  border-top-left-radius:4px;
+}
+.maChips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  padding:8px 12px 6px;
+  border-top:1px solid color-mix(in srgb, var(--line) 65%, transparent);
+  background:color-mix(in srgb, var(--card) 60%, transparent);
+}
+.maChipBtn{
+  border:1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background:color-mix(in srgb, var(--accent) 10%, transparent);
+  color:var(--text);
+  border-radius:999px;
+  padding:5px 10px;
+  font-size:11.5px;
+  cursor:pointer;
+  font-family:inherit;
+  transition:all .15s ease;
+}
+.maChipBtn:hover{
+  background:color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color:var(--accent);
+}
+.maInputRow{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 10px 10px;
+  border-top:1px solid var(--line);
+}
+#maInput{
+  flex:1;
+  min-width:0;
+  background:color-mix(in srgb, var(--line) 28%, transparent);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:8px 10px;
+  font-size:12.5px;
+  color:var(--text);
+  font-family:inherit;
+  outline:none;
+}
+#maInput:focus{
+  border-color:var(--accent);
+}
+#maSendBtn{
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  border:none;
+  background:var(--accent);
+  color:#0B1220;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  transition:transform .12s ease, opacity .15s ease;
+}
+#maSendBtn:hover{
+  opacity:.92;
+  transform:translateY(-1px);
+}
+@media (max-width:520px){
+  #miqatAssistantPanel{
+    left:12px;
+    right:12px;
+    width:auto;
+    bottom:80px;
+    height:430px;
+  }
+}
+
 </style>
 </head>
 <body data-theme="cyberpunk" data-icon-shape="square">
@@ -3918,6 +4127,12 @@ body.sls-presenting #recPane2.shape-circle{
 
   <!-- Bottom-Left: Settings & Stats Icon-Only Buttons -->
   <div class="miqatBottomLeft">
+    <button type="button" class="miqatUtilBtn" id="homeBtnAssistant" title="مساعد مِيقات" aria-label="مساعد مِيقات">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7L12 3z"/>
+        <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/>
+      </svg>
+    </button>
     <button type="button" class="miqatUtilBtn" id="homeBtnExpenses" title="المصروفات">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2v-5z"/>
@@ -5906,6 +6121,42 @@ body.sls-presenting #recPane2.shape-circle{
   <button type="button" id="mfbRepAllBtn">الكل</button>
   <button type="button" id="mfbCloseBtn" title="إغلاق">✕</button>
 </div>
+
+<!-- ===== v59 Miqaat Local Smart Assistant Panel ===== -->
+<section id="miqatAssistantPanel" aria-label="مساعد مِيقات" role="dialog" aria-hidden="true">
+  <div class="maHead">
+    <div class="maTitleWrap">
+      <div class="maBadgeIcon" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7L12 3z"/>
+          <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="maTitle">مساعد مِيقات</div>
+        <div class="maSub"><span class="maSubDot"></span>قراءة محلية فورية لبياناتك</div>
+      </div>
+    </div>
+    <div class="maHeadBtns">
+      <button type="button" class="maIconBtn" id="maClearBtn" title="مسح المحادثة">↺</button>
+      <button type="button" class="maIconBtn" id="maCloseBtn" title="إغلاق">✕</button>
+    </div>
+  </div>
+  <div class="maMessages" id="maMessages"></div>
+  <div class="maChips" id="maChips">
+    <button type="button" class="maChipBtn" data-ma-q="ملخص يومي ومهامي">📋 ملخص يومي ومهامي</button>
+    <button type="button" class="maChipBtn" data-ma-q="حالة السبورات ومشاريع المحرر">🗂️ السبورات والمحرر</button>
+  </div>
+  <form class="maInputRow" id="maForm" autocomplete="off">
+    <input type="text" id="maInput" placeholder="اسأل عن مهامك، ملاحظاتك، السبورات، المحرر..." />
+    <button type="submit" id="maSendBtn" title="إرسال">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 2L11 13"/>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </form>
+</section>
 
 <script>
 const STORAGE_KEYS = {
@@ -22981,7 +23232,278 @@ window.miqatDrawProArrow = function(ctx, a, b, sz, col){
   });
 })();
 
+
+/* ===== v59 Miqaat Local Smart Assistant (Modular IIFE) ===== */
+(function(){
+  const btn = document.getElementById('homeBtnAssistant');
+  const panel = document.getElementById('miqatAssistantPanel');
+  const msgsEl = document.getElementById('maMessages');
+  const chipsEl = document.getElementById('maChips');
+  const form = document.getElementById('maForm');
+  const input = document.getElementById('maInput');
+  const closeBtn = document.getElementById('maCloseBtn');
+  const clearBtn = document.getElementById('maClearBtn');
+  if(!btn || !panel || !msgsEl) return;
+
+  if(panel.parentElement !== document.body){
+    document.body.appendChild(panel);
+  }
+
+  const WELCOME_TEXT = 'أهلاً! أنا مساعد مِيقات الخفيف.\nأقدر أقرألك حالياً: المهام، الملاحظات، السبورات، الشرائح، مشاريع ركن المحرر (صور / فيديو / صوت)، الأهداف، التركيز والمصاريف.\nجرّب سؤال من الأزرار تحت أو اكتب سؤالك 👇';
+
+  function addMsg(text, who){
+    const d = document.createElement('div');
+    d.className = 'maMsg ' + (who === 'user' ? 'user' : 'bot');
+    d.textContent = text;
+    msgsEl.appendChild(d);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  }
+
+  function resetChat(){
+    msgsEl.innerHTML = '';
+    addMsg(WELCOME_TEXT, 'bot');
+  }
+
+  function setOpen(open){
+    panel.classList.toggle('open', open);
+    panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    btn.classList.toggle('is-active', open);
+    if(open){
+      if(!msgsEl.children.length) resetChat();
+      setTimeout(()=>{ try{ input && input.focus(); }catch(e){} }, 120);
+    }
+  }
+
+  btn.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    setOpen(!panel.classList.contains('open'));
+  });
+  closeBtn && closeBtn.addEventListener('click', ()=> setOpen(false));
+  clearBtn && clearBtn.addEventListener('click', resetChat);
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape' && panel.classList.contains('open')){
+      setOpen(false);
+    }
+  });
+
+  function safeParse(key, fallback){
+    try{
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    }catch(e){ return fallback; }
+  }
+
+  function fmtDate(ts){
+    if(!ts) return '';
+    try{
+      return new Date(ts).toLocaleDateString('ar-EG', { day:'numeric', month:'short' });
+    }catch(e){ return ''; }
+  }
+
+  async function readSnapshot(){
+    const taskArr = (typeof tasks !== 'undefined' && Array.isArray(tasks)) ? tasks : safeParse('miqat_tasks', []);
+    const noteArr = (typeof notes !== 'undefined' && Array.isArray(notes)) ? notes : safeParse('miqat_notes', []);
+    const boardArr = (typeof boards !== 'undefined' && Array.isArray(boards)) ? boards : [];
+    const goalArr = (typeof goals !== 'undefined' && Array.isArray(goals)) ? goals : safeParse('miqat_goals', []);
+    const expArr = (typeof expenses !== 'undefined' && Array.isArray(expenses)) ? expenses : safeParse('miqat_expenses', []);
+    const profArr = (typeof profits !== 'undefined' && Array.isArray(profits)) ? profits : safeParse('miqat_profits', []);
+    const fTotal = Number(safeParse('miqat_focusTotal', 0)) || 0;
+    const fSess = Number(safeParse('miqat_focusSessions', 0)) || 0;
+    const slidesDeck = safeParse('miqat_slides_pro_v1', null);
+    const slidesList = slidesDeck && Array.isArray(slidesDeck.slides) ? slidesDeck.slides : [];
+
+    let imgProjs = [], vidProjs = [], audProjs = [];
+    if(window.miqatEditorDB && typeof window.miqatEditorDB.list === 'function'){
+      try{
+        [imgProjs, vidProjs, audProjs] = await Promise.all([
+          window.miqatEditorDB.list('image'),
+          window.miqatEditorDB.list('video'),
+          window.miqatEditorDB.list('audio')
+        ]);
+      }catch(e){}
+    }
+
+    return {
+      tasks: taskArr,
+      notes: noteArr,
+      boards: boardArr,
+      goals: goalArr,
+      expenses: expArr,
+      profits: profArr,
+      focusTotal: fTotal,
+      focusSessions: fSess,
+      slidesTitle: (slidesDeck && slidesDeck.title) || 'عرض الشرائح',
+      slidesCount: slidesList.length,
+      editor: { image: imgProjs || [], video: vidProjs || [], audio: audProjs || [] }
+    };
+  }
+
+  function normAr(s){
+    return String(s || '').toLowerCase()
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/[\u064B-\u0652]/g, '')
+      .trim();
+  }
+
+  function buildTasksReply(s){
+    const pending = s.tasks.filter(t => !t.done);
+    const done = s.tasks.filter(t => t.done);
+    const routines = s.tasks.filter(t => t.type === 'routine');
+    if(!s.tasks.length) return '📋 مفيش مهام مسجلة حالياً.';
+    let out = `📋 المهام: ${s.tasks.length} إجمالي (${pending.length} متبقية، ${done.length} منجزة`;
+    if(routines.length) out += `، ${routines.length} روتين`;
+    out += ').';
+    if(pending.length){
+      out += '\nأقرب مهام متبقية:\n' + pending.slice(0, 4).map(t => `• ${t.title || t.text || 'مهمة بدون عنوان'}`).join('\n');
+    }
+    return out;
+  }
+
+  function buildNotesReply(s){
+    if(!s.notes.length) return '📝 مفيش ملاحظات محفوظة لسه.';
+    const pinned = s.notes.filter(n => n.pinned);
+    let out = `📝 الملاحظات: ${s.notes.length} ملاحظة (${pinned.length} مثبّتة).`;
+    out += '\nأحدثها:\n' + s.notes.slice(0, 4).map(n => `• ${n.pinned ? '📌 ' : ''}${n.title || 'بدون عنوان'}`).join('\n');
+    return out;
+  }
+
+  function buildBoardsAndEditorReply(s){
+    const totalPages = s.boards.reduce((acc, b) => acc + ((b && Array.isArray(b.pages)) ? b.pages.length : 1), 0);
+    const imgN = s.editor.image.length;
+    const vidN = s.editor.video.length;
+    const audN = s.editor.audio.length;
+    const edTotal = imgN + vidN + audN;
+
+    let lines = [];
+    lines.push(`🧑‍🏫 السبورات: ${s.boards.length} سبورة (${totalPages} صفحة إجمالاً).`);
+    if(s.boards.length){
+      const names = s.boards.slice(0, 3).map(b => `${b.title || b.name || 'سبورة'} (${(b.pages||[]).length || 1} ص)`).join('، ');
+      lines.push(`• أحدث السبورات: ${names}`);
+    }
+    lines.push(`🎞️ الشرائح: ${s.slidesCount} شريحة (${s.slidesTitle}).`);
+    lines.push(`🎬 مشاريع ركن المحرر: ${edTotal} مشروع (صور: ${imgN} | فيديو: ${vidN} | صوت: ${audN}).`);
+
+    const allEd = [
+      ...s.editor.image.map(p => ({ ...p, _lbl:'صورة' })),
+      ...s.editor.video.map(p => ({ ...p, _lbl:'فيديو' })),
+      ...s.editor.audio.map(p => ({ ...p, _lbl:'صوت' }))
+    ].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+    if(allEd.length){
+      lines.push('• آخر تعديلات المحرر:');
+      allEd.slice(0, 3).forEach(p => {
+        const dt = fmtDate(p.updatedAt);
+        lines.push(`  - [${p._lbl}] ${p.name || 'بدون اسم'}${dt ? ' (' + dt + ')' : ''}`);
+      });
+    }
+    return lines.join('\n');
+  }
+
+  function buildSummaryReply(s){
+    const pending = s.tasks.filter(t => !t.done).length;
+    const done = s.tasks.filter(t => t.done).length;
+    const pinned = s.notes.filter(n => n.pinned).length;
+    const edTotal = s.editor.image.length + s.editor.video.length + s.editor.audio.length;
+    const totalPages = s.boards.reduce((acc, b) => acc + ((b && Array.isArray(b.pages)) ? b.pages.length : 1), 0);
+    const avgGoal = s.goals.length ? Math.round(s.goals.reduce((a, g) => a + (Number(g.pct) || 0), 0) / s.goals.length) : 0;
+
+    return [
+      '📊 ملخصك السريع الآن:',
+      `• المهام: ${pending} متبقية / ${done} منجزة`,
+      `• الملاحظات: ${s.notes.length} (${pinned} مثبّتة)`,
+      `• السبورات: ${s.boards.length} سبورة (${totalPages} صفحة) | الشرائح: ${s.slidesCount}`,
+      `• المحرر: ${edTotal} مشروع (صور ${s.editor.image.length} · فيديو ${s.editor.video.length} · صوت ${s.editor.audio.length})`,
+      `• الأهداف: ${s.goals.length}${s.goals.length ? ' (متوسط الإنجاز ' + avgGoal + '%)' : ''}`,
+      `• التركيز: ${s.focusTotal} دقيقة (${s.focusSessions} جلسة)`
+    ].join('\n');
+  }
+
+  async function answerQuery(rawQ){
+    const q = normAr(rawQ);
+    const s = await readSnapshot();
+
+    const wantSummary = /(ملخص|تقرير|يومي|اخبار|الدنيا|شامل|summary|status)/.test(q);
+    const wantBoardsEd = /(سبور|صفح|محرر|مشاريع|مشروع|شرائح|شريح|سلايد|صور|فيديو|صوت|board|editor|slide)/.test(q);
+    const wantTasks = /(مهم|مهام|تاسك|عليا|روتين|منجز|متبقي|task)/.test(q);
+    const wantNotes = /(ملاحظ|نوت|مثبت|note)/.test(q);
+    const wantFocus = /(تركيز|مؤقت|جلس|وقت|احصا|focus|timer)/.test(q);
+    const wantGoals = /(هدف|اهداف|goal)/.test(q);
+    const wantMoney = /(مصروف|مصاريف|فلوس|ارباح|ربح|مالي|ميزان|expense|profit)/.test(q);
+    const wantHelp = /(مساعده|تعمل ايه|بتعمل|اوامر|help)/.test(q);
+
+    if(wantSummary && !wantBoardsEd) return buildSummaryReply(s);
+    if(wantBoardsEd && !wantTasks && !wantNotes) return buildBoardsAndEditorReply(s);
+    if(wantTasks && !wantBoardsEd && !wantNotes) return buildTasksReply(s);
+    if(wantNotes && !wantBoardsEd && !wantTasks) return buildNotesReply(s);
+    if(wantFocus){
+      return `⏱️ التركيز: ${s.focusTotal} دقيقة إجمالاً عبر ${s.focusSessions} جلسة تركيز مكتملة.`;
+    }
+    if(wantGoals){
+      if(!s.goals.length) return '🎯 مفيش أهداف مسجلة حالياً.';
+      const avg = Math.round(s.goals.reduce((a, g) => a + (Number(g.pct) || 0), 0) / s.goals.length);
+      return `🎯 الأهداف: ${s.goals.length} هدف (متوسط التقدم ${avg}%).\n` +
+        s.goals.slice(0, 4).map(g => `• ${g.title || g.name || 'هدف'}: ${Number(g.pct)||0}%`).join('\n');
+    }
+    if(wantMoney){
+      const expSum = s.expenses.reduce((a, e) => a + (Number(e.amt) || 0), 0);
+      const profSum = s.profits.reduce((a, p) => a + (Number(p.amt) || 0), 0);
+      return `💰 الماليات:\n• المصروفات: ${s.expenses.length} عملية (الإجمالي: ${expSum.toLocaleString('en-US')})\n• الأرباح/الدخل: ${s.profits.length} عملية (الإجمالي: ${profSum.toLocaleString('en-US')})`;
+    }
+    if(wantHelp){
+      return 'تقدر تسألني عن:\n• ملخص يومي\n• المهام والمتبقي منها\n• الملاحظات والمثبّتة\n• السبورات وصفحاتها والشرائح\n• عدد وتفاصيل مشاريع ركن المحرر\n• التركيز والأهداف والمصاريف';
+    }
+
+    // Fallback: quick keyword match inside notes & tasks
+    if(q.length >= 2){
+      const nHits = s.notes.filter(n => normAr((n.title||'') + ' ' + (n.text||'')).includes(q));
+      const tHits = s.tasks.filter(t => normAr((t.title||'') + ' ' + (t.text||'')).includes(q));
+      if(nHits.length || tHits.length){
+        const parts = [`🔎 لقيت نتائج لـ «${rawQ}»:`];
+        if(tHits.length) parts.push(`• مهام (${tHits.length}): ` + tHits.slice(0, 3).map(t => t.title || t.text).join('، '));
+        if(nHits.length) parts.push(`• ملاحظات (${nHits.length}): ` + nHits.slice(0, 3).map(n => n.title || 'بدون عنوان').join('، '));
+        return parts.join('\n');
+      }
+    }
+
+    return 'فهمت سؤالك، لكن النسخة الحالية محلية وخفيفة جداً فبتجاوب عن بياناتك جوا الموقع بس.\nجرّب تكتب مثلاً: «ملخص»، «مهامي»، «ملاحظاتي»، «السبورات»، أو «مشاريع المحرر».';
+  }
+
+  async function handleAsk(q){
+    const text = String(q || '').trim();
+    if(!text) return;
+    addMsg(text, 'user');
+    try{
+      const reply = await answerQuery(text);
+      addMsg(reply, 'bot');
+    }catch(e){
+      addMsg('حصل خطأ بسيط أثناء قراءة البيانات المحلية، جرّب تاني.', 'bot');
+    }
+  }
+
+  chipsEl && chipsEl.addEventListener('click', (e)=>{
+    const c = e.target.closest('.maChipBtn');
+    if(!c) return;
+    const q = c.getAttribute('data-ma-q') || c.textContent;
+    handleAsk(q);
+  });
+
+  form && form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const q = input.value;
+    input.value = '';
+    handleAsk(q);
+  });
+
+  window.miqatAssistant = { open: ()=>setOpen(true), close: ()=>setOpen(false), ask: handleAsk, readSnapshot };
+})();
+
 </script>
 </div>
+
+
+
 </body>
 </html>
