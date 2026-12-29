@@ -2917,6 +2917,121 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
 }
 /* ===== End v53 CSS ===== */
 
+
+/* ===== v54: Hide circled 1/1 in slides, laptop fit, PiP camera over presenter, 36 Animations ===== */
+#recToolPill.mode-slides #recSlidesCtrlGroup{display:none !important}
+#recToolPill.mode-slides #recSlidePrevBtn,
+#recToolPill.mode-slides #recSlideBadge,
+#recToolPill.mode-slides #recSlideNextBtn{display:none !important}
+
+/* Fix laptop fit for embedded & fullscreen Slides Studio (prevent RTL shift/clipping!) */
+#slidesStudio .slsStageWrap{
+  direction:ltr !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:16px 18px !important;
+  overflow:hidden !important;
+}
+#slidesStudio.is-embedded .slsStageWrap{
+  padding-bottom:76px !important;
+}
+#slidesStudio .slsStageBox{
+  direction:ltr !important;
+  flex-shrink:0 !important;
+  margin:auto !important;
+}
+#slidesStudio .slsStage{
+  direction:ltr !important;
+  transform-origin:top left !important;
+}
+/* Keep Camera 2 live & floating cleanly on top of fullscreen Presenter Mode! */
+#recPane2.pip-over-presenter{
+  z-index:2147483495 !important;
+  position:fixed !important;
+  pointer-events:auto !important;
+}
+#slsPresenter .slsPresStage{direction:ltr !important}
+
+/* Slide thumbnail expandable step tree */
+#slidesStudio .slsThumbArrow{
+  border:none;background:rgba(56,189,248,.16);color:#7DD3FC;border-radius:4px;
+  width:20px;height:18px;font-size:10px;cursor:pointer;padding:0;font-weight:900;
+}
+#slidesStudio .slsThumbArrow:hover{background:#38BDF8;color:#0F172A}
+#slidesStudio .slsStepsTree{
+  display:none;flex-direction:column;gap:3px;padding:5px 6px;
+  background:#0A0F1A;border-top:1px solid rgba(255,255,255,.08);
+}
+#slidesStudio .slsStepsTree.open{display:flex}
+#slidesStudio .slsStepItem{
+  display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px;
+  background:rgba(255,255,255,.04);border:1px solid transparent;
+  color:#CBD5E1;font-size:10.5px;font-weight:700;cursor:pointer;
+}
+#slidesStudio .slsStepItem:hover{background:rgba(56,189,248,.14);color:#fff}
+#slidesStudio .slsStepItem.active{background:rgba(56,189,248,.22);border-color:#38BDF8;color:#fff}
+#slidesStudio .slsStepItem .stLabel{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#slidesStudio .slsStepItem .stBadge{font-size:9px;color:#7DD3FC;opacity:.85}
+
+/* Editable table inside slide */
+#slidesStudio .slsTable, #slsPresenter .slsTable{
+  width:100%;height:100%;border-collapse:collapse;table-layout:fixed;direction:rtl;
+}
+#slidesStudio .slsTable td, #slsPresenter .slsTable td{
+  border:1px solid rgba(255,255,255,.28);padding:5px 8px;text-align:center;
+  word-break:break-word;outline:none;
+}
+#slidesStudio .slsTable tr:first-child td, #slsPresenter .slsTable tr:first-child td{
+  background:rgba(56,189,248,.24);font-weight:900;
+}
+
+/* Upgraded Pages Overview Modal always on top */
+#recPagesModal{z-index:2147483340 !important}
+#recPagesModal .recPgThumbActs .dupBtn{
+  background:rgba(56,189,248,.18);color:#7DD3FC;
+}
+#recPagesModal .recPgThumbActs .dupBtn:hover{background:#38BDF8;color:#0F172A}
+
+/* === 16 ENTRANCE ANIMATIONS === */
+@keyframes animIn_fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes animIn_slideRight{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:translateX(0)}}
+@keyframes animIn_slideLeft{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:translateX(0)}}
+@keyframes animIn_slideUp{from{opacity:0;transform:translateY(75px)}to{opacity:1;transform:translateY(0)}}
+@keyframes animIn_slideDown{from{opacity:0;transform:translateY(-75px)}to{opacity:1;transform:translateY(0)}}
+@keyframes animIn_zoomIn{from{opacity:0;transform:scale(.45)}to{opacity:1;transform:scale(1)}}
+@keyframes animIn_zoomOut{from{opacity:0;transform:scale(1.45)}to{opacity:1;transform:scale(1)}}
+@keyframes animIn_bounceIn{0%{opacity:0;transform:scale(.3)}55%{opacity:1;transform:scale(1.08)}75%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes animIn_rotateIn{from{opacity:0;transform:rotate(-160deg) scale(.4)}to{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes animIn_flipX{from{opacity:0;transform:perspective(600px) rotateX(85deg)}to{opacity:1;transform:perspective(600px) rotateX(0)}}
+@keyframes animIn_flipY{from{opacity:0;transform:perspective(600px) rotateY(85deg)}to{opacity:1;transform:perspective(600px) rotateY(0)}}
+@keyframes animIn_flyInFast{from{opacity:0;transform:translate(220px,-140px) scale(.65)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes animIn_pulseIn{0%{opacity:0;transform:scale(.85)}50%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes animIn_expandH{from{opacity:0;transform:scaleX(.05)}to{opacity:1;transform:scaleX(1)}}
+@keyframes animIn_revealDrop{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+
+/* === 10 PERSISTENT EMPHASIS / LOOP ANIMATIONS === */
+@keyframes animLoop_pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes animLoop_float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes animLoop_shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes animLoop_spinSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes animLoop_glow{0%,100%{filter:drop-shadow(0 0 0px rgba(56,189,248,0))}50%{filter:drop-shadow(0 0 16px rgba(56,189,248,.9))}}
+@keyframes animLoop_swing{0%,100%{transform:rotate(0)}25%{transform:rotate(3.5deg)}75%{transform:rotate(-3.5deg)}}
+@keyframes animLoop_bounceSoft{0%,100%{transform:translateY(0)}40%{transform:translateY(-12px)}65%{transform:translateY(-4px)}}
+@keyframes animLoop_blinkSoft{0%,100%{opacity:1}50%{opacity:.42}}
+@keyframes animLoop_breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.035);opacity:.88}}
+
+/* === 10 EXIT ANIMATIONS === */
+@keyframes animOut_fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes animOut_slideOutRight{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(120px)}}
+@keyframes animOut_slideOutLeft{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-120px)}}
+@keyframes animOut_slideOutUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-95px)}}
+@keyframes animOut_slideOutDown{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(95px)}}
+@keyframes animOut_zoomOutExit{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.25)}}
+@keyframes animOut_scaleFadeOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.45)}}
+@keyframes animOut_rotateOut{from{opacity:1;transform:rotate(0) scale(1)}to{opacity:0;transform:rotate(140deg) scale(.35)}}
+@keyframes animOut_flipOut{from{opacity:1;transform:perspective(600px) rotateY(0)}to{opacity:0;transform:perspective(600px) rotateY(90deg)}}
+/* ===== End v54 CSS ===== */
+
 </style>
 </head>
 <body data-theme="cyberpunk" data-icon-shape="square">
@@ -4703,6 +4818,8 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
       <div class="recPagesHeadActs">
         <button type="button" class="btnGold" id="recPagesAddModalBtn">+ صفحة</button>
         <button type="button" id="recPagesSelectAllBtn">تحديد الكل</button>
+        <button type="button" id="recPagesExportPdfSelBtn" style="background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.45);color:#7DD3FC">📄 PDF</button>
+        <button type="button" id="recPagesExportZipSelBtn" style="background:rgba(16,185,129,.18);border-color:rgba(16,185,129,.45);color:#6EE7B7">🗂 صور ZIP</button>
         <button type="button" class="btnDanger" id="recPagesDelSelBtn" disabled>حذف المحدد (0)</button>
         <button type="button" id="recPagesCloseBtn">✕</button>
       </div>
@@ -5343,6 +5460,7 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
           <button type="button" id="slsAddRectBtn">▭ مستطيل</button>
           <button type="button" id="slsAddCircleBtn">◯ دائرة</button>
           <button type="button" id="slsAddBadgeBtn">🏷 شارة مميزة</button>
+          <button type="button" id="slsAddTableBtn">⊞ جدول قابل للتعديل</button>
           <button type="button" id="slsAddImgBtn">🖼 إدراج صورة</button>
         </div>
       </div>
@@ -5415,6 +5533,8 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
             <option value="none">بدون</option>
           </select>
         </div>
+        <div class="slsRow"><span>مؤقت الشريحة (ث)</span><input type="number" id="slsAutoDur" min="0" max="600" step="0.5" value="0" style="width:72px" title="0 = يدوي، أو عدد الثواني للتشغيل التلقائي"></div>
+        <div class="slsRow"><span>تشغيل كفيديو تلقائي</span><input type="checkbox" id="slsAutoPlayChk"></div>
       </div>
 
       <div class="slsInspSec" id="slsElProps" style="display:none">
@@ -5452,6 +5572,92 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
         <div class="slsRow"><span>سمك الإطار</span><input type="number" id="slsElBorderW" min="0" max="20" style="width:68px"></div>
         <div class="slsRow"><span>انحناء الحواف</span><input type="number" id="slsElRadius" min="0" max="200" style="width:68px"></div>
         <div class="slsRow"><span>الشفافية %</span><input type="range" id="slsElOpacity" min="10" max="100" value="100" style="width:110px"></div>
+        <div id="slsImgPropsGroup" style="display:none;flex-direction:column;gap:7px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px">
+          <div style="font-size:11px;color:#7DD3FC;font-weight:800">🖼 تحكم متقدم بالصورة</div>
+          <div class="slsRow"><span>الملاءمة</span>
+            <select id="slsImgFit" style="width:118px">
+              <option value="contain">احتواء كامل</option>
+              <option value="cover">ملء الإطار (قص)</option>
+              <option value="fill">تمدد</option>
+            </select>
+          </div>
+          <div class="slsRow"><span>فلتر سريع</span>
+            <select id="slsImgFilter" style="width:118px">
+              <option value="none">عادي</option>
+              <option value="grayscale(1)">أبيض وأسود</option>
+              <option value="sepia(.85)">سيبيا</option>
+              <option value="contrast(1.35) saturate(1.25)">حيوي</option>
+              <option value="blur(3px)">طمس ناعم</option>
+            </select>
+          </div>
+          <div class="slsGrid3">
+            <button type="button" class="slsChipBtn" id="slsImgFlipX">قلب أفقي</button>
+            <button type="button" class="slsChipBtn" id="slsImgFlipY">قلب رأسي</button>
+            <button type="button" class="slsChipBtn" id="slsImgShadow">ظل</button>
+          </div>
+          <button type="button" class="slsChipBtn" id="slsImgReplaceBtn">⇄ تغيير الصورة</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:11px;color:#FBBF24;font-weight:800">✨ حركة الخطوة (Animation)</span>
+            <button type="button" class="slsChipBtn" id="slsAnimPreviewBtn" style="padding:2px 8px;font-size:10px">▶ معاينة</button>
+          </div>
+          <div class="slsRow"><span>دخول</span>
+            <select id="slsAnimIn" style="width:132px">
+              <option value="none">بدون</option>
+              <option value="fadeIn">تلاشي</option>
+              <option value="slideRight">انزلاق من اليمين</option>
+              <option value="slideLeft">انزلاق من اليسار</option>
+              <option value="slideUp">انزلاق من الأعلى</option>
+              <option value="slideDown">انزلاق من الأسفل</option>
+              <option value="zoomIn">تكبير دخول</option>
+              <option value="zoomOut">تصغير دخول</option>
+              <option value="bounceIn">ارتداد</option>
+              <option value="rotateIn">دوران دخول</option>
+              <option value="flipX">قلب أفقي</option>
+              <option value="flipY">قلب عمودي</option>
+              <option value="flyInFast">طيران سريع</option>
+              <option value="pulseIn">نبضة دخول</option>
+              <option value="expandH">تمدد أفقي</option>
+              <option value="revealDrop">كشف تدريجي</option>
+            </select>
+          </div>
+          <div class="slsRow"><span>أثناء التشغيل</span>
+            <select id="slsAnimLoop" style="width:132px">
+              <option value="none">بدون</option>
+              <option value="pulse">نبض</option>
+              <option value="float">طفو ناعم</option>
+              <option value="shake">اهتزاز خفيف</option>
+              <option value="spinSlow">دوران بطيء</option>
+              <option value="glow">توهج</option>
+              <option value="swing">تأرجح</option>
+              <option value="bounceSoft">ارتداد خفيف</option>
+              <option value="blinkSoft">وميض ناعم</option>
+              <option value="breathe">تنفس</option>
+            </select>
+          </div>
+          <div class="slsRow"><span>خروج</span>
+            <select id="slsAnimOut" style="width:132px">
+              <option value="none">بدون</option>
+              <option value="fadeOut">تلاشي خروج</option>
+              <option value="slideOutRight">انزلاق لليمين</option>
+              <option value="slideOutLeft">انزلاق لليسار</option>
+              <option value="slideOutUp">انزلاق للأعلى</option>
+              <option value="slideOutDown">انزلاق للأسفل</option>
+              <option value="zoomOutExit">تصغير واختفاء</option>
+              <option value="scaleFadeOut">تكبير وتلاشي</option>
+              <option value="rotateOut">دوران خروج</option>
+              <option value="flipOut">قلب خروج</option>
+            </select>
+          </div>
+          <div class="slsGrid2">
+            <div class="slsRow"><span>المدة (ث)</span><input type="number" id="slsAnimDur" min="0.1" max="10" step="0.1" value="0.6" style="width:52px"></div>
+            <div class="slsRow"><span>تأخير (ث)</span><input type="number" id="slsAnimDelay" min="0" max="60" step="0.1" value="0" style="width:52px"></div>
+          </div>
+          <div class="slsRow"><span>خروج بعد (ث، 0=يبقى)</span><input type="number" id="slsAnimExitAfter" min="0" max="300" step="0.5" value="0" style="width:62px"></div>
+        </div>
+
         <div class="slsGrid3">
           <button type="button" class="slsChipBtn" id="slsElFront">للأمام</button>
           <button type="button" class="slsChipBtn" id="slsElBack">للخلف</button>
@@ -5475,6 +5681,8 @@ html[dir="ltr"] .spEditor hr.fnDivider, html[dir="ltr"] hr.fnDivider{margin:20px
     <button type="button" id="slsPresPrev">→ السابق</button>
     <span id="slsPresCounter">1 / 1</span>
     <button type="button" id="slsPresNext">التالي ←</button>
+    <button type="button" id="slsPresAutoBtn" title="تشغيل تلقائي كفيديو">▶ تلقائي</button>
+    <button type="button" id="slsPresCamBtn" title="إظهار / إخفاء الكاميرا">🎥 كاميرا</button>
     <button type="button" id="slsPresNotesToggle">📝 ملاحظات</button>
     <button type="button" id="slsPresExit" style="background:rgba(244,63,94,.28)">✕ خروج</button>
   </div>
@@ -7670,19 +7878,7 @@ function beDrawLineOn(ctx,from,to,size,color){
   ctx.save();ctx.strokeStyle=color;ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=size;
   ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);ctx.stroke();ctx.restore();
 }
-function beDrawArrowOn(ctx,from,to,size,color){
-  const dx=to.x-from.x,dy=to.y-from.y,len=Math.hypot(dx,dy);
-  if(len<4)return;
-  const headLen=Math.max(12,size*3.2);
-  const ang=Math.atan2(dy,dx);
-  ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=size;
-  ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(to.x,to.y);
-  ctx.lineTo(to.x-headLen*Math.cos(ang-Math.PI/6),to.y-headLen*Math.sin(ang-Math.PI/6));
-  ctx.lineTo(to.x-headLen*Math.cos(ang+Math.PI/6),to.y-headLen*Math.sin(ang+Math.PI/6));
-  ctx.closePath();ctx.fill();ctx.restore();
-}
+function beDrawArrowOn(ctx,from,to,size,color){window.miqatDrawProArrow(ctx,from,to,size,color);}
 function beDrawShapeOn(ctx,from,to,shape,size,color){
   if(shape==='ellipse')beDrawEllipseOn(ctx,from,to,size,color);
   else if(shape==='rect')beDrawRectOn(ctx,from,to,size,color);
@@ -7692,15 +7888,14 @@ function beDrawShapeOn(ctx,from,to,shape,size,color){
 function beCompositePage(idx,cb){
   const p=bePage(idx);if(!p){if(cb)cb(null);return}
   const out=document.createElement('canvas');out.width=794;out.height=1123;const octx=out.getContext('2d');
-  octx.fillStyle=p.bg;octx.fillRect(0,0,794,1123);
+  octx.fillStyle=p.bg||'#000000';octx.fillRect(0,0,794,1123);
   const drawAfterBg=()=>{
-    const drawLines=()=>{octx.strokeStyle=p.bg==='#FFFFFF'?'rgba(0,0,0,.18)':'rgba(255,255,255,.20)';octx.lineWidth=1.2;octx.beginPath();if(p.bgType==='lined'){for(let y=56;y<1123;y+=56){octx.moveTo(0,y);octx.lineTo(794,y)}octx.stroke()}if(p.bgType==='grid'){for(let x=0;x<794;x+=40){octx.moveTo(x,0);octx.lineTo(x,1123)}for(let y=0;y<1123;y+=40){octx.moveTo(0,y);octx.lineTo(794,y)}octx.stroke()}};
-    drawLines();
-  const load=(src,next)=>{if(!src){next();return}const im=new Image();im.onload=()=>{octx.drawImage(im,0,0);next()};im.src=src};
-  load(p.highImg,()=>load(p.penImg,()=>{
-    (p.texts||[]).forEach(t=>{octx.save();octx.fillStyle=t.color;octx.font=(t.bold?'900 ':'400 ')+t.size+'px Cairo, sans-serif';octx.textBaseline='top';const lines=String(t.text).split('\n');lines.forEach((ln,i)=>octx.fillText(ln,t.x,t.y+i*(t.size*1.35)));octx.restore()});
-    if(cb)cb(out);
-  }));
+    beDrawBgPattern(octx,p.bgType||'lined',p.bg||'#000000');
+    const drawImg=(src,done)=>{if(!src){done();return}const im=new Image();im.onload=()=>{octx.drawImage(im,0,0,794,1123);done()};im.onerror=done;im.src=src};
+    drawImg(p.highImg,()=>drawImg(p.penImg,()=>{
+      (p.texts||[]).forEach(t=>{octx.save();octx.font=`${t.bold?'700':'400'} ${t.size||22}px Cairo,sans-serif`;octx.fillStyle=t.color||'#fff';octx.fillText(t.text||'',t.x||0,(t.y||0)+(t.size||22));octx.restore()});
+      if(cb)cb(out);
+    }));
   };
   if(p.bgImage){const bi=new Image();bi.onload=()=>{beDrawBgImageOn(octx,bi);drawAfterBg()};bi.onerror=drawAfterBg;bi.src=p.bgImage;}else{drawAfterBg();}
 }
@@ -10964,13 +11159,7 @@ function buildBookExportHtml(b, isEbook){
     if(shape === 'line'){
       ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.lineTo(to.x, to.y); ctx.stroke();
     } else if(shape === 'arrow'){
-      const dx=to.x-from.x, dy=to.y-from.y, head=Math.max(16, size*3.8), ang=Math.atan2(dy,dx);
-      ctx.beginPath(); ctx.moveTo(from.x,from.y); ctx.lineTo(to.x,to.y); ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(to.x,to.y);
-      ctx.lineTo(to.x - head*Math.cos(ang-Math.PI/6), to.y - head*Math.sin(ang-Math.PI/6));
-      ctx.lineTo(to.x - head*Math.cos(ang+Math.PI/6), to.y - head*Math.sin(ang+Math.PI/6));
-      ctx.closePath(); ctx.fill();
+      window.miqatDrawProArrow(ctx, from, to, size, color);
     } else if(shape === 'rect'){
       ctx.strokeRect(Math.min(from.x,to.x), Math.min(from.y,to.y), Math.abs(to.x-from.x), Math.abs(to.y-from.y));
     } else if(shape === 'ellipse'){
@@ -19214,13 +19403,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(shape === 'line'){
       ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
     }else if(shape === 'arrow'){
-      ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-      const ang = Math.atan2(b.y - a.y, b.x - a.x);
-      const head = Math.max(12, size * 3.5);
-      ctx.moveTo(b.x, b.y);
-      ctx.lineTo(b.x - head * Math.cos(ang - Math.PI/6), b.y - head * Math.sin(ang - Math.PI/6));
-      ctx.moveTo(b.x, b.y);
-      ctx.lineTo(b.x - head * Math.cos(ang + Math.PI/6), b.y - head * Math.sin(ang + Math.PI/6));
+      ctx.restore(); window.miqatDrawProArrow(ctx, a, b, size, color); return;
     }else if(shape === 'rect'){
       ctx.rect(a.x, a.y, b.x - a.x, b.y - a.y);
     }else if(shape === 'ellipse'){
@@ -20276,10 +20459,39 @@ document.addEventListener('DOMContentLoaded',()=>{
       cv.appendChild(inner);
       const meta = document.createElement('div');
       meta.className = 'slsThumbMeta';
-      meta.innerHTML = `<span>${i + 1}</span><div class="slsThumbActs"><button type="button" data-up="${i}" title="لأعلى">▲</button><button type="button" data-dn="${i}" title="لأسفل">▼</button></div>`;
+      meta.innerHTML = `<span>${i + 1}</span><div class="slsThumbActs"><button type="button" class="slsThumbArrow" data-tree="${i}" title="عرض خطوات الشريحة">▾</button><button type="button" data-up="${i}" title="لأعلى">▲</button><button type="button" data-dn="${i}" title="لأسفل">▼</button></div>`;
+      const tree = document.createElement('div');
+      tree.className = 'slsStepsTree' + (s._expanded ? ' open' : '');
+      (s.elements || []).forEach((it, si)=>{
+        const row = document.createElement('div');
+        row.className = 'slsStepItem' + (it.id === selectedElId ? ' active' : '');
+        const ico = it.type==='image' ? '🖼' : (it.type==='table' ? '⊞' : (it.type==='shape' ? '▭' : 'T'));
+        const nm = it.type==='image' ? 'صورة' : (it.type==='table' ? 'جدول' : (String(it.text||'').trim().slice(0,14) || 'عنصر'));
+        row.innerHTML = `<span>${ico}</span><span class="stLabel">${si+1}. ${nm}</span><span class="stBadge">${it.animIn&&it.animIn!=='none'?'✨':''}</span>`;
+        row.addEventListener('click', ev=>{
+          ev.stopPropagation();
+          activeSlideIdx = i;
+          selectedElId = it.id;
+          renderStage();
+          document.getElementById('slsInsp')?.classList.add('open');
+        });
+        tree.appendChild(row);
+      });
+      if(!s.elements || !s.elements.length){
+        tree.innerHTML = '<div style="font-size:10px;color:#64748B;text-align:center;padding:3px">لا توجد خطوات</div>';
+      }
       card.appendChild(cv);
       card.appendChild(meta);
+      card.appendChild(tree);
       card.addEventListener('click', e=>{
+        const trBtn = e.target.closest('[data-tree]');
+        if(trBtn){
+          e.stopPropagation();
+          s._expanded = !s._expanded;
+          tree.classList.toggle('open', s._expanded);
+          trBtn.textContent = s._expanded ? '▴' : '▾';
+          return;
+        }
         const up = e.target.closest('[data-up]');
         const dn = e.target.closest('[data-dn]');
         if(up){
@@ -20355,6 +20567,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   window.miqatOpenSlidesStudio = function(id){
     ensureShell();
     deckId = id || 'default_slides_deck';
+    window.miqatSlidesDeckRef = deck;
     const all = loadAllDecks();
     let existing = all[deckId];
     let boardTitle = 'عرض تقديمي جديد';
@@ -20380,6 +20593,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     undoStack = []; redoStack = [];
     el('slidesStudio').classList.add('open');
     el('slidesStudio').setAttribute('aria-hidden','false');
+    window.miqatSlidesDeckRef = deck;
     renderStage();
   };
 
@@ -20736,6 +20950,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
   }
 
+  window.miqatForceRenderSlides = renderStage;
   window.miqatSlidesInkApi = {
     getCurrentSlide: ()=> curSlide(),
     saveInk: (hiUrl, pnUrl)=>{
@@ -21285,12 +21500,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     ctx.strokeStyle = col; ctx.lineWidth = sz; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath();
     if(shape === 'line'){ ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
-    else if(shape === 'arrow'){
-      ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-      const ang = Math.atan2(b.y-a.y, b.x-a.x), hd = Math.max(12, sz*3.2);
-      ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - hd*Math.cos(ang-Math.PI/6), b.y - hd*Math.sin(ang-Math.PI/6));
-      ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - hd*Math.cos(ang+Math.PI/6), b.y - hd*Math.sin(ang+Math.PI/6));
-    }else if(shape === 'rect'){
+    else if(shape === 'arrow'){ ctx.restore(); window.miqatDrawProArrow(ctx, a, b, sz, col); return; }else if(shape === 'rect'){
       ctx.rect(a.x, a.y, b.x-a.x, b.y-a.y);
     }else if(shape === 'ellipse'){
       ctx.ellipse((a.x+b.x)/2, (a.y+b.y)/2, Math.max(1,Math.abs(b.x-a.x)/2), Math.max(1,Math.abs(b.y-a.y)/2), 0, 0, Math.PI*2);
@@ -21383,6 +21593,642 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireV53);
   else wireV53();
+})();
+
+
+
+/* ===== v54 Master Controller: Steps Tree, 36 Animations, AutoPlay, Presenter Camera, Table, Image Controls, Pages Duplicate/ZIP/PDF ===== */
+(function(){
+  const el = id => document.getElementById(id);
+
+  // ---- Reparent #recPagesModal to document.body so it ALWAYS opens on top ----
+  const pm = el('recPagesModal');
+  if(pm && pm.parentElement !== document.body) document.body.appendChild(pm);
+
+  // ---- Enhance #recPagesModal thumbnails with Duplicate (⧉) button & add PDF / ZIP export for selected pages ----
+  function getBoardPagesRef(){
+    try{
+      if(typeof pages !== 'undefined' && Array.isArray(pages)) return pages;
+    }catch{}
+    return [];
+  }
+  function getSelectedPages(){
+    const list = getBoardPagesRef();
+    try{
+      if(typeof selectedPageIds !== 'undefined' && selectedPageIds.size > 0){
+        const picked = [];
+        list.forEach((p, idx)=>{ if(selectedPageIds.has(p.id)) picked.push({ p, num: idx + 1 }); });
+        if(picked.length) return picked;
+      }
+    }catch{}
+    return list.map((p, idx)=>({ p, num: idx + 1 }));
+  }
+
+  function renderPageCompositeCanvas(p){
+    const w = p.bgCv?.width || 794, h = p.bgCv?.height || 1123;
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = (typeof recBoardBg !== 'undefined' && recBoardBg) || '#0B0F1A';
+    ctx.fillRect(0, 0, w, h);
+    if(p.bgCv) ctx.drawImage(p.bgCv, 0, 0, w, h);
+    if(p.highCv) ctx.drawImage(p.highCv, 0, 0, w, h);
+    if(p.penCv) ctx.drawImage(p.penCv, 0, 0, w, h);
+    return cv;
+  }
+
+  // Export selected pages as ONE .zip with exact board page numbers (page-1.png, page-3.png...)
+  el('recPagesExportZipSelBtn')?.addEventListener('click', async ()=>{
+    const items = getSelectedPages();
+    if(!items.length){ if(typeof toast==='function') toast('لا توجد صفحات للتصدير'); return; }
+    if(typeof buildZipBlob !== 'function'){ if(typeof toast==='function') toast('دالة ZIP غير متوفرة'); return; }
+    const entries = [];
+    for(const { p, num } of items){
+      const cv = renderPageCompositeCanvas(p);
+      const blob = await new Promise(res=> cv.toBlob(res, 'image/png'));
+      const buf = new Uint8Array(await blob.arrayBuffer());
+      entries.push({ name: `page-${num}.png`, data: buf });
+    }
+    const zipBlob = buildZipBlob(entries);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(zipBlob);
+    a.download = `miqat-pages-${entries.length}.zip`;
+    a.click();
+    setTimeout(()=> URL.revokeObjectURL(a.href), 2000);
+    if(typeof toast==='function') toast(`تم تحميل ${entries.length} صفحة كملف ZIP ✅`);
+  });
+
+  // Export selected pages as clean print-ready PDF
+  el('recPagesExportPdfSelBtn')?.addEventListener('click', ()=>{
+    const items = getSelectedPages();
+    if(!items.length){ if(typeof toast==='function') toast('لا توجد صفحات للتصدير'); return; }
+    const imgsHtml = items.map(({ p, num })=>{
+      const url = renderPageCompositeCanvas(p).toDataURL('image/jpeg', 0.92);
+      return `<div class="pg"><img src="${url}" alt="Page ${num}"></div>`;
+    }).join('');
+    const win = window.open('', '_blank');
+    if(!win){ if(typeof toast==='function') toast('اسمح بالنوافذ المنبثقة لتصدير PDF'); return; }
+    win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Miqat Pages PDF</title><style>@page{margin:0}body{margin:0;background:#fff}.pg{page-break-after:always;display:flex;align-items:center;justify-content:center;width:100vw;height:100vh}.pg:last-child{page-break-after:auto}img{max-width:100%;max-height:100%;object-fit:contain}</style></head><body>${imgsHtml}<script>onload=()=>setTimeout(()=>print(),250)<\/script></body></html>`);
+    win.document.close();
+  });
+
+  // Inject Duplicate button (⧉) on every card in #recPagesGrid
+  const grid = el('recPagesGrid');
+  if(grid){
+    const gObs = new MutationObserver(()=>{
+      grid.querySelectorAll('.recPgThumb').forEach((card, idx)=>{
+        const acts = card.querySelector('.recPgThumbActs');
+        if(!acts || acts.querySelector('.dupBtn')) return;
+        const dup = document.createElement('button');
+        dup.type = 'button';
+        dup.className = 'recPgIconBtn dupBtn';
+        dup.title = 'تكرار الصفحة';
+        dup.textContent = '⧉';
+        dup.addEventListener('click', e=>{
+          e.stopPropagation();
+          const list = getBoardPagesRef();
+          const src = list[idx];
+          if(!src || typeof addPage !== 'function') return;
+          const newPg = addPage(src.sizeKey || 'a4', false);
+          if(newPg){
+            ['bgCv','highCv','penCv'].forEach(k=>{
+              if(src[k] && newPg[k]){
+                newPg[k].width = src[k].width;
+                newPg[k].height = src[k].height;
+                newPg[k].getContext('2d').drawImage(src[k], 0, 0);
+              }
+            });
+            if(typeof renderPagesModal === 'function') renderPagesModal();
+            if(typeof toast === 'function') toast(`تم تكرار الصفحة ${idx + 1} ⧉`);
+          }
+        });
+        acts.prepend(dup);
+      });
+    });
+    gObs.observe(grid, { childList:true });
+  }
+
+  // ---- Slides Studio v54 Enhancements ----
+  let _presAutoTimer = null;
+  let _presAutoOn = false;
+  const _expandedSlides = new Set();
+
+  function getDeckRef(){ return window.miqatSlidesDeckRef || null; }
+  function getCurEl(){
+    if(!window.miqatSlidesInkApi) return null;
+    const s = window.miqatSlidesInkApi.getCurrentSlide();
+    const sel = document.querySelector('#slsStage .slsEl.selected');
+    if(!s || !sel) return null;
+    return s.elements.find(x => x.id === sel.dataset.elId) || null;
+  }
+
+  function applyImageExtrasToNode(node, item){
+    if(!node || item.type !== 'image') return;
+    const img = node.querySelector('img'); if(!img) return;
+    img.style.objectFit = item.imgFit || 'contain';
+    img.style.filter = (item.imgFilter && item.imgFilter !== 'none') ? item.imgFilter : '';
+    const sx = item.flipX ? -1 : 1, sy = item.flipY ? -1 : 1;
+    img.style.transform = (sx !== 1 || sy !== 1) ? `scale(${sx},${sy})` : '';
+    node.style.boxShadow = item.imgShadow ? '0 14px 36px rgba(0,0,0,.55)' : '';
+  }
+
+  function playAnimOnNode(node, item){
+    if(!node || !item) return;
+    const aIn = item.animIn || 'none';
+    const aLoop = item.animLoop || 'none';
+    const aOut = item.animOut || 'none';
+    const dur = Math.max(0.1, Number(item.animDur) || 0.6);
+    const delay = Math.max(0, Number(item.animDelay) || 0);
+    const exitAfter = Math.max(0, Number(item.animExitAfter) || 0);
+    node.style.animation = 'none';
+    void node.offsetWidth;
+    const parts = [];
+    if(aIn !== 'none') parts.push(`animIn_${aIn} ${dur}s cubic-bezier(.22,1,.36,1) ${delay}s both`);
+    if(aLoop !== 'none') parts.push(`animLoop_${aLoop} 2.4s ease-in-out ${delay + (aIn!=='none'?dur:0)}s infinite`);
+    if(aOut !== 'none' && exitAfter > 0) parts.push(`animOut_${aOut} ${dur}s ease ${delay + exitAfter}s forwards`);
+    if(parts.length) node.style.animation = parts.join(', ');
+  }
+
+  function syncExtraInspector(){
+    const it = getCurEl();
+    const s = window.miqatSlidesInkApi?.getCurrentSlide?.();
+    if(s){
+      const ad = el('slsAutoDur'); if(ad && document.activeElement !== ad) ad.value = s.autoDuration || 0;
+    }
+    const d = getDeckRef();
+    if(d && el('slsAutoPlayChk')) el('slsAutoPlayChk').checked = !!d.autoPlay;
+
+    const imgGrp = el('slsImgPropsGroup');
+    if(imgGrp) imgGrp.style.display = (it && it.type === 'image') ? 'flex' : 'none';
+    if(it && it.type === 'image'){
+      el('slsImgFit').value = it.imgFit || 'contain';
+      el('slsImgFilter').value = it.imgFilter || 'none';
+      el('slsImgFlipX').classList.toggle('active', !!it.flipX);
+      el('slsImgFlipY').classList.toggle('active', !!it.flipY);
+      el('slsImgShadow').classList.toggle('active', !!it.imgShadow);
+    }
+    if(it){
+      el('slsAnimIn').value = it.animIn || 'none';
+      el('slsAnimLoop').value = it.animLoop || 'none';
+      el('slsAnimOut').value = it.animOut || 'none';
+      el('slsAnimDur').value = it.animDur ?? 0.6;
+      el('slsAnimDelay').value = it.animDelay ?? 0;
+      el('slsAnimExitAfter').value = it.animExitAfter ?? 0;
+    }
+  }
+
+  // Wire image extra controls + animation controls
+  ['slsImgFit','slsImgFilter'].forEach(id=>{
+    el(id)?.addEventListener('change', e=>{
+      const it = getCurEl(); if(!it) return;
+      it[id==='slsImgFit'?'imgFit':'imgFilter'] = e.target.value;
+      const n = document.querySelector(`#slsStage .slsEl[data-el-id="${it.id}"]`);
+      if(n) applyImageExtrasToNode(n, it);
+    });
+  });
+  [['slsImgFlipX','flipX'],['slsImgFlipY','flipY'],['slsImgShadow','imgShadow']].forEach(([id,key])=>{
+    el(id)?.addEventListener('click', ()=>{
+      const it = getCurEl(); if(!it) return;
+      it[key] = !it[key];
+      el(id)?.classList.toggle('active', !!it[key]);
+      const n = document.querySelector(`#slsStage .slsEl[data-el-id="${it.id}"]`);
+      if(n) applyImageExtrasToNode(n, it);
+    });
+  });
+  el('slsImgReplaceBtn')?.addEventListener('click', ()=> el('slsImgInput')?.click());
+
+  [['slsAnimIn','animIn'],['slsAnimLoop','animLoop'],['slsAnimOut','animOut'],['slsAnimDur','animDur'],['slsAnimDelay','animDelay'],['slsAnimExitAfter','animExitAfter']].forEach(([id,key])=>{
+    el(id)?.addEventListener('change', e=>{
+      const it = getCurEl(); if(!it) return;
+      it[key] = (id.includes('Dur')||id.includes('Delay')||id.includes('ExitAfter')) ? Number(e.target.value)||0 : e.target.value;
+      const n = document.querySelector(`#slsStage .slsEl[data-el-id="${it.id}"]`);
+      if(n && key.startsWith('anim')) playAnimOnNode(n, it);
+    });
+  });
+  el('slsAnimPreviewBtn')?.addEventListener('click', ()=>{
+    const it = getCurEl(); if(!it) return;
+    const n = document.querySelector(`#slsStage .slsEl[data-el-id="${it.id}"]`);
+    if(n) playAnimOnNode(n, it);
+  });
+
+  // Slide auto-timer & table insert
+  el('slsAutoDur')?.addEventListener('input', e=>{
+    const s = window.miqatSlidesInkApi?.getCurrentSlide?.();
+    if(s) s.autoDuration = Math.max(0, Number(e.target.value)||0);
+  });
+  el('slsAutoPlayChk')?.addEventListener('change', e=>{
+    const d = getDeckRef(); if(d) d.autoPlay = e.target.checked;
+  });
+
+  el('slsAddTableBtn')?.addEventListener('click', ()=>{
+    const s = window.miqatSlidesInkApi?.getCurrentSlide?.(); if(!s) return;
+    const tbl = {
+      id:'sl_' + Math.random().toString(36).slice(2,9),
+      type:'table', x:160, y:150, w:640, h:240,
+      rows:3, cols:3,
+      cells:[['العمود 1','العمود 2','العمود 3'],['قيمة','قيمة','قيمة'],['قيمة','قيمة','قيمة']],
+      font:"'Cairo',sans-serif", size:20, bold:false, color:'#F8FAFC', fill:'rgba(15,23,42,.55)',
+      borderCol:'#38BDF8', borderW:1, radius:10, opacity:100
+    };
+    s.elements.push(tbl);
+    window.miqatForceRenderSlides?.();
+    if(typeof toast==='function') toast('تم إدراج جدول — اضغط على أي خلية لتعديلها ⊞');
+  });
+
+  // Keep Camera 2 (#recPane2) visible on top of fullscreen Presenter Mode!
+  function syncPresenterCamera(on){
+    const cam = el('recPane2');
+    if(!cam) return;
+    cam.classList.toggle('pip-over-presenter', !!on);
+  }
+  const pres = el('slsPresenter');
+  if(pres){
+    const pObs = new MutationObserver(()=>{
+      const open = pres.classList.contains('open');
+      syncPresenterCamera(open);
+      if(!open && _presAutoTimer){ clearTimeout(_presAutoTimer); _presAutoTimer = null; _presAutoOn = false; }
+      if(open){
+        // Play element entrance/loop/exit animations on current presented slide!
+        const st = el('slsPresStage');
+        const s = window.miqatSlidesInkApi?.getCurrentSlide?.();
+        if(st && s){
+          st.querySelectorAll(':scope > div').forEach((node, idx)=>{
+            const it = s.elements[idx];
+            if(it){ applyImageExtrasToNode(node, it); playAnimOnNode(node, it); }
+          });
+        }
+      }
+    });
+    pObs.observe(pres, { attributes:true, attributeFilter:['class'] });
+  }
+  el('slsPresCamBtn')?.addEventListener('click', ()=>{
+    const cam = el('recPane2'); if(!cam) return;
+    cam.style.display = (cam.style.display === 'none') ? '' : 'none';
+  });
+  el('slsPresAutoBtn')?.addEventListener('click', ()=>{
+    _presAutoOn = !_presAutoOn;
+    const btn = el('slsPresAutoBtn');
+    if(btn) btn.textContent = _presAutoOn ? '⏸ إيقاف' : '▶ تلقائي';
+    if(_presAutoTimer){ clearTimeout(_presAutoTimer); _presAutoTimer = null; }
+    if(!_presAutoOn) return;
+    const tick = ()=>{
+      if(!_presAutoOn || !pres?.classList.contains('open')) return;
+      const s = window.miqatSlidesInkApi?.getCurrentSlide?.();
+      const sec = Math.max(2, Number(s?.autoDuration) || 4);
+      _presAutoTimer = setTimeout(()=>{
+        el('slsPresNext')?.click();
+        tick();
+      }, sec * 1000);
+    };
+    tick();
+  });
+
+  // Sync extra inspector whenever user clicks elements on stage
+  el('slsStage')?.addEventListener('click', ()=> setTimeout(syncExtraInspector, 25));
+  el('slsStage')?.addEventListener('pointerup', ()=> setTimeout(syncExtraInspector, 25));
+
+  // Keep image extras applied whenever stage re-renders
+  const stEl = el('slsStage');
+  if(stEl){
+    const sObs = new MutationObserver(()=>{
+      const s = window.miqatSlidesInkApi?.getCurrentSlide?.();
+      if(!s) return;
+      stEl.querySelectorAll('.slsEl').forEach(node=>{
+        const it = s.elements.find(x => x.id === node.dataset.elId);
+        if(!it) return;
+        if(it.type === 'image') applyImageExtrasToNode(node, it);
+        if(it.type === 'table' && !node.querySelector('table')){
+          const c = node.querySelector('.slsElContent');
+          if(c){
+            c.innerHTML = '';
+            c.style.padding = '0';
+            const tb = document.createElement('table');
+            tb.className = 'slsTable';
+            (it.cells || [['1','2'],['3','4']]).forEach((row, ri)=>{
+              const tr = document.createElement('tr');
+              row.forEach((cell, ci)=>{
+                const td = document.createElement('td');
+                td.textContent = cell;
+                td.contentEditable = 'true';
+                td.addEventListener('input', ()=>{ it.cells[ri][ci] = td.textContent; });
+                tr.appendChild(td);
+              });
+              tb.appendChild(tr);
+            });
+            c.appendChild(tb);
+          }
+        }
+      });
+    });
+    sObs.observe(stEl, { childList:true });
+  }
+})();
+
+
+
+/* ===== v55: Pro Vector Arrow Engine (proportional to pen width, notched filled head, zero cap poke-through) ===== */
+window.miqatDrawProArrow = function(ctx, a, b, sz, col){
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const dist = Math.hypot(dx, dy);
+  if(dist < 1) return;
+  const w = Math.max(1, Number(sz) || 4);
+  const ang = Math.atan2(dy, dx);
+  // Head scales cleanly with stroke width, capped so tiny drags still look sharp!
+  const idealHead = Math.min(56, Math.max(13, w * 3.8 + 5));
+  const headLen = Math.min(idealHead, dist * 0.65);
+  const halfW = headLen * 0.46;
+  const notch = headLen * 0.78;
+  const shaftEndDist = Math.max(0, dist - notch * 0.92);
+  const ex = a.x + Math.cos(ang) * shaftEndDist;
+  const ey = a.y + Math.sin(ang) * shaftEndDist;
+
+  ctx.save();
+  ctx.strokeStyle = col;
+  ctx.fillStyle = col;
+  ctx.lineWidth = w;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // Crisp shaft ending strictly inside the arrowhead notch
+  if(shaftEndDist > 0.5){
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(ex, ey);
+    ctx.stroke();
+  }
+
+  // Filled modern notched arrowhead (Keynote / GoodNotes / Excalidraw feel)
+  const ux = Math.cos(ang), uy = Math.sin(ang);
+  const px = -uy, py = ux;
+  const tipX = b.x, tipY = b.y;
+  const leftX  = b.x - ux * headLen + px * halfW;
+  const leftY  = b.y - uy * headLen + py * halfW;
+  const rightX = b.x - ux * headLen - px * halfW;
+  const rightY = b.y - uy * headLen - py * halfW;
+  const midX   = b.x - ux * notch;
+  const midY   = b.y - uy * notch;
+
+  ctx.beginPath();
+  ctx.moveTo(tipX, tipY);
+  ctx.lineTo(leftX, leftY);
+  ctx.lineTo(midX, midY);
+  ctx.lineTo(rightX, rightY);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+};
+
+
+/* ===== v55: Enable Full Lasso Selection (Move/Copy/Cut/Paste/Recolor/Delete) Right On Top Of Pro Slides! ===== */
+(function(){
+  const W = 960, H = 540;
+  const el = id => document.getElementById(id);
+
+  function saveSlideInkNow(){
+    const hi = el('slsInkHighCv'), pn = el('slsInkPenCv');
+    if(!hi || !pn || !window.miqatSlidesInkApi) return;
+    const isBlank = cv => {
+      const d = cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
+      for(let i=3;i<d.length;i+=24){ if(d[i]!==0) return false; }
+      return true;
+    };
+    window.miqatSlidesInkApi.saveInk(
+      isBlank(hi) ? '' : hi.toDataURL('image/png'),
+      isBlank(pn) ? '' : pn.toDataURL('image/png')
+    );
+  }
+  function cropRect(offCv, bbox){
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(bbox.w));
+    c.height = Math.max(1, Math.round(bbox.h));
+    c.getContext('2d').drawImage(offCv, bbox.x, bbox.y, bbox.w, bbox.h, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  }
+  function tintCanvas(offCv, color){
+    if(!offCv) return;
+    const t = document.createElement('canvas'); t.width = offCv.width; t.height = offCv.height;
+    const tx = t.getContext('2d');
+    tx.drawImage(offCv, 0, 0);
+    tx.globalCompositeOperation = 'source-in';
+    tx.fillStyle = color;
+    tx.fillRect(0, 0, t.width, t.height);
+    const ox = offCv.getContext('2d');
+    ox.clearRect(0, 0, offCv.width, offCv.height);
+    ox.drawImage(t, 0, 0);
+  }
+  function additivePaste(clip, penCv, highCv, cx, cy, cb){
+    if(!clip) return;
+    const x = Math.round(cx - clip.w/2), y = Math.round(cy - clip.h/2);
+    let left = 2; const done = ()=>{ if(--left <= 0 && cb) cb(); };
+    const go = (cv, url)=>{
+      if(!url){ done(); return; }
+      const im = new Image();
+      im.onload = ()=>{ const ctx = cv.getContext('2d'); ctx.save(); ctx.globalCompositeOperation='source-over'; ctx.drawImage(im, x, y); ctx.restore(); done(); };
+      im.onerror = done; im.src = url;
+    };
+    go(highCv, clip.highUrl); go(penCv, clip.penUrl);
+  }
+
+  function wireSlidesLasso(){
+    const stage = el('slsStage');
+    const tp = el('slsInkTempCv');
+    const penCv = el('slsInkPenCv');
+    const highCv = el('slsInkHighCv');
+    const svg = el('recLassoSvg');
+    const poly = el('recLassoPoly');
+    const ov = el('recLassoOverlay');
+    const frame = el('recLassoFrame');
+    const bar = el('recLassoBar');
+    const pasteBtn = el('rlPasteBtn');
+    if(!stage || !tp || !penCv || !highCv || !svg || !poly || !ov || !frame || !bar) return;
+
+    let drawing = false, dragging = false, dragLast = null, sel = null;
+
+    function isSlidesSelectActive(){
+      const inSlides = el('recSlidesModeWrap')?.classList.contains('active');
+      const tool = document.querySelector('#recToolPill .rec-tool.active')?.getAttribute('data-rtool');
+      return !!(inSlides && tool === 'select');
+    }
+    // Keep #slsInkTempCv interactive when Lasso is selected in Slides mode!
+    function syncCursor(){
+      if(isSlidesSelectActive()){
+        stage.classList.add('ink-active');
+        tp.style.pointerEvents = 'auto';
+        tp.style.cursor = 'crosshair';
+      }else if(el('recSlidesModeWrap')?.classList.contains('active')){
+        tp.style.pointerEvents = '';
+        tp.style.cursor = '';
+        if(sel) closeSel(true);
+      }
+    }
+    document.querySelectorAll('#recToolPill .rec-tool').forEach(b=> b.addEventListener('click', ()=> setTimeout(syncCursor, 20)));
+    new MutationObserver(syncCursor).observe(el('recSlidesModeWrap') || document.body, { attributes:true, attributeFilter:['class'] });
+
+    function toSlide(e){
+      const r = tp.getBoundingClientRect();
+      return { x:(e.clientX - r.left) * (W / Math.max(1, r.width)), y:(e.clientY - r.top) * (H / Math.max(1, r.height)) };
+    }
+    function ensureExtracted(){
+      if(!sel || sel.extracted) return;
+      const mk = src => {
+        const c = document.createElement('canvas'); c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        ctx.save(); ctx.beginPath(); ctx.moveTo(sel.pts[0].x, sel.pts[0].y);
+        sel.pts.forEach(q=> ctx.lineTo(q.x, q.y)); ctx.closePath(); ctx.clip();
+        ctx.drawImage(src, 0, 0); ctx.restore();
+        return c;
+      };
+      sel.penOff = mk(penCv); sel.highOff = mk(highCv);
+      const erase = cv => {
+        const ctx = cv.getContext('2d');
+        ctx.save(); ctx.globalCompositeOperation='destination-out';
+        ctx.beginPath(); ctx.moveTo(sel.pts[0].x, sel.pts[0].y);
+        sel.pts.forEach(q=> ctx.lineTo(q.x, q.y)); ctx.closePath(); ctx.fill(); ctx.restore();
+      };
+      erase(penCv); erase(highCv);
+      const fd = document.createElement('div');
+      fd.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:63';
+      stage.appendChild(fd);
+      const fh = document.createElement('canvas'); fh.width=W; fh.height=H; fh.style.cssText='position:absolute;inset:0;width:960px;height:540px';
+      const fp = document.createElement('canvas'); fp.width=W; fp.height=H; fp.style.cssText='position:absolute;inset:0;width:960px;height:540px';
+      fd.appendChild(fh); fd.appendChild(fp);
+      sel.floatDiv = fd; sel.floatHigh = fh; sel.floatPen = fp; sel.extracted = true;
+    }
+    function drawFloat(){
+      if(!sel || !sel.extracted) return;
+      const hc = sel.floatHigh.getContext('2d'), pc = sel.floatPen.getContext('2d');
+      hc.clearRect(0,0,W,H); pc.clearRect(0,0,W,H);
+      hc.save(); hc.translate(sel.dx, sel.dy); hc.drawImage(sel.highOff, 0, 0); hc.restore();
+      pc.save(); pc.translate(sel.dx, sel.dy); pc.drawImage(sel.penOff, 0, 0); pc.restore();
+    }
+    function showOverlay(){
+      if(!sel || !sel.bbox) return;
+      const r = tp.getBoundingClientRect();
+      const sx = r.width / W, sy = r.height / H;
+      const bx = r.left + (sel.bbox.x + sel.dx) * sx, by = r.top + (sel.bbox.y + sel.dy) * sy;
+      const bw = Math.max(24, sel.bbox.w * sx), bh = Math.max(24, sel.bbox.h * sy);
+      frame.style.left = bx+'px'; frame.style.top = by+'px'; frame.style.width = bw+'px'; frame.style.height = bh+'px';
+      if(pasteBtn) pasteBtn.style.display = window.miqatDrawClipboard ? 'inline-flex' : 'none';
+      const barW = bar.offsetWidth || 320, barH = bar.offsetHeight || 40;
+      let lx = bx + bw/2 - barW/2, ly = by - barH - 10;
+      if(ly < 10) ly = by + bh + 10;
+      bar.style.left = Math.max(8, Math.min(window.innerWidth - barW - 8, lx)) + 'px';
+      bar.style.top  = Math.max(8, Math.min(window.innerHeight - barH - 8, ly)) + 'px';
+      ov.classList.add('show');
+    }
+    function closeSel(commit){
+      if(!sel) return;
+      const s = sel; sel = null;
+      if(s.extracted && commit){
+        const pc = penCv.getContext('2d'), hc = highCv.getContext('2d');
+        pc.save(); pc.globalCompositeOperation='source-over'; pc.translate(s.dx, s.dy); pc.drawImage(s.penOff, 0, 0); pc.restore();
+        hc.save(); hc.globalCompositeOperation='source-over'; hc.translate(s.dx, s.dy); hc.drawImage(s.highOff, 0, 0); hc.restore();
+      }
+      s.floatDiv?.remove();
+      ov.classList.remove('show');
+      poly.setAttribute('points', '');
+      saveSlideInkNow();
+    }
+
+    tp.addEventListener('pointerdown', e=>{
+      if(!isSlidesSelectActive() || e.button !== 0) return;
+      e.preventDefault(); e.stopPropagation();
+      if(sel) closeSel(true);
+      drawing = true;
+      const p = toSlide(e);
+      sel = { isSlide:true, pts:[p], cpts:[[e.clientX,e.clientY]], bbox:null, dx:0, dy:0, extracted:false };
+      poly.setAttribute('points', `${e.clientX},${e.clientY}`);
+      tp.setPointerCapture?.(e.pointerId);
+    }, true);
+    window.addEventListener('pointermove', e=>{
+      if(dragging && sel && sel.isSlide){
+        const np = toSlide(e);
+        sel.dx += np.x - dragLast.x; sel.dy += np.y - dragLast.y; dragLast = np;
+        drawFloat(); showOverlay(); return;
+      }
+      if(!drawing || !sel || !sel.isSlide) return;
+      const p = toSlide(e);
+      const last = sel.pts[sel.pts.length - 1];
+      if(last && Math.hypot(last.x - p.x, last.y - p.y) < 3) return;
+      sel.pts.push(p); sel.cpts.push([e.clientX, e.clientY]);
+      poly.setAttribute('points', sel.cpts.map(q=>`${q[0]},${q[1]}`).join(' '));
+    });
+    window.addEventListener('pointerup', ()=>{
+      if(dragging && sel?.isSlide){ dragging = false; dragLast = null; return; }
+      if(!drawing || !sel || !sel.isSlide) return;
+      drawing = false; poly.setAttribute('points', '');
+      if(sel.pts.length < 4){
+        const p = sel.pts[0];
+        sel.bbox = { x:p.x-40, y:p.y-30, w:80, h:60 };
+        if(window.miqatDrawClipboard) showOverlay(); else sel = null;
+        return;
+      }
+      let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+      sel.pts.forEach(q=>{ minX=Math.min(minX,q.x); minY=Math.min(minY,q.y); maxX=Math.max(maxX,q.x); maxY=Math.max(maxY,q.y); });
+      sel.bbox = { x:minX, y:minY, w:Math.max(20, maxX-minX), h:Math.max(20, maxY-minY) };
+      showOverlay();
+    });
+
+    // Capture clicks on the shared floating bar when sel.isSlide is active
+    frame.addEventListener('pointerdown', e=>{
+      if(!sel || !sel.isSlide) return;
+      e.preventDefault(); e.stopPropagation();
+      ensureExtracted(); dragging = true; dragLast = toSlide(e);
+      frame.setPointerCapture?.(e.pointerId);
+    }, true);
+    el('rlMoveBtn')?.addEventListener('click', e=>{
+      if(!sel || !sel.isSlide) return;
+      e.stopImmediatePropagation(); ensureExtracted();
+      if(typeof toast==='function') toast('اسحب الإطار لتحريك التحديد فوق الشريحة ✥');
+    }, true);
+    el('rlCopyBtn')?.addEventListener('click', e=>{
+      if(!sel || !sel.isSlide) return;
+      e.stopImmediatePropagation(); ensureExtracted();
+      window.miqatDrawClipboard = { penUrl:cropRect(sel.penOff, sel.bbox), highUrl:cropRect(sel.highOff, sel.bbox), w:sel.bbox.w, h:sel.bbox.h };
+      closeSel(true);
+      if(typeof toast==='function') toast('تم النسخ 📋 ارسم تحديد في أي مكان واضغط لصق');
+    }, true);
+    el('rlCutBtn')?.addEventListener('click', e=>{
+      if(!sel || !sel.isSlide) return;
+      e.stopImmediatePropagation(); ensureExtracted();
+      window.miqatDrawClipboard = { penUrl:cropRect(sel.penOff, sel.bbox), highUrl:cropRect(sel.highOff, sel.bbox), w:sel.bbox.w, h:sel.bbox.h };
+      closeSel(false);
+      if(typeof toast==='function') toast('تم القص ✂️ ارسم تحديد في أي مكان واضغط لصق');
+    }, true);
+    el('rlPasteBtn')?.addEventListener('click', e=>{
+      if(!sel || !sel.isSlide || !window.miqatDrawClipboard) return;
+      e.stopImmediatePropagation();
+      const cx = sel.bbox.x + sel.bbox.w/2, cy = sel.bbox.y + sel.bbox.h/2;
+      closeSel(true);
+      additivePaste(window.miqatDrawClipboard, penCv, highCv, cx, cy, ()=>{
+        saveSlideInkNow();
+        if(typeof toast==='function') toast('تم اللصق فوق الشريحة بدون مسح ما تحته ✅');
+      });
+    }, true);
+    el('rlColorBtn')?.addEventListener('click', e=>{
+      if(!sel || !sel.isSlide) return;
+      e.stopImmediatePropagation(); ensureExtracted();
+      const pop = el('miqatRecolorPop'); if(!pop) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      pop.style.left = Math.min(window.innerWidth-220, Math.max(8, r.left)) + 'px';
+      pop.style.top  = Math.min(window.innerHeight-90, Math.max(8, r.bottom+8)) + 'px';
+      pop.classList.add('open');
+      const applyCol = c=>{ if(!sel?.isSlide) return; tintCanvas(sel.penOff, c); tintCanvas(sel.highOff, c); drawFloat(); };
+      pop.querySelectorAll('.rcSw').forEach(sw=> sw.onclick = ()=>{ applyCol(sw.getAttribute('data-rc')); pop.classList.remove('open'); });
+      const inp = el('miqatRecolorInput'); if(inp) inp.oninput = ev=> applyCol(ev.target.value);
+    }, true);
+    el('rlDelBtn')?.addEventListener('click', e=>{
+      if(!sel || !sel.isSlide) return;
+      e.stopImmediatePropagation(); ensureExtracted(); closeSel(false);
+      if(typeof toast==='function') toast('تم حذف التحديد 🗑');
+    }, true);
+    el('rlCloseBtn')?.addEventListener('click', e=>{
+      if(!sel || !sel.isSlide) return;
+      e.stopImmediatePropagation(); closeSel(true);
+    }, true);
+  }
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wireSlidesLasso);
+  else wireSlidesLasso();
 })();
 
 </script>
