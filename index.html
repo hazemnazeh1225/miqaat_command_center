@@ -13670,28 +13670,72 @@ function buildBookExportHtml(b, isEbook){
 
   /* ===== v65 Smart Adaptive Colors + Per-Tool Floating Popover ===== */
   const _normHex = c => String(c || '').trim().toUpperCase();
-  function adaptToolColorsForBg(newBg){
+  function _parseAnyRgb(str){
+    if(!str || typeof str !== 'string') return null;
+    const s = str.trim();
+    let m = s.match(/^#([0-9a-fA-F]{3})$/);
+    if(m){
+      const h = m[1];
+      return [parseInt(h[0]+h[0],16), parseInt(h[1]+h[1],16), parseInt(h[2]+h[2],16)];
+    }
+    m = s.match(/^#([0-9a-fA-F]{6})([0-9a-fA-F]{2})?$/);
+    if(m){
+      const h = m[1];
+      return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+    }
+    m = s.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+    if(m){
+      return [Number(m[1]), Number(m[2]), Number(m[3])];
+    }
+    return null;
+  }
+  function _invertNeutralShade(r, g, b, toBlack){
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    if(mx - mn > 45) return null; // preserve real colors (red, blue, pink, yellow, green...)
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    if(toBlack && lum >= 135) return [255 - r, 255 - g, 255 - b];
+    if(!toBlack && lum <= 120) return [255 - r, 255 - g, 255 - b];
+    return null;
+  }
+  function adaptToolColorsForBg(newBg, prevBg){
     const bg = _normHex(newBg);
+    const pbg = _normHex(prevBg || '');
     const isWhite = (bg === '#FFFFFF' || bg === '#FFF');
+    const wasWhite = (pbg === '#FFFFFF' || pbg === '#FFF');
     const isGreen = (bg === '#0F5132' || bg.startsWith('#0F5') || bg.startsWith('#1453'));
+    const shouldInvertToBlack = (!wasWhite && isWhite);
+    const shouldInvertToWhite = (wasWhite && !isWhite); // dark or green keeps white!
+
     const mapPen = (col)=>{
       const u = _normHex(col);
       if(isWhite){
-        if(u === '#FFFFFF' || u === '#F8FAFC' || u === '#FFF') return '#111827';
         if(u === '#F472B6') return '#EF4444';
         if(u === '#38BDF8') return '#3B82F6';
+        const rgb = _parseAnyRgb(col);
+        if(rgb){
+          const inv = _invertNeutralShade(rgb[0], rgb[1], rgb[2], true);
+          if(inv) return '#' + inv.map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+        }
         return col;
       }
       if(isGreen){
-        if(u === '#111827' || u === '#000000') return '#FFFFFF';
         if(u === '#EF4444') return '#F472B6';
         if(u === '#3B82F6') return '#38BDF8';
+        const rgb = _parseAnyRgb(col);
+        if(rgb){
+          const inv = _invertNeutralShade(rgb[0], rgb[1], rgb[2], false);
+          if(inv) return '#' + inv.map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+        }
         return col;
       }
       // Dark / Black board
-      if(u === '#111827' || u === '#000000') return '#FFFFFF';
       if(u === '#F472B6') return '#EF4444';
       if(u === '#38BDF8') return '#3B82F6';
+      const rgb = _parseAnyRgb(col);
+      if(rgb){
+        const inv = _invertNeutralShade(rgb[0], rgb[1], rgb[2], false);
+        if(inv) return '#' + inv.map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+      }
       return col;
     };
     recToolPrefs.pen.quick = _normQuick(recToolPrefs.pen.quick, _defaultRecPrefs.pen.quick).map(mapPen);
@@ -13699,11 +13743,53 @@ function buildBookExportHtml(b, isEbook){
     toolColorState.pen.quick = [...recToolPrefs.pen.quick];
     toolColorState.pen.current = recToolPrefs.pen.current;
 
-    // Keyboard text color auto-flip White <-> Black
+    // Keyboard text color auto-flip White <-> Black (Green stays White)
     const newTextCol = isWhite ? '#111827' : '#F8FAFC';
     toolColorState.text.current = newTextCol;
     toolColorState.text.quick[0] = newTextCol;
-    pages.forEach(p=>{ if(p.docEditor) p.docEditor.style.color = newTextCol; });
+
+    let anyPageChanged = false;
+    pages.forEach(p=>{
+      if(p.docEditor){
+        p.docEditor.style.color = newTextCol;
+        if(shouldInvertToBlack || shouldInvertToWhite){
+          const nodes = p.docEditor.querySelectorAll('[style*="color"], font[color]');
+          nodes.forEach(elNode=>{
+            const raw = elNode.style?.color || elNode.getAttribute('color') || '';
+            const rgb = _parseAnyRgb(raw);
+            if(!rgb) return;
+            const inv = _invertNeutralShade(rgb[0], rgb[1], rgb[2], shouldInvertToBlack);
+            if(inv){
+              const hex = '#' + inv.map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+              elNode.style.color = hex;
+              if(elNode.hasAttribute && elNode.hasAttribute('color')) elNode.setAttribute('color', hex);
+              anyPageChanged = true;
+            }
+          });
+        }
+      }
+      if((shouldInvertToBlack || shouldInvertToWhite) && p.penCtx && p.penCv && p.penCv.width > 0 && p.penCv.height > 0){
+        try{
+          const img = p.penCtx.getImageData(0, 0, p.penCv.width, p.penCv.height);
+          const d = img.data;
+          let changed = false;
+          for(let i = 0; i < d.length; i += 4){
+            if(d[i+3] <= 12) continue;
+            const inv = _invertNeutralShade(d[i], d[i+1], d[i+2], shouldInvertToBlack);
+            if(inv){
+              d[i] = inv[0]; d[i+1] = inv[1]; d[i+2] = inv[2];
+              changed = true;
+            }
+          }
+          if(changed){
+            p.penCtx.putImageData(img, 0, 0);
+            p.inkDirty = true;
+            anyPageChanged = true;
+          }
+        }catch(e){}
+      }
+    });
+    if(anyPageChanged && typeof scheduleBoardSave === 'function') scheduleBoardSave();
 
     saveRecToolPrefs();
     syncColorTriggers();

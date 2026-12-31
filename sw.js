@@ -1,5 +1,5 @@
-/* Miqat PWA Service Worker v5 (GitHub Pages & Offline-First Resilient) */
-const CACHE_NAME = 'miqat-pwa-v5';
+/* Miqat PWA Service Worker v6 (Instant Cache-First Open + Background Refresh) */
+const CACHE_NAME = 'miqat-pwa-v6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -42,15 +42,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Instant open from cache (Stale-While-Revalidate) so PWA launches immediately even on slow internet
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
-          return res;
-        })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html') || caches.match('./offline.html')))
+      caches.match(req).then((cached) => {
+        const net = fetch(req)
+          .then((res) => {
+            if (res && res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => cached || caches.match('./index.html') || caches.match('./offline.html'));
+        return cached || net;
+      })
     );
     return;
   }
