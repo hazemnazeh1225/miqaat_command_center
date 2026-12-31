@@ -11502,14 +11502,35 @@ function buildBookExportHtml(b, isEbook){
     high:   { size: 8, opacity: 0.35, current: '#FFE600', quick: ['#FFE600', '#4ADE80', '#FB7185'], activeIdx: 0 },
     eraser: { size: 6, opacity: 1.00 }
   };
+  const _isHex = c => typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(c.trim());
+  const _clampNum = (v, min, max, fb) => { const n = Number(v); return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fb; };
+  const _normQuick = (arr, fb) => (Array.isArray(arr) && arr.length === 3 && arr.every(_isHex)) ? arr.map(x => x.trim()) : [...fb];
   let recToolPrefs = (()=>{
     try{
       const saved = JSON.parse(localStorage.getItem(REC_PREFS_KEY) || 'null');
-      if(!saved) return JSON.parse(JSON.stringify(_defaultRecPrefs));
+      if(!saved || typeof saved !== 'object') return JSON.parse(JSON.stringify(_defaultRecPrefs));
+      const sp = (saved.pen && typeof saved.pen === 'object') ? saved.pen : {};
+      const sh = (saved.high && typeof saved.high === 'object') ? saved.high : {};
+      const se = (saved.eraser && typeof saved.eraser === 'object') ? saved.eraser : {};
       return {
-        pen:    { ..._defaultRecPrefs.pen,    ...(saved.pen    || {}) },
-        high:   { ..._defaultRecPrefs.high,   ...(saved.high   || {}) },
-        eraser: { ..._defaultRecPrefs.eraser, ...(saved.eraser || {}) }
+        pen: {
+          size: _clampNum(sp.size, 1, 24, _defaultRecPrefs.pen.size),
+          opacity: _clampNum(sp.opacity, 0.1, 1, _defaultRecPrefs.pen.opacity),
+          current: _isHex(sp.current) ? sp.current.trim() : _defaultRecPrefs.pen.current,
+          quick: _normQuick(sp.quick, _defaultRecPrefs.pen.quick),
+          activeIdx: Math.round(_clampNum(sp.activeIdx, 0, 2, _defaultRecPrefs.pen.activeIdx))
+        },
+        high: {
+          size: _clampNum(sh.size, 1, 24, _defaultRecPrefs.high.size),
+          opacity: _clampNum(sh.opacity, 0.1, 1, _defaultRecPrefs.high.opacity),
+          current: _isHex(sh.current) ? sh.current.trim() : _defaultRecPrefs.high.current,
+          quick: _normQuick(sh.quick, _defaultRecPrefs.high.quick),
+          activeIdx: Math.round(_clampNum(sh.activeIdx, 0, 2, _defaultRecPrefs.high.activeIdx))
+        },
+        eraser: {
+          size: _clampNum(se.size, 1, 24, _defaultRecPrefs.eraser.size),
+          opacity: _clampNum(se.opacity, 0.1, 1, _defaultRecPrefs.eraser.opacity)
+        }
       };
     }catch(e){ return JSON.parse(JSON.stringify(_defaultRecPrefs)); }
   })();
@@ -13670,8 +13691,8 @@ function buildBookExportHtml(b, isEbook){
       if(u === '#38BDF8') return '#3B82F6';
       return col;
     };
-    recToolPrefs.pen.quick = recToolPrefs.pen.quick.map(mapPen);
-    recToolPrefs.pen.current = mapPen(recToolPrefs.pen.current);
+    recToolPrefs.pen.quick = _normQuick(recToolPrefs.pen.quick, _defaultRecPrefs.pen.quick).map(mapPen);
+    recToolPrefs.pen.current = mapPen(_isHex(recToolPrefs.pen.current) ? recToolPrefs.pen.current : _defaultRecPrefs.pen.current);
     toolColorState.pen.quick = [...recToolPrefs.pen.quick];
     toolColorState.pen.current = recToolPrefs.pen.current;
 
@@ -13847,7 +13868,7 @@ function buildBookExportHtml(b, isEbook){
     syncColorTriggers();
     syncDocEditMode();
     if(hasPop){
-      if(_openDropTool === t && _dropPop.classList.contains('open')){
+      if(_openDropTool === t && _dropPop && _dropPop.classList.contains('open')){
         closeToolDropPop();
       } else {
         openToolDropPop(t, b);

@@ -1,5 +1,5 @@
-/* Miqat PWA Service Worker v3 (GitHub Pages & Offline-First Resilient) */
-const CACHE_NAME = 'miqat-pwa-v3';
+/* Miqat PWA Service Worker v4 (GitHub Pages & Offline-First Resilient) */
+const CACHE_NAME = 'miqat-pwa-v4';
 const APP_SHELL = [
   './',
   './index.html',
