@@ -3601,6 +3601,125 @@ body.sls-presenting #recPane2.shape-circle{
   background:rgba(239,68,68,.24);
 }
 
+
+/* ===== v65 Tool Dropdown Popovers (Pen / Highlighter / Eraser) ===== */
+#recToolDropPop{
+  position:fixed;
+  z-index:2147483320;
+  width:248px;
+  max-width:calc(100vw - 24px);
+  display:none;
+  flex-direction:column;
+  gap:11px;
+  padding:13px 14px;
+  border-radius:16px;
+  background:color-mix(in srgb, var(--card) 96%, #0B1220);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--line);
+  box-shadow:0 16px 42px rgba(0,0,0,.46);
+  color:var(--text);
+  direction:rtl;
+  font-family:inherit;
+}
+#recToolDropPop.open{
+  display:flex;
+  animation:recErrFade .14s ease;
+}
+.rtdHead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:13px;
+  font-weight:800;
+  border-bottom:1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  padding-bottom:7px;
+}
+.rtdClose{
+  width:24px;
+  height:24px;
+  border-radius:7px;
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:13px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.rtdClose:hover{color:var(--text);background:rgba(148,163,184,.18);}
+.rtdLabel{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+.rtdLabel span:last-child{
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+.rtdColorsRow{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.rtdSwatch{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,.22);
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease;
+  padding:0;
+}
+.rtdSwatch:hover{transform:scale(1.08);}
+.rtdSwatch.active{
+  border-color:#fff;
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 70%, transparent);
+  transform:scale(1.08);
+}
+.rtdFreeWrap{
+  position:relative;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px dashed rgba(255,255,255,.45);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  background:conic-gradient(#EF4444,#FACC15,#22C55E,#38BDF8,#A855F7,#EF4444);
+  margin-inline-start:auto;
+  flex-shrink:0;
+}
+#rtdFreeColor{
+  position:absolute;
+  inset:-6px;
+  width:42px;
+  height:42px;
+  opacity:0;
+  cursor:pointer;
+  border:none;
+  padding:0;
+}
+.rtdRange{
+  width:100%;
+  accent-color:var(--accent);
+  cursor:pointer;
+}
+.rtdHint{
+  font-size:10.5px;
+  color:var(--muted);
+  text-align:center;
+  opacity:.82;
+}
+
 </style>
 </head>
 <body data-theme="cyberpunk" data-icon-shape="square">
@@ -5275,8 +5394,7 @@ body.sls-presenting #recPane2.shape-circle{
       <button type="button" class="rec-bpat" data-rbpat="plain">سادة</button>
       <button type="button" class="rec-bpat" data-rbpat="grid">مربعات</button>
     </div>
-    <label>شفافية التظليل <span id="recHighOpLbl">32%</span></label>
-    <input type="range" id="recHighOp" min="12" max="75" value="32">
+    <div style="display:none"><label>شفافية التظليل <span id="recHighOpLbl">35%</span></label><input type="range" id="recHighOp" min="10" max="100" value="35"></div>
   </div>
   <div id="p1CamOpts" style="display:none">
     <label>اختيار الكاميرا 1</label>
@@ -6377,6 +6495,33 @@ body.sls-presenting #recPane2.shape-circle{
       <button type="button" id="recErrOkBtn">فهمت</button>
     </div>
   </div>
+</div>
+
+
+<!-- ===== v65 Floating Tool Settings Popover (Pen / Highlighter / Eraser) ===== -->
+<div id="recToolDropPop" role="dialog" aria-label="إعدادات الأداة">
+  <div class="rtdHead">
+    <span id="rtdTitle">إعدادات القلم</span>
+    <button type="button" class="rtdClose" id="rtdCloseBtn" title="إغلاق">✕</button>
+  </div>
+  <div id="rtdColorSection">
+    <div class="rtdLabel"><span>الألوان السريعة</span><span id="rtdColorHex">#FFFFFF</span></div>
+    <div class="rtdColorsRow">
+      <div id="rtdQuickWrap" style="display:flex;align-items:center;gap:8px"></div>
+      <label class="rtdFreeWrap" title="اختيار لون حر">
+        <input type="color" id="rtdFreeColor" value="#FFFFFF">
+      </label>
+    </div>
+  </div>
+  <div>
+    <div class="rtdLabel"><span>السمك</span><span id="rtdSizeVal">4 px</span></div>
+    <input type="range" class="rtdRange" id="rtdSizeRange" min="1" max="24" step="1" value="4">
+  </div>
+  <div>
+    <div class="rtdLabel"><span>الشفافية</span><span id="rtdOpVal">100%</span></div>
+    <input type="range" class="rtdRange" id="rtdOpRange" min="10" max="100" step="1" value="100">
+  </div>
+  <div class="rtdHint">تُحفظ إعدادات كل أداة تلقائياً</div>
 </div>
 
 <script>
@@ -11351,16 +11496,36 @@ function buildBookExportHtml(b, isEbook){
   let cam1Stream = null, cam2Stream = null;
 
   // Independent color state per tool (Pen != Highlighter != Text)
+  const REC_PREFS_KEY = 'miqat_rec_tool_prefs_v1';
+  const _defaultRecPrefs = {
+    pen:    { size: 4, opacity: 1.00, current: '#FFFFFF', quick: ['#EF4444', '#FFFFFF', '#3B82F6'], activeIdx: 1 },
+    high:   { size: 8, opacity: 0.35, current: '#FFE600', quick: ['#FFE600', '#4ADE80', '#FB7185'], activeIdx: 0 },
+    eraser: { size: 6, opacity: 1.00 }
+  };
+  let recToolPrefs = (()=>{
+    try{
+      const saved = JSON.parse(localStorage.getItem(REC_PREFS_KEY) || 'null');
+      if(!saved) return JSON.parse(JSON.stringify(_defaultRecPrefs));
+      return {
+        pen:    { ..._defaultRecPrefs.pen,    ...(saved.pen    || {}) },
+        high:   { ..._defaultRecPrefs.high,   ...(saved.high   || {}) },
+        eraser: { ..._defaultRecPrefs.eraser, ...(saved.eraser || {}) }
+      };
+    }catch(e){ return JSON.parse(JSON.stringify(_defaultRecPrefs)); }
+  })();
+  function saveRecToolPrefs(){
+    try{ localStorage.setItem(REC_PREFS_KEY, JSON.stringify(recToolPrefs)); }catch(e){}
+  }
   let toolColorState = {
-    pen:  { current: '#F43F6E', quick: ['#F43F6E', '#38BDF8', '#22C55E'] },
-    high: { current: '#FACC15', quick: ['#FACC15', '#4ADE80', '#FB7185'] },
+    pen:  { current: recToolPrefs.pen.current,  quick: [...recToolPrefs.pen.quick] },
+    high: { current: recToolPrefs.high.current, quick: [...recToolPrefs.high.quick] },
     text: { current: '#F8FAFC', quick: ['#F8FAFC', '#FDE047', '#38BDF8'] }
   };
   let colorPopTarget = 'pen'; // 'pen' | 'high' | 'text'
   let activeQuickIdx = { pen: 0, high: 0, text: 0 };
 
   // Board / Multi-page state
-  let recTool = 'pen', recShape = 'free', recBoardBg = '#0B0F1A', recBoardPat = 'lined', recHighOpacity = 0.32;
+  let recTool = 'pen', recShape = 'free', recBoardBg = '#0B0F1A', recBoardPat = 'lined', recHighOpacity = recToolPrefs.high.opacity;
   let defaultSizeKey = 'a4';
   let boardZoom = 1.0;
   let pages = [];
@@ -11887,6 +12052,7 @@ function buildBookExportHtml(b, isEbook){
     [page.penCtx, page.highCtx].forEach(c=>{
       c.save();
       c.globalCompositeOperation = 'destination-out';
+      c.globalAlpha = Math.max(0.1, Math.min(1, Number(recToolPrefs.eraser.opacity) || 1));
       c.strokeStyle = 'rgba(0,0,0,1)'; c.fillStyle = 'rgba(0,0,0,1)';
       c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = size;
       if(Math.hypot(to.x-from.x, to.y-from.y) < 1){
@@ -11914,7 +12080,7 @@ function buildBookExportHtml(b, isEbook){
       const pos = boardPos(page, e);
       startPt = pos; lastPt = pos; strokePts = [pos];
       pushUndo(page);
-      const sz = (Number(el('recPenSize').value) || 4) * 1.4;
+      const sz = (Number(recTool === 'high' ? recToolPrefs.high.size : (recTool === 'eraser' ? recToolPrefs.eraser.size : recToolPrefs.pen.size)) || 4) * 1.4;
       const isHigh = recTool === 'high';
       const col = isHigh ? toolColorState.high.current : toolColorState.pen.current;
 
@@ -11943,7 +12109,7 @@ function buildBookExportHtml(b, isEbook){
 
     page.penCv.addEventListener('pointermove', e=>{
       if(!drawing || drawPage !== page) return;
-      const sz = (Number(el('recPenSize').value) || 4) * 1.4;
+      const sz = (Number(recTool === 'high' ? recToolPrefs.high.size : (recTool === 'eraser' ? recToolPrefs.eraser.size : recToolPrefs.pen.size)) || 4) * 1.4;
       const isHigh = recTool === 'high';
       const col = isHigh ? toolColorState.high.current : toolColorState.pen.current;
       if(recTool === 'eraser'){
@@ -11956,7 +12122,7 @@ function buildBookExportHtml(b, isEbook){
         const np = boardPos(page, e); lastPt = np;
         page.penCtx.clearRect(0,0,page.w,page.h);
         page.penCtx.drawImage(snapCv,0,0);
-        drawShape(page.penCtx, startPt, np, recShape, sz, col);
+        page.penCtx.save(); page.penCtx.globalAlpha = Math.max(0.1, Math.min(1, Number(recToolPrefs.pen.opacity) || 1)); drawShape(page.penCtx, startPt, np, recShape, sz, col); page.penCtx.restore();
         return;
       }
       const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
@@ -13470,7 +13636,7 @@ function buildBookExportHtml(b, isEbook){
   // Board style & tools
   document.querySelectorAll('.rec-bbg').forEach(b=> b.addEventListener('click', ()=>{
     document.querySelectorAll('.rec-bbg').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active'); recBoardBg = b.getAttribute('data-rbbg'); repaintAllBgs();
+    b.classList.add('active'); const _prevBg = recBoardBg; recBoardBg = b.getAttribute('data-rbbg'); adaptToolColorsForBg(recBoardBg, _prevBg); repaintAllBgs();
   }));
   document.querySelectorAll('.rec-bpat').forEach(b=> b.addEventListener('click', ()=>{
     document.querySelectorAll('.rec-bpat').forEach(x=>x.classList.remove('active'));
@@ -13478,12 +13644,222 @@ function buildBookExportHtml(b, isEbook){
   }));
   el('recHighOp').addEventListener('input', ()=>{ recHighOpacity = Number(el('recHighOp').value)/100; setText('recHighOpLbl', el('recHighOp').value+'%'); });
 
-  document.querySelectorAll('.rec-tool').forEach(b=> b.addEventListener('click', ()=>{
+  /* ===== v65 Smart Adaptive Colors + Per-Tool Floating Popover ===== */
+  const _normHex = c => String(c || '').trim().toUpperCase();
+  function adaptToolColorsForBg(newBg){
+    const bg = _normHex(newBg);
+    const isWhite = (bg === '#FFFFFF' || bg === '#FFF');
+    const isGreen = (bg === '#0F5132' || bg.startsWith('#0F5') || bg.startsWith('#1453'));
+    const mapPen = (col)=>{
+      const u = _normHex(col);
+      if(isWhite){
+        if(u === '#FFFFFF' || u === '#F8FAFC' || u === '#FFF') return '#111827';
+        if(u === '#F472B6') return '#EF4444';
+        if(u === '#38BDF8') return '#3B82F6';
+        return col;
+      }
+      if(isGreen){
+        if(u === '#111827' || u === '#000000') return '#FFFFFF';
+        if(u === '#EF4444') return '#F472B6';
+        if(u === '#3B82F6') return '#38BDF8';
+        return col;
+      }
+      // Dark / Black board
+      if(u === '#111827' || u === '#000000') return '#FFFFFF';
+      if(u === '#F472B6') return '#EF4444';
+      if(u === '#38BDF8') return '#3B82F6';
+      return col;
+    };
+    recToolPrefs.pen.quick = recToolPrefs.pen.quick.map(mapPen);
+    recToolPrefs.pen.current = mapPen(recToolPrefs.pen.current);
+    toolColorState.pen.quick = [...recToolPrefs.pen.quick];
+    toolColorState.pen.current = recToolPrefs.pen.current;
+
+    // Keyboard text color auto-flip White <-> Black
+    const newTextCol = isWhite ? '#111827' : '#F8FAFC';
+    toolColorState.text.current = newTextCol;
+    toolColorState.text.quick[0] = newTextCol;
+    pages.forEach(p=>{ if(p.docEditor) p.docEditor.style.color = newTextCol; });
+
+    saveRecToolPrefs();
+    syncColorTriggers();
+    if(typeof renderToolDropPop === 'function' && _openDropTool){
+      renderToolDropPop(_openDropTool);
+    }
+  }
+
+  let _openDropTool = null;
+  const _dropPop = el('recToolDropPop');
+  if(_dropPop && _dropPop.parentElement !== document.body){
+    document.body.appendChild(_dropPop);
+  }
+
+  function syncToolbarSizeSlider(toolName){
+    const sl = el('recPenSize');
+    if(!sl) return;
+    if(toolName === 'high') sl.value = recToolPrefs.high.size;
+    else if(toolName === 'eraser') sl.value = recToolPrefs.eraser.size;
+    else sl.value = recToolPrefs.pen.size;
+  }
+
+  function positionDropPop(btnEl){
+    if(!_dropPop || !btnEl) return;
+    const r = btnEl.getBoundingClientRect();
+    const popW = 248;
+    let left = r.left + r.width / 2 - popW / 2;
+    left = Math.max(12, Math.min(window.innerWidth - popW - 12, left));
+    _dropPop.style.left = left + 'px';
+    if(r.top > 280){
+      _dropPop.style.top = '';
+      _dropPop.style.bottom = (window.innerHeight - r.top + 12) + 'px';
+    } else {
+      _dropPop.style.bottom = '';
+      _dropPop.style.top = (r.bottom + 12) + 'px';
+    }
+  }
+
+  function closeToolDropPop(){
+    _openDropTool = null;
+    if(_dropPop) _dropPop.classList.remove('open');
+  }
+
+  function renderToolDropPop(toolName){
+    if(!_dropPop) return;
+    const titles = { pen: '🖊️ إعدادات القلم', high: '🖍️ إعدادات التظليل', eraser: '🧽 إعدادات الممحاة' };
+    setText('rtdTitle', titles[toolName] || 'إعدادات الأداة');
+    const colorSec = el('rtdColorSection');
+    const quickWrap = el('rtdQuickWrap');
+    const freeInp = el('rtdFreeColor');
+    const szRange = el('rtdSizeRange');
+    const opRange = el('rtdOpRange');
+
+    if(toolName === 'eraser'){
+      if(colorSec) colorSec.style.display = 'none';
+      szRange.min = 1; szRange.max = 24; szRange.value = recToolPrefs.eraser.size;
+      setText('rtdSizeVal', recToolPrefs.eraser.size + ' px');
+      opRange.min = 10; opRange.max = 100; opRange.value = Math.round((recToolPrefs.eraser.opacity || 1) * 100);
+      setText('rtdOpVal', opRange.value + '%');
+    } else {
+      if(colorSec) colorSec.style.display = 'block';
+      const pref = recToolPrefs[toolName];
+      setText('rtdColorHex', _normHex(pref.current));
+      if(freeInp) freeInp.value = pref.current;
+      quickWrap.innerHTML = '';
+      pref.quick.forEach((hex, idx)=>{
+        const sw = document.createElement('button');
+        sw.type = 'button';
+        sw.className = 'rtdSwatch' + (_normHex(pref.current) === _normHex(hex) ? ' active' : '');
+        sw.style.background = hex;
+        sw.title = hex;
+        sw.addEventListener('click', (ev)=>{
+          ev.stopPropagation();
+          pref.current = hex;
+          pref.activeIdx = idx;
+          toolColorState[toolName].current = hex;
+          toolColorState[toolName].quick = [...pref.quick];
+          saveRecToolPrefs();
+          syncColorTriggers();
+          renderToolDropPop(toolName);
+        });
+        quickWrap.appendChild(sw);
+      });
+      szRange.min = 1; szRange.max = 24; szRange.value = pref.size;
+      setText('rtdSizeVal', pref.size + ' px');
+      opRange.min = 10; opRange.max = 100; opRange.value = Math.round((pref.opacity || 1) * 100);
+      setText('rtdOpVal', opRange.value + '%');
+    }
+  }
+
+  function openToolDropPop(toolName, btnEl){
+    _openDropTool = toolName;
+    renderToolDropPop(toolName);
+    positionDropPop(btnEl);
+    _dropPop.classList.add('open');
+  }
+
+  el('rtdCloseBtn')?.addEventListener('click', (e)=>{ e.stopPropagation(); closeToolDropPop(); });
+  el('rtdFreeColor')?.addEventListener('input', (e)=>{
+    if(!_openDropTool || _openDropTool === 'eraser') return;
+    const pref = recToolPrefs[_openDropTool];
+    const col = e.target.value;
+    pref.current = col;
+    if(typeof pref.activeIdx === 'number' && pref.quick[pref.activeIdx] !== undefined){
+      pref.quick[pref.activeIdx] = col;
+    }
+    toolColorState[_openDropTool].current = col;
+    toolColorState[_openDropTool].quick = [...pref.quick];
+    setText('rtdColorHex', _normHex(col));
+    syncColorTriggers();
+    saveRecToolPrefs();
+    renderToolDropPop(_openDropTool);
+  });
+  el('rtdSizeRange')?.addEventListener('input', (e)=>{
+    if(!_openDropTool) return;
+    const v = Number(e.target.value) || 4;
+    recToolPrefs[_openDropTool].size = v;
+    setText('rtdSizeVal', v + ' px');
+    syncToolbarSizeSlider(_openDropTool);
+    saveRecToolPrefs();
+  });
+  el('rtdOpRange')?.addEventListener('input', (e)=>{
+    if(!_openDropTool) return;
+    const pct = Number(e.target.value) || 100;
+    const op = Math.max(0.1, Math.min(1, pct / 100));
+    recToolPrefs[_openDropTool].opacity = op;
+    setText('rtdOpVal', pct + '%');
+    if(_openDropTool === 'high'){
+      recHighOpacity = op;
+      if(el('recHighOp')) el('recHighOp').value = pct;
+      setText('recHighOpLbl', pct + '%');
+    }
+    saveRecToolPrefs();
+  });
+
+  // Sync toolbar quick size slider back to the active tool's independent saved size
+  el('recPenSize')?.addEventListener('input', ()=>{
+    const v = Number(el('recPenSize').value) || 4;
+    if(recTool === 'high') recToolPrefs.high.size = v;
+    else if(recTool === 'eraser') recToolPrefs.eraser.size = v;
+    else recToolPrefs.pen.size = v;
+    if(_openDropTool === recTool){
+      const r = el('rtdSizeRange'); if(r) r.value = v;
+      setText('rtdSizeVal', v + ' px');
+    }
+    saveRecToolPrefs();
+  });
+
+  // Keep popover open while interacting inside it; close ONLY when clicking outside or toggling the same tool icon
+  document.addEventListener('pointerdown', (e)=>{
+    if(!_openDropTool || !_dropPop || !_dropPop.classList.contains('open')) return;
+    if(_dropPop.contains(e.target)) return;
+    if(e.target.closest('.rec-tool[data-rtool="pen"], .rec-tool[data-rtool="high"], .rec-tool[data-rtool="eraser"]')) return;
+    closeToolDropPop();
+  });
+
+  document.querySelectorAll('.rec-tool').forEach(b=> b.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    const t = b.getAttribute('data-rtool');
+    const hasPop = (t === 'pen' || t === 'high' || t === 'eraser');
     document.querySelectorAll('.rec-tool').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active'); recTool = b.getAttribute('data-rtool');
+    b.classList.add('active');
+    recTool = t;
+    syncToolbarSizeSlider(t);
+    syncColorTriggers();
     syncDocEditMode();
+    if(hasPop){
+      if(_openDropTool === t && _dropPop.classList.contains('open')){
+        closeToolDropPop();
+      } else {
+        openToolDropPop(t, b);
+      }
+    } else {
+      closeToolDropPop();
+    }
     if(recTool === 'text' && curPage()) setTimeout(()=> curPage().docEditor.focus(), 20);
   }));
+
+  syncToolbarSizeSlider(recTool);
+  syncColorTriggers();
 
   // Word-style doc bar commands
   document.querySelectorAll('[data-dcmd]').forEach(btn=> btn.addEventListener('click', ()=>{
