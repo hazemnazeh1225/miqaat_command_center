@@ -13,7 +13,10 @@
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="manifest" href="./manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@400;700&family=Reem+Kufi:wght@600&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@400;700&family=Reem+Kufi:wght@600&family=Tajawal:wght@400;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@400;700&family=Reem+Kufi:wght@600&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#0B0D14;--card:#131722;--card2:#1B2130;--line:rgba(255,255,255,.10);--text:#F1F5F9;--muted:#9BA7C0;--accent:#F43F6E;--accent2:#7C9CFF;--radius:16px;--font:'Cairo',sans-serif;--shadow:0 4px 16px rgba(0,0,0,.22);--gold:#F59E0B;--gold2:#D97706}
@@ -5041,7 +5044,7 @@ body.sls-presenting #recPane2.shape-circle{
           <div class="recVideoModeWrap" id="recVideoModeWrap">
             <div class="recVideoStage" id="recVideoStage">
               <video id="recAnnotVideo" playsinline style="display:none"></video>
-              <iframe id="recAnnotIframe" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen style="display:none"></iframe>
+              <iframe id="recAnnotIframe" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen style="display:none"></iframe>
               <div class="recVidAnnotLayer" id="recVidAnnotLayer">
                 <canvas id="recVidHighCv" style="z-index:1;pointer-events:none"></canvas>
                 <div class="recDocLayer" id="recVidDocLayer"><div class="recDocEditor" id="recVidDocEditor" contenteditable="true" dir="auto" spellcheck="false"></div></div>
@@ -20455,6 +20458,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
     // Lightweight periodic Status Bar telemetry refresher (runs only when a studio is open!)
     setInterval(()=>{
+      if(document.hidden) return;
       if(document.getElementById('imageStudio')?.classList.contains('open')){
         const d = document.getElementById('imsSizeLabel')?.textContent || '1080×1080';
         const z = document.getElementById('imsZoomVal')?.textContent || '100%';
